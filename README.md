@@ -57,7 +57,6 @@
 No build steps, bundlers, or package installations are required:
 
 1. Clone or download the repository:
-   ```bash
    git clone [https://github.com/DarkWinter83/chart-yar-jsu.git](https://github.com/DarkWinter83/chart-yar-jsu.git)
 Open index.html directly in your browser.Or use the hosted version right away:👉 https://darkwinter83.github.io/chart-yar-jsu/🧩 Custom Chart JSON FormatTo add a custom curriculum, prepare a JSON file following this structure and import it via the Add Chart (افزودن چارت) button in the navbar:{
   "title": "برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۵",
