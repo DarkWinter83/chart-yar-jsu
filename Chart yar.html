@@ -1,0 +1,4089 @@
+<!DOCTYPE html>
+<!--
+  Chart Yar (چارت یار) - University Curriculum & Credit Tracker
+  Author / Developer: Yasin Nakhli Sahraei (یاسین نخلی صحرائی)
+  GitHub: https://github.com/DarkWinter83
+-->
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Author & GitHub metadata -->
+  <!-- متادیتای سازنده و گیت‌هاب -->
+  <meta name="author" content="Yasin Nakhli Sahraei (یاسین نخلی صحرائی) - https://github.com/DarkWinter83" />
+  <link rel="author" href="https://github.com/DarkWinter83" />
+  <title>برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۲ | دانشگاه صنعتی جندی شاپور دزفول</title>
+  <!-- Vazirmatn Persian font -->
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Official site color palette (Light mode) */
+    /* پالت رنگ رسمی سایت (حالت روشن) */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #F6F6F7;
+      --bg-soft: #EEEEF1;
+      --surface: #FFFFFF;
+      --surface-2: #FAFAFB;
+      --fg: #1F1F23;
+      --fg-soft: #4A4A54;
+      --muted: #66666F;
+      --line: #E3E3E8;
+      --line-strong: #CFCFD6;
+      --brand: #A8131F;
+      --brand-hover: #8B0F1A;
+      --brand-text: #A8131F;
+      --brand-soft: #FBEDEE;
+      --accent: #D21A28;
+      --on-brand: #FFFFFF;
+      --ok: #17683F;
+      --ok-soft: #E8F5EE;
+      --warn: #8A5A00;
+      --warn-soft: #FDF3E1;
+      --danger: #B3261E;
+      --danger-soft: #FDEBEA;
+      --ring: #D21A28;
+      --shadow: 0 1px 2px rgba(20, 20, 30, 0.05);
+      --shadow-lg: 0 10px 30px rgba(20, 20, 30, 0.08);
+    }
+
+    /* Official site color palette (Dark mode) */
+    /* پالت رنگ رسمی سایت (حالت تاریک) */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121215;
+      --bg-soft: #17171C;
+      --surface: #1B1B21;
+      --surface-2: #212129;
+      --fg: #F0F0F3;
+      --fg-soft: #C9C9D2;
+      --muted: #9C9CA8;
+      --line: #2C2C35;
+      --line-strong: #3A3A45;
+      --brand: #C8202D;
+      --brand-hover: #B51B27;
+      --brand-text: #FF9098;
+      --brand-soft: #3A1C20;
+      --accent: #D21A28;
+      --on-brand: #FFFFFF;
+      --ok: #7FD3A6;
+      --ok-soft: #17301F;
+      --warn: #E2B55A;
+      --warn-soft: #33280F;
+      --danger: #FF8A80;
+      --danger-soft: #3A1B1B;
+      --ring: #FF9098;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Standard site cards */
+    /* کارت‌های استاندارد سایت */
+    .ui-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .ui-card-sub {
+      background-color: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    /* Floating pill navigation bar matching the main site */
+    /* نوار ناوبری شناور قرصی مشابه سایت اصلی */
+    .floating-nav {
+      background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Eye-catching brand emblem and wordmark in the top navbar */
+    /* نشان و عنوان شاخص برند در نوار ناوبری بالا */
+    .brand-pill {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--brand-soft) 90%, var(--surface)) 0%,
+        var(--surface-2) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--brand) 42%, var(--line));
+      box-shadow: 0 4px 16px -4px color-mix(in srgb, var(--brand) 38%, transparent);
+    }
+
+    .brand-emblem {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--brand) 100%);
+      color: var(--on-brand);
+      box-shadow: 0 0 14px -2px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+
+    .brand-wordmark {
+      background: linear-gradient(135deg, var(--fg) 0%, var(--brand-text) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Buttons */
+    /* دکمه‌ها */
+    .btn-brand {
+      background-color: var(--brand);
+      color: var(--on-brand);
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-brand:hover {
+      background-color: var(--brand-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--fg-soft);
+      border: 1px solid var(--line);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline:hover {
+      background-color: var(--surface-2);
+      border-color: var(--line-strong);
+      color: var(--fg);
+    }
+
+    .btn-soft-brand {
+      background-color: var(--brand-soft);
+      color: var(--brand-text);
+      border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
+      transition: filter 0.15s ease;
+    }
+    .btn-soft-brand:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-soft-ok {
+      background-color: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent);
+      transition: filter 0.15s ease;
+    }
+    .btn-soft-ok:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-soft-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+      transition: filter 0.15s ease;
+    }
+    .btn-soft-danger:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Input fields */
+    /* فیلدهای ورودی */
+    .ui-input {
+      background-color: var(--bg-soft);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ui-input::placeholder {
+      color: var(--muted);
+    }
+    .ui-input:focus {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 20%, transparent);
+    }
+
+    /* Course card states */
+    /* وضعیت کارت‌های درس */
+    .course-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .course-card:hover {
+      border-color: var(--line-strong);
+    }
+    .course-card-passed {
+      background-color: color-mix(in srgb, var(--ok-soft) 55%, var(--surface-2));
+      border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+    }
+    .course-card-progress {
+      background-color: color-mix(in srgb, var(--brand-soft) 55%, var(--surface-2));
+      border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+    }
+
+    /* Floating CPU board and PCB circuit traces */
+    /* بورد شناور CPU و اتصالات مداری PCB */
+    .cpu-board-wrap {
+      background-color: var(--surface);
+      background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 65%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cpu-board-stage {
+      position: relative;
+      min-height: 540px;
+    }
+
+    /* Central CPU chip */
+    /* چیپ مرکزی CPU */
+    .cpu-core-chip {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 28px;
+      background-color: var(--surface-2);
+      border: 2px solid var(--line-strong);
+      box-shadow: var(--shadow-lg), inset 0 0 0 6px var(--surface);
+      cursor: pointer;
+      will-change: transform;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cpu-core-chip:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-lg), 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent), inset 0 0 0 6px var(--surface);
+    }
+    @media (min-width: 640px) {
+      .cpu-core-chip {
+        width: 224px;
+        height: 224px;
+      }
+    }
+
+    /* Rotating red binary magic ring behind the central CPU chip */
+    /* مجیک رینگ قرمز چرخان از اعداد ۰ و ۱ پشت چیپ مرکزی CPU */
+    .cpu-magic-ring-wrap {
+      position: absolute;
+      width: 304px;
+      height: 304px;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .cpu-magic-ring-wrap {
+        width: 348px;
+        height: 348px;
+      }
+    }
+    @keyframes magicRingSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .magic-ring-spin-cw {
+      transform-origin: 180px 180px;
+      animation: magicRingSpin 26s linear infinite;
+    }
+    .magic-ring-spin-ccw {
+      transform-origin: 180px 180px;
+      animation: magicRingSpin 18s linear infinite reverse;
+    }
+
+    /* Floating mini CPU button with rotating binary magic rings at bottom-right */
+    /* دکمه شناور مینیاتوری چیپ CPU با مجیک رینگ‌های چرخان در گوشه پایین سمت راست */
+    @keyframes fabFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+    .floating-cpu-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      animation: fabFloat 3.6s ease-in-out infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .floating-cpu-fab {
+        right: 22px;
+        bottom: 22px;
+        width: 90px;
+        height: 90px;
+      }
+    }
+    .floating-cpu-fab:hover {
+      animation-play-state: paused;
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 45%, transparent));
+    }
+    .floating-cpu-fab:active {
+      transform: scale(0.94);
+    }
+    .fab-magic-ring-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .fab-cpu-core {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--surface-2);
+      border: 1.5px solid var(--line-strong);
+      box-shadow: var(--shadow-lg), inset 0 0 0 2.5px var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .fab-cpu-core {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        padding: 6px;
+      }
+    }
+    .floating-cpu-fab:hover .fab-cpu-core {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-lg), 0 0 0 2px color-mix(in srgb, var(--brand) 30%, transparent), inset 0 0 0 2.5px var(--surface);
+      transform: scale(1.06);
+    }
+    .fab-pins-row {
+      position: absolute;
+      display: flex;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .fab-pins-top {
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .fab-pins-bottom {
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .fab-pins-left {
+      left: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+    }
+    .fab-pins-right {
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+    }
+    .fab-pin-h {
+      width: 2px;
+      height: 5px;
+      border-radius: 1px;
+      background-color: var(--line-strong);
+    }
+    .fab-pin-v {
+      width: 5px;
+      height: 2px;
+      border-radius: 1px;
+      background-color: var(--line-strong);
+    }
+
+    /* Pins around the CPU chip */
+    /* پین‌های اطراف چیپ CPU */
+    .cpu-pins-row {
+      position: absolute;
+      display: flex;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .cpu-pins-top {
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .cpu-pins-bottom {
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .cpu-pins-left {
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+    }
+    .cpu-pins-right {
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+    }
+    .cpu-pin-h {
+      width: 4px;
+      height: 10px;
+      border-radius: 2px;
+      background-color: var(--line-strong);
+    }
+    .cpu-pin-v {
+      width: 10px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: var(--line-strong);
+    }
+
+    /* Collapsed semester card (semester chip) */
+    /* کارت کلپس‌شده هر ترم (چیپ ترم) */
+    .sem-chip-card {
+      position: relative;
+      border-radius: 16px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--line-strong);
+      box-shadow: var(--shadow);
+      will-change: transform;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    button.sem-chip-card {
+      cursor: pointer;
+    }
+    button.sem-chip-card:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-lg);
+    }
+    .sem-chip-card.is-active {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-lg);
+    }
+    .sem-chip-card.is-complete {
+      border-color: color-mix(in srgb, var(--ok) 65%, var(--line));
+    }
+    .sem-chip-card.is-dimmed {
+      opacity: 0.45;
+    }
+
+    /* Highlight pulse animation when jumping from a CPU chip to its semester card */
+    /* انیمیشن هایلایت هنگام هدایت از چیپ CPU به کارت ترم مربوطه در پایین صفحه */
+    @keyframes semTargetPulse {
+      0% {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 35%, transparent), var(--shadow-lg);
+      }
+      70% {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 12%, transparent), var(--shadow-lg);
+      }
+      100% {
+        border-color: var(--line);
+        box-shadow: var(--shadow);
+      }
+    }
+    .sem-target-highlight {
+      animation: semTargetPulse 1.5s ease-out;
+    }
+
+    /* Dynamic scroll offset so sticky navbar never overlaps anchored sections or semester cards */
+    /* فاصله اسکرول پویا تا نوار ناوبری چسبان هرگز روی بخش‌ها یا هدر کارت ترم‌ها نیفتد */
+    #cpuBoardSection,
+    #remaining-report,
+    #full-curriculum-section,
+    [id^="semester-detail-"] {
+      scroll-margin-top: var(--nav-offset, 110px);
+    }
+
+    /* Pulse animation along circuit traces */
+    /* انیمیشن پالس روی مسیرهای مدار */
+    @keyframes pcbPulseFlow {
+      from {
+        stroke-dashoffset: 180;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    .pcb-trace-pulse {
+      stroke-dasharray: 12 168;
+      animation: pcbPulseFlow 3.2s linear infinite;
+    }
+    .pcb-trace-pulse-fast {
+      stroke-dasharray: 18 162;
+      animation: pcbPulseFlow 1.4s linear infinite;
+    }
+
+    /* Matching custom scrollbar */
+    /* اسکرول‌بار هماهنگ */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-soft);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--brand);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[var(--brand-soft)] selection:text-[var(--brand-text)]">
+
+  <!-- Floating pill navigation bar (synced with the association's main website) -->
+  <!-- نوار ناوبری شناور قرصی (هماهنگ با سایت اصلی انجمن) -->
+  <div id="stickyNavWrapper" class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2 pointer-events-none">
+    <header class="floating-nav pointer-events-auto max-w-7xl mx-auto rounded-2xl md:rounded-full px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand identity (Chart Yar) -->
+      <!-- هویت برند (چارت یار) -->
+      <a href="#top" class="brand-pill inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1 rounded-full transition hover:scale-[1.02]">
+        <div class="brand-emblem w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <span class="brand-wordmark text-base sm:text-lg font-black tracking-tight leading-none">
+          چارت یار
+        </span>
+        <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse shrink-0" aria-hidden="true"></span>
+      </a>
+
+      <!-- Navigation links and actions -->
+      <!-- لینک‌ها و اکشن‌های ناوبری -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="#cpuBoardSection" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--brand-soft)] text-[var(--brand-text)]">
+          نقشه ترم‌ها
+        </a>
+        <a href="#remaining-report" class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition">
+          گزارش باقی‌مانده‌ها
+        </a>
+        <a href="#full-curriculum-section" class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition">
+          چارت کامل دروس
+        </a>
+        <button
+          id="openImportChartModalBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition flex items-center gap-1 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-[var(--brand-text)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>افزودن چارت</span>
+        </button>
+        <button
+          id="openBackupModalBtn"
+          type="button"
+          class="btn-brand px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>بکاپ و بازیابی</span>
+        </button>
+
+        <!-- Light / Dark theme toggle button -->
+        <!-- دکمه تغییر تم روشن / تاریک -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          title="تغییر تم روشن / تاریک"
+          aria-label="تغییر تم روشن / تاریک"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition cursor-pointer"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <!-- آیکون خورشید (نمایش در حالت تاریک) -->
+          <svg id="themeIconSun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <!-- آیکون ماه (نمایش در حالت روشن) -->
+          <svg id="themeIconMoon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+  </div>
+
+  <main id="top" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-6">
+    <!-- Page header (matching the main site's page layout) -->
+    <!-- سرصفحه (مشابه الگوی صفحات سایت اصلی) -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-text)]">
+          <span class="w-4 h-[2px] bg-[var(--brand)] rounded-full"></span>
+          <span>ابزارهای دانشجویی</span>
+        </div>
+        <h1 id="pageMainTitle" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)] tracking-tight leading-tight">
+          برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۲
+        </h1>
+        <p id="pageSubTitle" class="text-sm text-[var(--muted)]">
+          دانشگاه صنعتی جندی شاپور دزفول
+        </p>
+      </div>
+
+      <!-- Chart switcher (entry years + custom JSON charts) -->
+      <!-- انتخابگر چارت (ورودی‌ها + چارت‌های JSON) -->
+      <div id="chartSwitcherContainer" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="انتخاب چارت درسی"></div>
+    </section>
+
+    <!-- Overall academic progress report section -->
+    <!-- بخش گزارش کلی وضعیت تحصیلی -->
+    <section class="ui-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[var(--brand-text)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <div>
+            <h2 class="text-base font-bold text-[var(--fg)]">گزارش کلی وضعیت تحصیلی</h2>
+            <p class="text-xs text-[var(--muted)] mt-0.5">آمار لحظه‌ای واحدهای پاس شده، در حال گذراندن و باقی‌مانده</p>
+          </div>
+        </div>
+        <span id="overallPercentBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--ok-soft)] text-[var(--ok)]">
+          ۰٪ تکمیل شده
+        </span>
+      </div>
+
+      <!-- Statistics cards (matching the site's dashboard cards) -->
+      <!-- کارت‌های آمار (مشابه کارت‌های داشبورد سایت) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Passed -->
+        <!-- پاس شده -->
+        <div class="ui-card-sub rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="statPassedUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
+              <span class="text-xs text-[var(--muted)]">واحد</span>
+            </div>
+            <p class="text-xs font-semibold text-[var(--ok)] mt-1">پاس شده</p>
+            <p id="statPassedCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس</p>
+          </div>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--ok-soft)] text-[var(--ok)]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- In progress -->
+        <!-- در حال گذراندن -->
+        <div class="ui-card-sub rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="statInProgressUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
+              <span class="text-xs text-[var(--muted)]">واحد</span>
+            </div>
+            <p class="text-xs font-semibold text-[var(--brand-text)] mt-1">در حال گذراندن</p>
+            <p id="statInProgressCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس</p>
+          </div>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--brand-soft)] text-[var(--brand-text)]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Remaining -->
+        <!-- باقی‌مانده -->
+        <div class="ui-card-sub rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="statRemainingUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
+              <span class="text-xs text-[var(--muted)]">واحد</span>
+            </div>
+            <p class="text-xs font-semibold text-[var(--warn)] mt-1">باقی‌مانده</p>
+            <p id="statRemainingCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس</p>
+          </div>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--warn-soft)] text-[var(--warn)]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Total curriculum -->
+        <!-- کل دوره -->
+        <div class="ui-card-sub rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="statTotalUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
+              <span class="text-xs text-[var(--muted)]">واحد</span>
+            </div>
+            <p class="text-xs font-semibold text-[var(--fg-soft)] mt-1">کل واحدهای چارت</p>
+            <p id="statTotalCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس در ۸ ترم</p>
+          </div>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--bg-soft)] text-[var(--fg-soft)] border border-[var(--line)]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <!-- نوار پیشرفت -->
+      <div class="space-y-2.5 pt-1">
+        <div class="w-full h-2.5 rounded-full bg-[var(--bg-soft)] border border-[var(--line)] overflow-hidden flex">
+          <div id="barPassed" class="h-full transition-all duration-500" style="width: 0%; background-color: var(--ok);"></div>
+          <div id="barInProgress" class="h-full transition-all duration-500" style="width: 0%; background-color: var(--brand);"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full inline-block" style="background-color: var(--ok);"></span>
+              پاس شده: <strong id="legendPassedPct" class="text-[var(--fg)]">۰٪</strong>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full inline-block" style="background-color: var(--brand);"></span>
+              در حال گذراندن: <strong id="legendInProgressPct" class="text-[var(--fg)]">۰٪</strong>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full inline-block bg-[var(--line-strong)]"></span>
+              باقی‌مانده: <strong id="legendRemainingPct" class="text-[var(--fg)]">۱۰۰٪</strong>
+            </span>
+          </div>
+          <span class="text-[11px] text-[var(--muted)]">تغییرات به‌صورت خودکار در مرورگر ذخیره می‌شوند</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating CPU motherboard map and collapsed semester chips -->
+    <!-- نقشه شناور مادربورد CPU و چیپ‌های کلپس‌شده ترم‌ها -->
+    <section id="cpuBoardSection" class="cpu-board-wrap rounded-2xl p-4 sm:p-6 space-y-4 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--line)]">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--brand)] shrink-0"></span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--fg)]">نقشه ترم‌بندی (روی چیپ هر ترم کلیک کنید)</h2>
+            <p class="text-[11px] text-[var(--muted)] mt-0.5">با کلیک روی هر کارت ترم، مستقیماً به بخش همان ترم در چارت کامل پایین صفحه هدایت می‌شوید.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span id="activeSemesterHint" class="text-xs font-semibold text-[var(--brand-text)]"></span>
+        </div>
+      </div>
+
+      <div id="cpuBoardStage" class="cpu-board-stage">
+        <!-- SVG layer for PCB circuit traces -->
+        <!-- لایه SVG اتصالات مداری PCB -->
+        <svg id="pcbTracesSvg" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible" aria-hidden="true"></svg>
+        <!-- Central chip and semester chips content rendered by JS -->
+        <!-- محتوای چیپ مرکزی و چیپ ترم‌ها توسط JS رندر می‌شود -->
+        <div id="cpuBoardGrid" class="relative z-20"></div>
+      </div>
+    </section>
+
+    <!-- Remaining credits report by semester section -->
+    <!-- بخش گزارش واحدهای باقی‌مانده به تفکیک هر ترم -->
+    <section id="remaining-report" class="ui-card rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--line)]">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[var(--brand-text)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <div>
+            <h2 class="text-base font-bold text-[var(--fg)]">واحدهای باقی‌مانده به تفکیک هر ترم</h2>
+            <p class="text-xs text-[var(--muted)] mt-0.5">دروسی که نه پاس شده‌اند و نه در حال گذراندن هستند</p>
+          </div>
+        </div>
+        <span id="remainingSummaryPill" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-text)]">
+          مجموع باقی‌مانده: ۰ واحد
+        </span>
+      </div>
+
+      <div id="remainingBySemesterGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Full expanded curriculum section (mapped from CPU semester chips) -->
+    <!-- بخش چارت کامل و بازشده تمام ترم‌ها (متصل به چیپ‌های نقشه CPU) -->
+    <section id="full-curriculum-section" class="space-y-4 scroll-mt-24">
+      <!-- Search and filter bar -->
+      <!-- نوار جستجو و فیلتر -->
+      <div class="ui-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-[var(--muted)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="جستجوی نام درس، پیش‌نیاز، هم‌نیاز یا نوع درس..."
+            class="ui-input w-full pr-10 pl-4 py-2 rounded-xl text-sm"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="فیلتر وضعیت دروس">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">همه</button>
+          <button type="button" data-filter="passed" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">پاس شده</button>
+          <button type="button" data-filter="in_progress" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">در حال گذراندن</button>
+          <button type="button" data-filter="remaining" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">باقی‌مانده</button>
+        </div>
+      </div>
+
+      <!-- Full semester cards 2-column grid -->
+      <!-- شبکه ۲ ستونه کارت‌های کامل هر ترم -->
+      <div id="fullSemestersContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Footer (matching the main site's footer structure) -->
+  <!-- فوتر (هماهنگ با ساختار فوتر سایت اصلی) -->
+  <footer class="mt-auto border-t border-[var(--line)] bg-[var(--bg-soft)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-right text-xs text-[var(--muted)]">
+      <span>
+        توسعه داده شده توسط انجمن علمی مهندسی کامپیوتر دانشگاه صنعتی جندی شاپور دزفول ۱۴۰۵-۱۴۰۶
+      </span>
+      <!-- Developer credit & GitHub link -->
+      <!-- نام توسعه‌دهنده و لینک گیت‌هاب -->
+      <div class="inline-flex items-center gap-2">
+        <span>طراحی و توسعه: <strong class="text-[var(--fg-soft)] font-semibold">یاسین نخلی صحرائی</strong></span>
+        <a
+          href="https://github.com/DarkWinter83"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="گیت‌هاب یاسین نخلی صحرائی"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--fg-soft)] hover:text-[var(--brand-text)] hover:border-[var(--brand)] transition"
+          dir="ltr"
+        >
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>DarkWinter83</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add new chart modal (JSON) + suggested AI prompt -->
+  <!-- مودال افزودن چارت جدید (JSON) + پرامپت پیشنهادی -->
+  <div id="importChartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="ui-card w-full max-w-xl rounded-2xl p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between border-b border-[var(--line)] pb-3.5">
+        <div>
+          <h3 class="text-base font-bold text-[var(--fg)]">افزودن چارت درسی جدید (JSON)</h3>
+          <p class="text-xs text-[var(--muted)] mt-0.5">فایل JSON چارت را بارگذاری کنید یا متن آن را در کادر زیر قرار دهید</p>
+        </div>
+        <button id="closeImportChartModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="بستن">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Suggested AI prompt section -->
+      <!-- بخش پرامپت پیشنهادی هوش مصنوعی -->
+      <div class="ui-card-sub rounded-xl p-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[var(--fg)]">پرامپت پیشنهادی تبدیل عکس/PDF چارت به JSON:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="copyAiPromptBtn" type="button" class="btn-soft-brand px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer">
+              کپی پرامپت
+            </button>
+            <button id="downloadSampleJsonBtn" type="button" class="btn-outline px-3 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
+              فایل نمونه
+            </button>
+          </div>
+        </div>
+        <pre id="aiPromptPreview" class="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)] text-[11px] text-[var(--fg-soft)] whitespace-pre-wrap leading-relaxed max-h-32 overflow-y-auto font-sans"></pre>
+      </div>
+
+      <!-- Optional chart title -->
+      <!-- عنوان اختیاری چارت -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="importChartTitleInput" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1">عنوان چارت (اختیاری)</label>
+          <input
+            id="importChartTitleInput"
+            type="text"
+            maxlength="120"
+            placeholder="مثلاً: مهندسی برق ۱۴۰۴"
+            class="ui-input w-full px-3 py-2 rounded-xl text-xs"
+          />
+        </div>
+        <div>
+          <label for="importChartSubtitleInput" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1">دانشگاه / توضیحات (اختیاری)</label>
+          <input
+            id="importChartSubtitleInput"
+            type="text"
+            maxlength="120"
+            placeholder="مثلاً: دانشگاه صنعتی جندی شاپور دزفول"
+            class="ui-input w-full px-3 py-2 rounded-xl text-xs"
+          />
+        </div>
+      </div>
+
+      <!-- Upload JSON file -->
+      <!-- بارگذاری فایل JSON -->
+      <div>
+        <label class="btn-outline w-full px-4 py-2.5 rounded-xl text-xs font-bold border-dashed flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-[var(--brand-text)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>انتخاب فایل JSON چارت از دستگاه</span>
+          <input id="importChartFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- Paste JSON text -->
+      <!-- چسباندن متن JSON -->
+      <div>
+        <label for="importChartTextarea" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">یا متن JSON چارت را اینجا Paste کنید:</label>
+        <textarea
+          id="importChartTextarea"
+          rows="6"
+          dir="ltr"
+          placeholder='{"title": "چارت درسی", "semesters": [{"semester": 1, "title": "نیم‌سال اول", "courses": [{"name": "ریاضی عمومی ۱", "theory": 3, "practical": 0, "type": "پایه"}]}]}'
+          class="ui-input w-full p-3 rounded-xl text-xs font-mono"
+        ></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelImportChartBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          انصراف
+        </button>
+        <button id="confirmImportChartBtn" type="button" class="btn-brand px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
+          ثبت و افزودن چارت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm delete custom chart modal -->
+  <!-- مودال تایید حذف چارت سفارشی -->
+  <div id="deleteChartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="ui-card w-full max-w-sm rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
+      <h3 class="text-base font-bold text-[var(--danger)]">حذف چارت سفارشی</h3>
+      <p id="deleteChartMessage" class="text-xs text-[var(--fg-soft)] leading-relaxed">
+        آیا از حذف این چارت و تمام وضعیت‌های ثبت‌شده آن مطمئن هستید؟
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelDeleteChartBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          انصراف
+        </button>
+        <button id="confirmDeleteChartBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+          حذف چارت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup and restore modal -->
+  <!-- مودال بکاپ و بازیابی -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="ui-card w-full max-w-lg rounded-2xl p-5 sm:p-6 space-y-5 max-h-[90vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between border-b border-[var(--line)] pb-3.5">
+        <div>
+          <h3 class="text-base font-bold text-[var(--fg)]">پشتیبان‌گیری و بازیابی اطلاعات</h3>
+          <p class="text-xs text-[var(--muted)] mt-0.5">ذخیره و انتقال وضعیت دروس، نام‌های ویرایش‌شده، دروس و چارت‌های سفارشی</p>
+        </div>
+        <button id="closeBackupModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="بستن">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- JSON file backup -->
+      <!-- بکاپ فایل JSON -->
+      <div class="ui-card-sub rounded-xl p-4 space-y-3">
+        <h4 class="text-xs font-bold text-[var(--fg)]">۱. فایل پشتیبان (JSON)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="downloadBackupBtn" type="button" class="btn-brand px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">
+            دانلود فایل بکاپ
+          </button>
+          <label class="btn-outline px-4 py-2.5 rounded-full text-xs font-bold text-center cursor-pointer">
+            بازیابی از فایل JSON
+            <input id="uploadBackupInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Text backup code for mobile -->
+      <!-- بکاپ متنی برای موبایل -->
+      <div class="ui-card-sub rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-bold text-[var(--fg)]">۲. کد بکاپ متنی (مناسب موبایل)</h4>
+          <button id="copyBackupCodeBtn" type="button" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+            کپی کد بکاپ
+          </button>
+        </div>
+        <textarea
+          id="backupCodeTextarea"
+          rows="4"
+          dir="ltr"
+          placeholder="کد بکاپ را اینجا کپی کنید یا برای بازیابی جای‌گذاری (Paste) نمایید..."
+          class="ui-input w-full p-3 rounded-xl text-xs font-mono"
+        ></textarea>
+        <button id="restoreBackupCodeBtn" type="button" class="btn-outline w-full px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">
+          بازیابی از کد متنی بالا
+        </button>
+      </div>
+
+      <!-- Reset data -->
+      <!-- بازنشانی داده‌ها -->
+      <div class="pt-3 border-t border-[var(--line)] flex items-center justify-between gap-3">
+        <span class="text-xs text-[var(--muted)]">بازگردانی چارت فعال به حالت پیش‌فرض</span>
+        <button id="openResetConfirmBtn" type="button" class="btn-soft-danger px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer">
+          بازنشانی کل داده‌ها
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add new course modal -->
+  <!-- مودال افزودن درس جدید -->
+  <div id="addCourseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="ui-card w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
+        <h3 class="text-base font-bold text-[var(--fg)]">افزودن درس جدید به ترم</h3>
+        <button id="closeAddCourseModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="بستن">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addCourseForm" class="space-y-3.5">
+        <div>
+          <label for="newCourseSemester" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">نیم‌سال</label>
+          <select id="newCourseSemester" class="ui-input w-full px-3 py-2.5 rounded-xl text-sm"></select>
+        </div>
+
+        <div>
+          <label for="newCourseName" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">عنوان درس</label>
+          <input
+            id="newCourseName"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="مثلاً: یادگیری ماشین"
+            class="ui-input w-full px-3 py-2.5 rounded-xl text-sm"
+          />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label for="newCourseType" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">نوع درس</label>
+            <select id="newCourseType" class="ui-input w-full px-2.5 py-2.5 rounded-xl text-xs sm:text-sm">
+              <option value="الزامی">الزامی</option>
+              <option value="اصلی">اصلی</option>
+              <option value="تخصصی">تخصصی</option>
+              <option value="پایه">پایه</option>
+              <option value="انتخابی">انتخابی</option>
+              <option value="اختیاری">اختیاری</option>
+              <option value="مهارتی">مهارتی</option>
+              <option value="عمومی">عمومی</option>
+            </select>
+          </div>
+          <div>
+            <label for="newCourseTheory" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">واحد نظری</label>
+            <input
+              id="newCourseTheory"
+              type="number"
+              min="0"
+              max="6"
+              step="0.25"
+              value="3"
+              class="ui-input w-full px-3 py-2.5 rounded-xl text-sm"
+            />
+          </div>
+          <div>
+            <label for="newCoursePractical" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">واحد عملی</label>
+            <input
+              id="newCoursePractical"
+              type="number"
+              min="0"
+              max="6"
+              step="0.25"
+              value="0"
+              class="ui-input w-full px-3 py-2.5 rounded-xl text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="newCoursePrereq" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">پیش‌نیاز (اختیاری)</label>
+            <input
+              id="newCoursePrereq"
+              type="text"
+              maxlength="120"
+              placeholder="مثلاً: ساختمان داده‌ها"
+              class="ui-input w-full px-3 py-2 rounded-xl text-xs"
+            />
+          </div>
+          <div>
+            <label for="newCourseCoreq" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">هم‌نیاز (اختیاری)</label>
+            <input
+              id="newCourseCoreq"
+              type="text"
+              maxlength="120"
+              placeholder="مثلاً: آزمایشگاه"
+              class="ui-input w-full px-3 py-2 rounded-xl text-xs"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelAddCourseBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+            انصراف
+          </button>
+          <button type="submit" class="btn-brand px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
+            افزودن درس
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm delete course modal -->
+  <!-- مودال تایید حذف درس -->
+  <div id="deleteCourseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="ui-card w-full max-w-sm rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
+      <h3 class="text-base font-bold text-[var(--fg)]">تایید حذف درس</h3>
+      <p id="deleteCourseMessage" class="text-xs text-[var(--fg-soft)] leading-relaxed">
+        آیا از حذف این درس اطمینان دارید؟
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelDeleteCourseBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          انصراف
+        </button>
+        <button id="confirmDeleteCourseBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+          حذف درس
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm reset all data modal -->
+  <!-- مودال تایید بازنشانی کل داده‌ها -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="ui-card w-full max-w-sm rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
+      <h3 class="text-base font-bold text-[var(--danger)]">بازنشانی کامل اطلاعات</h3>
+      <p class="text-xs text-[var(--fg-soft)] leading-relaxed">
+        تمام انتخاب‌ها، ویرایش‌های نام و دروس اضافه‌شده یا حذف‌شده برای چارت فعال پاک شده و به حالت پیش‌فرض برمی‌گردند. ادامه می‌دهید؟
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelResetBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          انصراف
+        </button>
+        <button id="confirmResetBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+          بله، بازنشانی شود
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification message -->
+  <!-- پیام اعلان (Toast) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toastContent" class="px-4 py-2.5 rounded-full text-xs font-bold border" style="box-shadow: var(--shadow-lg);"></div>
+  </div>
+
+  <!-- Floating mini CPU button at bottom-right to jump back to the central processor -->
+  <!-- دکمه شناور مینیاتوری چیپ CPU در گوشه پایین سمت راست برای بازگشت به پردازنده مرکزی -->
+  <button
+    id="floatingCpuFab"
+    type="button"
+    onclick="scrollToCentralCpu()"
+    title="بازگشت به پردازنده مرکزی"
+    aria-label="بازگشت به پردازنده مرکزی"
+    class="floating-cpu-fab"
+  >
+    <span id="fabMagicRingContainer" class="fab-magic-ring-wrap" aria-hidden="true"></span>
+    <span class="fab-cpu-core">
+      <span class="fab-pins-row fab-pins-top"><span class="fab-pin-h"></span><span class="fab-pin-h"></span><span class="fab-pin-h"></span></span>
+      <span class="fab-pins-row fab-pins-bottom"><span class="fab-pin-h"></span><span class="fab-pin-h"></span><span class="fab-pin-h"></span></span>
+      <span class="fab-pins-row fab-pins-left"><span class="fab-pin-v"></span><span class="fab-pin-v"></span><span class="fab-pin-v"></span></span>
+      <span class="fab-pins-row fab-pins-right"><span class="fab-pin-v"></span><span class="fab-pin-v"></span><span class="fab-pin-v"></span></span>
+      <span id="fabLogoContainer" class="w-full h-full flex items-center justify-center"></span>
+    </span>
+  </button>
+
+  <script>
+    /**
+     * Chart Yar (چارت یار) - Curriculum & Credit Tracker
+     * Author: Yasin Nakhli Sahraei (یاسین نخلی صحرائی)
+     * GitHub: https://github.com/DarkWinter83
+     *
+     * Default Computer Engineering curriculum charts
+     * Jundi-Shapur University of Technology, Dezful (1402, 1403, and 1404 intakes)
+     */
+    /**
+     * چارت‌های پیش‌فرض برنامه ترم‌بندی مهندسی کامپیوتر
+     * دانشگاه صنعتی جندی شاپور دزفول (ورودی ۱۴۰۲، ۱۴۰۳ و ۱۴۰۴)
+     */
+    const BUILTIN_CHARTS = {
+      '1402': {
+        id: '1402',
+        label: 'ورودی ۱۴۰۲',
+        title: 'برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۲',
+        subtitle: 'دانشگاه صنعتی جندی شاپور دزفول',
+        isBuiltIn: true,
+        semesters: [
+          {
+            semester: 1,
+            title: 'نیم‌سال اول',
+            courses: [
+              { id: 's1_c1', name: 'مبانی کامپیوتر و برنامه‌سازی', theory: 3, practical: 0, type: 'اصلی', coreq: 'کارگاه مبانی کامپیوتر' },
+              { id: 's1_c2', name: 'کارگاه مبانی کامپیوتر و برنامه‌سازی', theory: 0, practical: 1, type: 'اصلی', coreq: 'مبانی کامپیوتر' },
+              { id: 's1_c3', name: 'ریاضی عمومی ۱', theory: 3, practical: 0, type: 'پایه' },
+              { id: 's1_c4', name: 'فیزیک ۱', theory: 3, practical: 0, type: 'پایه' },
+              { id: 's1_c5', name: 'فارسی', theory: 3, practical: 0, type: 'عمومی' },
+              { id: 's1_c6', name: 'زبان خارجی', theory: 3, practical: 0, type: 'عمومی' },
+              { id: 's1_c7', name: 'تربیت بدنی', theory: 0, practical: 1, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 2,
+            title: 'نیم‌سال دوم',
+            courses: [
+              { id: 's2_c1', name: 'برنامه‌سازی پیشرفته', theory: 3, practical: 0, type: 'اصلی', prereq: 'مبانی کامپیوتر', coreq: 'کارگاه برنامه‌سازی پیشرفته' },
+              { id: 's2_c2', name: 'کارگاه برنامه‌سازی پیشرفته', theory: 0, practical: 1, type: 'اصلی', coreq: 'برنامه‌سازی پیشرفته' },
+              { id: 's2_c3', name: 'ریاضیات گسسته', theory: 3, practical: 0, type: 'اصلی', prereq: 'ریاضی ۱، مبانی کامپیوتر' },
+              { id: 's2_c4', name: 'ریاضی عمومی ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 's2_c5', name: 'فیزیک ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 's2_c6', name: 'معادلات دیفرانسیل', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 's2_c7', name: 'اندیشه اسلامی ۱', theory: 2, practical: 0, type: 'عمومی' },
+              { id: 's2_c8', name: 'کارگاه عمومی', theory: 0, practical: 1, type: 'پایه' },
+            ],
+          },
+          {
+            semester: 3,
+            title: 'نیم‌سال سوم',
+            courses: [
+              { id: 's3_c1', name: 'مدارهای منطقی', theory: 3, practical: 0, type: 'اصلی', coreq: 'ریاضیات گسسته' },
+              { id: 's3_c2', name: 'ساختمان داده‌ها و الگوریتم', theory: 3, practical: 0, type: 'اصلی', prereq: 'گسسته، برنامه‌سازی پیشرفته' },
+              { id: 's3_c3', name: 'جبر خطی کاربردی', theory: 3, practical: 0, type: 'اصلی', prereq: 'ریاضی عمومی ۲' },
+              { id: 's3_c4', name: 'زبان تخصصی', theory: 2, practical: 0, type: 'اصلی', prereq: 'زبان خارجی' },
+              { id: 's3_c5', name: 'آمار و احتمال مهندسی', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۲' },
+              { id: 's3_c6', name: 'آزمایشگاه فیزیک ۲', theory: 0, practical: 1, type: 'پایه', prereq: 'فیزیک ۲' },
+              { id: 's3_c7', name: 'ورزش ۱', theory: 0, practical: 1, type: 'عمومی', prereq: 'تربیت بدنی' },
+              { id: 's3_c8', name: 'اخلاق اسلامی', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 4,
+            title: 'نیم‌سال چهارم',
+            courses: [
+              { id: 's4_c1', name: 'معماری کامپیوتر', theory: 3, practical: 0, type: 'اصلی', prereq: 'مدارهای منطقی' },
+              { id: 's4_c2', name: 'طراحی الگوریتم', theory: 3, practical: 0, type: 'تخصصی', prereq: 'ساختمان داده‌ها' },
+              { id: 's4_c3', name: 'آزمایشگاه مدارهای منطقی', theory: 0, practical: 1, type: 'اصلی', prereq: 'مدارهای منطقی' },
+              { id: 's4_c4', name: 'مدارهای الکتریکی و الکترونیکی', theory: 3, practical: 0, type: 'اصلی', prereq: 'فیزیک ۲', coreq: 'معادلات دیفرانسیل' },
+              { id: 's4_c5', name: 'مباحث ویژه ۱', theory: 3, practical: 0, type: 'اختیاری', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 's4_c6', name: 'اقتصاد مهندسی', theory: 3, practical: 0, type: 'اختیاری' },
+              { id: 's4_c7', name: 'اندیشه اسلامی ۲', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 5,
+            title: 'نیم‌سال پنجم',
+            courses: [
+              { id: 's5_c1', name: 'ریزپردازنده و زبان اسمبلی', theory: 3, practical: 0, type: 'اصلی', prereq: 'معماری کامپیوتر' },
+              { id: 's5_c2', name: 'سیستم‌های عامل', theory: 3, practical: 0, type: 'اصلی', prereq: 'معماری کامپیوتر' },
+              { id: 's5_c3', name: 'آزمایشگاه معماری کامپیوتر', theory: 0, practical: 1, type: 'اصلی', prereq: 'معماری کامپیوتر، آز منطقی' },
+              { id: 's5_c4', name: 'آزمایشگاه مدارهای الکتریکی و الکترونیکی', theory: 0, practical: 1, type: 'اصلی', prereq: 'مدارهای الکتریکی، آز فیزیک ۲' },
+              { id: 's5_c5', name: 'روش پژوهش و ارائه', theory: 2, practical: 0, type: 'اصلی', prereq: 'زبان تخصصی' },
+              { id: 's5_c6', name: 'اصول طراحی پایگاه داده', theory: 3, practical: 0, type: 'تخصصی', prereq: 'ساختمان داده‌ها و الگوریتم' },
+              { id: 's5_c7', name: 'شبکه‌های کامپیوتری', theory: 3, practical: 0, type: 'اصلی', prereq: 'آمار و احتمال، معماری کامپیوتر', coreq: 'سیستم‌های عامل' },
+              { id: 's5_c8', name: 'تاریخ', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 6,
+            title: 'نیم‌سال ششم',
+            courses: [
+              { id: 's6_c1', name: 'نظریه زبان‌ها و ماشین‌ها', theory: 3, practical: 0, type: 'اصلی', prereq: 'ساختمان داده‌ها' },
+              { id: 's6_c2', name: 'آزمایشگاه سیستم‌های عامل', theory: 0, practical: 1, type: 'اصلی', prereq: 'سیستم‌های عامل' },
+              { id: 's6_c3', name: 'آزمایشگاه ریزپردازنده', theory: 0, practical: 1, type: 'اصلی', prereq: 'ریزپردازنده، آز معماری' },
+              { id: 's6_c4', name: 'آزمایشگاه شبکه‌های کامپیوتری', theory: 0, practical: 1, type: 'اصلی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 's6_c5', name: 'مهندسی نرم‌افزار ۱', theory: 3, practical: 0, type: 'اصلی', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 's6_c6', name: 'برنامه‌نویسی وب', theory: 3, practical: 0, type: 'تخصصی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 's6_c7', name: 'برنامه‌نویسی دستگاه‌های سیار', theory: 3, practical: 0, type: 'تخصصی', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 's6_c8', name: 'تفسیر', theory: 2, practical: 0, type: 'عمومی' },
+              { id: 's6_c9', name: 'کارآموزی تابستان سال سوم', theory: 0, practical: 1, type: 'اصلی', prereq: 'روش پژوهش و ارائه، گذراندن حداقل ۸۰ واحد' },
+            ],
+          },
+          {
+            semester: 7,
+            title: 'نیم‌سال هفتم',
+            courses: [
+              { id: 's7_c1', name: 'مهندسی نرم‌افزار ۲', theory: 3, practical: 0, type: 'تخصصی', prereq: 'مهندسی نرم‌افزار ۱' },
+              { id: 's7_c2', name: 'زبان‌های برنامه‌سازی', theory: 3, practical: 0, type: 'تخصصی', prereq: 'نظریه زبان‌ها و ماشین‌ها' },
+              { id: 's7_c3', name: 'مبانی و کاربردهای هوش مصنوعی', theory: 3, practical: 0, type: 'اختیاری', prereq: 'ساختمان داده‌ها و الگوریتم', coreq: 'جبر خطی کاربردی' },
+              { id: 's7_c4', name: 'مبانی رایانش ابری', theory: 3, practical: 0, type: 'تخصصی', prereq: 'شبکه، سیستم‌های عامل' },
+              { id: 's7_c5', name: 'پروژه پایانی', theory: 0, practical: 3, type: 'اصلی', prereq: 'روش پژوهش و ارائه، پس از گذراندن ۱۰۰ واحد' },
+              { id: 's7_c6', name: 'انقلاب اسلامی', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 8,
+            title: 'نیم‌سال هشتم',
+            courses: [
+              { id: 's8_c1', name: 'اصول طراحی کامپایلر', theory: 3, practical: 0, type: 'تخصصی', prereq: 'ساختمان داده‌ها و الگوریتم' },
+              { id: 's8_c2', name: 'سیستم‌های نهفته و بی‌درنگ', theory: 3, practical: 0, type: 'اختیاری', prereq: 'سیستم‌های عامل، ریزپردازنده' },
+              { id: 's8_c3', name: 'مبانی امنیت اطلاعات', theory: 3, practical: 0, type: 'تخصصی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 's8_c4', name: 'مبانی اینترنت اشیا', theory: 3, practical: 0, type: 'تخصصی', prereq: 'شبکه، ریزپردازنده' },
+              { id: 's8_c5', name: 'مباحث ویژه ۲', theory: 3, practical: 0, type: 'اختیاری', prereq: 'برنامه‌نویسی وب، پایگاه داده' },
+              { id: 's8_c6', name: 'دانش خانواده', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+        ],
+      },
+      '1403': {
+        id: '1403',
+        label: 'ورودی ۱۴۰۳',
+        title: 'برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۳',
+        subtitle: 'دانشگاه صنعتی جندی شاپور دزفول',
+        isBuiltIn: true,
+        semesters: [
+          {
+            semester: 1,
+            title: 'نیم‌سال اول',
+            courses: [
+              { id: 'y403_s1_c1', name: 'مبانی کامپیوتر و برنامه‌سازی', theory: 3, practical: 0, type: 'الزامی' },
+              { id: 'y403_s1_c2', name: 'کارگاه کامپیوتر', theory: 0, practical: 1, type: 'الزامی' },
+              { id: 'y403_s1_c3', name: 'ریاضی عمومی ۱', theory: 3, practical: 0, type: 'پایه' },
+              { id: 'y403_s1_c4', name: 'فیزیک ۱', theory: 3, practical: 0, type: 'پایه' },
+              { id: 'y403_s1_c5', name: 'زبان فارسی ۱', theory: 3, practical: 0, type: 'عمومی' },
+              { id: 'y403_s1_c6', name: 'زبان انگلیسی', theory: 3, practical: 0, type: 'عمومی' },
+              { id: 'y403_s1_c7', name: 'تربیت بدنی', theory: 0, practical: 1, type: 'عمومی' },
+              { id: 'y403_s1_c8', name: 'کارگاه عمومی', theory: 0, practical: 1, type: 'پایه' },
+            ],
+          },
+          {
+            semester: 2,
+            title: 'نیم‌سال دوم',
+            courses: [
+              { id: 'y403_s2_c1', name: 'برنامه‌سازی پیشرفته', theory: 3, practical: 0, type: 'الزامی', prereq: 'مبانی کامپیوتر' },
+              { id: 'y403_s2_c2', name: 'آشنایی با صنعت کامپیوتر', theory: 0.75, practical: 0.25, type: 'مهارتی' },
+              { id: 'y403_s2_c3', name: 'ریاضیات گسسته', theory: 3, practical: 0, type: 'الزامی' },
+              { id: 'y403_s2_c4', name: 'ریاضی عمومی ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 'y403_s2_c5', name: 'فیزیک ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'فیزیک ۱' },
+              { id: 'y403_s2_c6', name: 'معادلات دیفرانسیل', theory: 3, practical: 0, type: 'پایه', coreq: 'ریاضی عمومی ۲' },
+              { id: 'y403_s2_c7', name: 'اندیشه ۱', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 3,
+            title: 'نیم‌سال سوم',
+            courses: [
+              { id: 'y403_s3_c1', name: 'مدارهای منطقی', theory: 3, practical: 0, type: 'الزامی' },
+              { id: 'y403_s3_c2', name: 'داده ساختارها و الگوریتم‌ها', theory: 3, practical: 0, type: 'الزامی', prereq: 'گسسته', coreq: 'برنامه‌سازی پیشرفته' },
+              { id: 'y403_s3_c3', name: 'جبرخطی', theory: 3, practical: 0, type: 'الزامی', prereq: 'ریاضی عمومی ۲' },
+              { id: 'y403_s3_c4', name: 'زبان تخصصی کامپیوتر', theory: 2, practical: 0, type: 'الزامی', prereq: 'زبان انگلیسی، کارگاه کامپیوتر' },
+              { id: 'y403_s3_c5', name: 'آمار و احتمال مهندسی', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 'y403_s3_c6', name: 'آزمایشگاه فیزیک ۲', theory: 0, practical: 1, type: 'پایه', prereq: 'فیزیک ۲' },
+              { id: 'y403_s3_c7', name: 'ورزش ۱', theory: 0, practical: 1, type: 'عمومی', prereq: 'تربیت بدنی' },
+              { id: 'y403_s3_c8', name: 'اخلاق اسلامی', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 4,
+            title: 'نیم‌سال چهارم',
+            courses: [
+              { id: 'y403_s4_c1', name: 'معماری کامپیوتر', theory: 3, practical: 0, type: 'الزامی', prereq: 'مدارهای منطقی' },
+              { id: 'y403_s4_c2', name: 'طراحی الگوریتم‌ها', theory: 3, practical: 0, type: 'انتخابی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y403_s4_c3', name: 'آزمایشگاه مدارهای منطقی', theory: 0, practical: 1, type: 'الزامی', prereq: 'مدارهای منطقی' },
+              { id: 'y403_s4_c4', name: 'مدارهای الکتریکی و الکترونیکی', theory: 3, practical: 0, type: 'الزامی', prereq: 'فیزیک ۲، معادلات دیفرانسیل' },
+              { id: 'y403_s4_c5', name: 'مهارت‌های نرم شغلی', theory: 2, practical: 0, type: 'مهارتی', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 'y403_s4_c6', name: 'محاسبات عددی', theory: 3, practical: 0, type: 'انتخابی', prereq: 'معادلات دیفرانسیل' },
+              { id: 'y403_s4_c7', name: 'اندیشه اسلامی ۲', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 5,
+            title: 'نیم‌سال پنجم',
+            courses: [
+              { id: 'y403_s5_c1', name: 'طراحی سیستم‌های دیجیتال', theory: 3, practical: 0, type: 'الزامی', coreq: 'معماری کامپیوتر' },
+              { id: 'y403_s5_c2', name: 'سیستم‌های عامل', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها، معماری کامپیوتر' },
+              { id: 'y403_s5_c3', name: 'آزمایشگاه معماری کامپیوتر', theory: 0, practical: 1, type: 'الزامی', prereq: 'معماری کامپیوتر، آز منطقی' },
+              { id: 'y403_s5_c4', name: 'روش پژوهش و ارائه', theory: 3, practical: 0, type: 'الزامی', prereq: 'زبان تخصصی کامپیوتر' },
+              { id: 'y403_s5_c5', name: 'طراحی پایگاه داده', theory: 3, practical: 0, type: 'انتخابی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y403_s5_c6', name: 'شبکه‌های کامپیوتری', theory: 3, practical: 0, type: 'الزامی', coreq: 'سیستم‌های عامل' },
+              { id: 'y403_s5_c7', name: 'تاریخ', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 6,
+            title: 'نیم‌سال ششم',
+            courses: [
+              { id: 'y403_s6_c1', name: 'نظریه زبان‌ها و ماشین‌ها', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y403_s6_c2', name: 'آزمایشگاه سیستم‌های عامل', theory: 0, practical: 1, type: 'الزامی', prereq: 'سیستم‌های عامل' },
+              { id: 'y403_s6_c3', name: 'آز شبکه‌های کامپیوتری', theory: 0, practical: 1, type: 'الزامی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 'y403_s6_c4', name: 'تحلیل و طراحی نرم‌افزار', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y403_s6_c5', name: 'طراحی زبان‌های برنامه‌سازی', theory: 3, practical: 0, type: 'انتخابی', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 'y403_s6_c6', name: 'برنامه‌سازی موبایل', theory: 3, practical: 0, type: 'اختیاری', prereq: 'سیستم‌های عامل' },
+              { id: 'y403_s6_c7', name: 'آز مدارهای الکتریکی و الکترونیکی', theory: 0, practical: 1, type: 'الزامی', prereq: 'مدارهای الکتریکی و الکترونیکی' },
+              { id: 'y403_s6_c8', name: 'تفسیر', theory: 2, practical: 0, type: 'عمومی' },
+              { id: 'y403_s6_c9', name: 'کارآموزی (تابستان سال سوم)', theory: 0, practical: 2, type: 'مهارتی', prereq: 'روش پژوهش و ارائه، گذراندن حداقل ۸۰ واحد' },
+            ],
+          },
+          {
+            semester: 7,
+            title: 'نیم‌سال هفتم',
+            courses: [
+              { id: 'y403_s7_c1', name: 'مهندسی نرم‌افزار', theory: 3, practical: 0, type: 'انتخابی', prereq: 'تحلیل و طراحی نرم‌افزار' },
+              { id: 'y403_s7_c2', name: 'داده کاوی', theory: 3, practical: 0, type: 'انتخابی', prereq: 'داده ساختارها و الگوریتم‌ها، آمار و احتمال مهندسی' },
+              { id: 'y403_s7_c3', name: 'هوش مصنوعی', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها، آمار و احتمال مهندسی' },
+              { id: 'y403_s7_c4', name: 'مبانی اینترنت اشیاء', theory: 3, practical: 0, type: 'اختیاری', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 'y403_s7_c5', name: 'پروژه', theory: 0, practical: 3, type: 'اصلی', prereq: 'پس از گذراندن ۱۰۰ واحد' },
+              { id: 'y403_s7_c6', name: 'انقلاب اسلامی', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 8,
+            title: 'نیم‌سال هشتم',
+            courses: [
+              { id: 'y403_s8_c1', name: 'طراحی کامپایلرها', theory: 3, practical: 0, type: 'انتخابی', prereq: 'نظریه زبان‌ها، معماری کامپیوتر' },
+              { id: 'y403_s8_c2', name: 'سیستم‌های نهفته و بی‌درنگ', theory: 3, practical: 0, type: 'الزامی', prereq: 'معماری کامپیوتر' },
+              { id: 'y403_s8_c3', name: 'امنیت سیستم‌های کامپیوتری', theory: 3, practical: 0, type: 'الزامی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 'y403_s8_c4', name: 'مفاهیم پیشرفته کامپیوتر', theory: 3, practical: 0, type: 'اختیاری', prereq: 'برنامه‌سازی وب، پایگاه داده‌ها' },
+              { id: 'y403_s8_c5', name: 'آزمایشگاه مهندسی نرم‌افزار', theory: 0, practical: 1, type: 'اختیاری', prereq: 'مهندسی نرم‌افزار' },
+              { id: 'y403_s8_c6', name: 'دانش خانواده و جمعیت', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+        ],
+      },
+      '1404': {
+        id: '1404',
+        label: 'ورودی ۱۴۰۴',
+        title: 'برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۴',
+        subtitle: 'دانشگاه صنعتی جندی شاپور دزفول',
+        isBuiltIn: true,
+        semesters: [
+          {
+            semester: 1,
+            title: 'نیم‌سال اول',
+            courses: [
+              { id: 'y404_s1_c1', name: 'مبانی کامپیوتر و برنامه‌سازی', theory: 3, practical: 0, type: 'الزامی' },
+              { id: 'y404_s1_c2', name: 'کارگاه کامپیوتر', theory: 0, practical: 1, type: 'الزامی' },
+              { id: 'y404_s1_c3', name: 'ریاضی عمومی ۱', theory: 3, practical: 0, type: 'پایه' },
+              { id: 'y404_s1_c4', name: 'فیزیک ۱', theory: 3, practical: 0, type: 'پایه' },
+              { id: 'y404_s1_c5', name: 'زبان فارسی ۱', theory: 3, practical: 0, type: 'عمومی' },
+              { id: 'y404_s1_c6', name: 'زبان انگلیسی', theory: 3, practical: 0, type: 'عمومی' },
+              { id: 'y404_s1_c7', name: 'تربیت بدنی', theory: 0, practical: 1, type: 'عمومی' },
+              { id: 'y404_s1_c8', name: 'کارگاه عمومی', theory: 0, practical: 1, type: 'پایه' },
+            ],
+          },
+          {
+            semester: 2,
+            title: 'نیم‌سال دوم',
+            courses: [
+              { id: 'y404_s2_c1', name: 'برنامه‌سازی پیشرفته', theory: 3, practical: 0, type: 'الزامی', prereq: 'مبانی کامپیوتر' },
+              { id: 'y404_s2_c2', name: 'آشنایی با صنعت کامپیوتر', theory: 0.75, practical: 0.25, type: 'مهارتی' },
+              { id: 'y404_s2_c3', name: 'ریاضیات گسسته', theory: 3, practical: 0, type: 'الزامی' },
+              { id: 'y404_s2_c4', name: 'ریاضی عمومی ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 'y404_s2_c5', name: 'فیزیک ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'فیزیک ۱' },
+              { id: 'y404_s2_c6', name: 'معادلات دیفرانسیل', theory: 3, practical: 0, type: 'پایه', coreq: 'ریاضی عمومی ۲' },
+              { id: 'y404_s2_c7', name: 'اندیشه ۱', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 3,
+            title: 'نیم‌سال سوم',
+            courses: [
+              { id: 'y404_s3_c1', name: 'مدارهای منطقی', theory: 3, practical: 0, type: 'الزامی' },
+              { id: 'y404_s3_c2', name: 'داده ساختارها و الگوریتم‌ها', theory: 3, practical: 0, type: 'الزامی', prereq: 'گسسته', coreq: 'برنامه‌سازی پیشرفته' },
+              { id: 'y404_s3_c3', name: 'جبرخطی', theory: 3, practical: 0, type: 'الزامی', prereq: 'ریاضی عمومی ۲' },
+              { id: 'y404_s3_c4', name: 'زبان تخصصی کامپیوتر', theory: 2, practical: 0, type: 'الزامی', prereq: 'زبان انگلیسی، کارگاه کامپیوتر' },
+              { id: 'y404_s3_c5', name: 'آمار و احتمال مهندسی', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+              { id: 'y404_s3_c6', name: 'آزمایشگاه فیزیک ۲', theory: 0, practical: 1, type: 'پایه', prereq: 'فیزیک ۲' },
+              { id: 'y404_s3_c7', name: 'ورزش ۱', theory: 0, practical: 1, type: 'عمومی', prereq: 'تربیت بدنی' },
+              { id: 'y404_s3_c8', name: 'اخلاق اسلامی', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 4,
+            title: 'نیم‌سال چهارم',
+            courses: [
+              { id: 'y404_s4_c1', name: 'معماری کامپیوتر', theory: 3, practical: 0, type: 'الزامی', prereq: 'مدارهای منطقی' },
+              { id: 'y404_s4_c2', name: 'طراحی الگوریتم‌ها', theory: 3, practical: 0, type: 'انتخابی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y404_s4_c3', name: 'آزمایشگاه مدارهای منطقی', theory: 0, practical: 1, type: 'الزامی', prereq: 'مدارهای منطقی' },
+              { id: 'y404_s4_c4', name: 'مدارهای الکتریکی و الکترونیکی', theory: 3, practical: 0, type: 'الزامی', prereq: 'فیزیک ۲، معادلات دیفرانسیل' },
+              { id: 'y404_s4_c5', name: 'مهارت‌های نرم شغلی', theory: 2, practical: 0, type: 'مهارتی', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 'y404_s4_c6', name: 'محاسبات عددی', theory: 3, practical: 0, type: 'انتخابی', prereq: 'معادلات دیفرانسیل' },
+              { id: 'y404_s4_c7', name: 'اندیشه اسلامی ۲', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 5,
+            title: 'نیم‌سال پنجم',
+            courses: [
+              { id: 'y404_s5_c1', name: 'طراحی سیستم‌های دیجیتال', theory: 3, practical: 0, type: 'الزامی', coreq: 'معماری کامپیوتر' },
+              { id: 'y404_s5_c2', name: 'سیستم‌های عامل', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها، معماری کامپیوتر' },
+              { id: 'y404_s5_c3', name: 'آزمایشگاه معماری کامپیوتر', theory: 0, practical: 1, type: 'الزامی', prereq: 'معماری کامپیوتر، آز منطقی' },
+              { id: 'y404_s5_c4', name: 'روش پژوهش و ارائه', theory: 3, practical: 0, type: 'الزامی', prereq: 'زبان تخصصی کامپیوتر' },
+              { id: 'y404_s5_c5', name: 'طراحی پایگاه داده', theory: 3, practical: 0, type: 'انتخابی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y404_s5_c6', name: 'شبکه‌های کامپیوتری', theory: 3, practical: 0, type: 'الزامی', coreq: 'سیستم‌های عامل' },
+              { id: 'y404_s5_c7', name: 'تاریخ', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 6,
+            title: 'نیم‌سال ششم',
+            courses: [
+              { id: 'y404_s6_c1', name: 'نظریه زبان‌ها و ماشین‌ها', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y404_s6_c2', name: 'آزمایشگاه سیستم‌های عامل', theory: 0, practical: 1, type: 'الزامی', prereq: 'سیستم‌های عامل' },
+              { id: 'y404_s6_c3', name: 'آز شبکه‌های کامپیوتری', theory: 0, practical: 1, type: 'الزامی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 'y404_s6_c4', name: 'تحلیل و طراحی نرم‌افزار', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها' },
+              { id: 'y404_s6_c5', name: 'طراحی زبان‌های برنامه‌سازی', theory: 3, practical: 0, type: 'انتخابی', prereq: 'برنامه‌سازی پیشرفته' },
+              { id: 'y404_s6_c6', name: 'برنامه‌سازی موبایل', theory: 3, practical: 0, type: 'اختیاری', prereq: 'سیستم‌های عامل' },
+              { id: 'y404_s6_c7', name: 'آز مدارهای الکتریکی و الکترونیکی', theory: 0, practical: 1, type: 'الزامی', prereq: 'مدارهای الکتریکی و الکترونیکی' },
+              { id: 'y404_s6_c8', name: 'تفسیر', theory: 2, practical: 0, type: 'عمومی' },
+              { id: 'y404_s6_c9', name: 'کارآموزی (تابستان سال سوم)', theory: 0, practical: 2, type: 'مهارتی', prereq: 'روش پژوهش و ارائه، گذراندن حداقل ۸۰ واحد' },
+            ],
+          },
+          {
+            semester: 7,
+            title: 'نیم‌سال هفتم',
+            courses: [
+              { id: 'y404_s7_c1', name: 'مهندسی نرم‌افزار', theory: 3, practical: 0, type: 'انتخابی', prereq: 'تحلیل و طراحی نرم‌افزار' },
+              { id: 'y404_s7_c2', name: 'داده کاوی', theory: 3, practical: 0, type: 'انتخابی', prereq: 'داده ساختارها و الگوریتم‌ها، آمار و احتمال مهندسی' },
+              { id: 'y404_s7_c3', name: 'هوش مصنوعی', theory: 3, practical: 0, type: 'الزامی', prereq: 'داده ساختارها و الگوریتم‌ها، آمار و احتمال مهندسی' },
+              { id: 'y404_s7_c4', name: 'مبانی اینترنت اشیاء', theory: 3, practical: 0, type: 'اختیاری', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 'y404_s7_c5', name: 'پروژه', theory: 0, practical: 3, type: 'اصلی', prereq: 'پس از گذراندن ۱۰۰ واحد' },
+              { id: 'y404_s7_c6', name: 'انقلاب اسلامی', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+          {
+            semester: 8,
+            title: 'نیم‌سال هشتم',
+            courses: [
+              { id: 'y404_s8_c1', name: 'طراحی کامپایلرها', theory: 3, practical: 0, type: 'انتخابی', prereq: 'نظریه زبان‌ها، معماری کامپیوتر' },
+              { id: 'y404_s8_c2', name: 'سیستم‌های نهفته و بی‌درنگ', theory: 3, practical: 0, type: 'الزامی', prereq: 'معماری کامپیوتر' },
+              { id: 'y404_s8_c3', name: 'امنیت سیستم‌های کامپیوتری', theory: 3, practical: 0, type: 'الزامی', prereq: 'شبکه‌های کامپیوتری' },
+              { id: 'y404_s8_c4', name: 'مفاهیم پیشرفته کامپیوتر', theory: 3, practical: 0, type: 'اختیاری', prereq: 'برنامه‌سازی وب، پایگاه داده‌ها' },
+              { id: 'y404_s8_c5', name: 'آزمایشگاه مهندسی نرم‌افزار', theory: 0, practical: 1, type: 'اختیاری', prereq: 'مهندسی نرم‌افزار' },
+              { id: 'y404_s8_c6', name: 'دانش خانواده و جمعیت', theory: 2, practical: 0, type: 'عمومی' },
+            ],
+          },
+        ],
+      },
+    };
+
+    const SELECTED_YEAR_KEY = 'jsu_ce_selected_year_v1';
+    const CUSTOM_CHARTS_KEY = 'jsu_ce_custom_charts_v1';
+    const THEME_KEY = 'jsu_ce_theme_v1';
+    const VALID_COURSE_TYPES = new Set(['اصلی', 'تخصصی', 'پایه', 'اختیاری', 'عمومی', 'الزامی', 'انتخابی', 'مهارتی']);
+
+    // Suggested prompt for converting a chart image/PDF to compatible JSON
+    // پرامپت پیشنهادی برای تبدیل تصویر/PDF چارت به JSON سازگار
+    const AI_CONVERSION_PROMPT = `این چارت درسی را به فرمت JSON زیر تبدیل کن و فقط خود JSON معتبر را بدون هیچ توضیح اضافه‌ای برگردان:
+{
+  "title": "عنوان چارت و رشته (مثلاً: برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۵)",
+  "subtitle": "نام دانشگاه (اختیاری)",
+  "semesters": [
+    {
+      "semester": 1,
+      "title": "نیم‌سال اول",
+      "courses": [
+        {
+          "name": "عنوان درس",
+          "theory": 3,
+          "practical": 0,
+          "type": "الزامی",
+          "prereq": "",
+          "coreq": ""
+        }
+      ]
+    }
+  ]
+}
+قوانین:
+1. اعداد theory و practical حتماً به صورت عدد انگلیسی (صحیح یا اعشاری مثل 0.75) باشند.
+2. مقدار type یکی از گزینه‌های «الزامی»، «اصلی»، «تخصصی»، «پایه»، «انتخابی»، «اختیاری»، «مهارتی» یا «عمومی» باشد.
+3. اگر پیش‌نیاز یا هم‌نیاز ندارد، رشته خالی "" بگذار.`;
+
+    const SAMPLE_CHART_JSON = {
+      title: 'چارت نمونه کارشناسی',
+      subtitle: 'دانشگاه صنعتی جندی شاپور دزفول',
+      semesters: [
+        {
+          semester: 1,
+          title: 'نیم‌سال اول',
+          courses: [
+            { name: 'مبانی برنامه‌سازی', theory: 3, practical: 0, type: 'الزامی', prereq: '', coreq: 'کارگاه برنامه‌سازی' },
+            { name: 'کارگاه برنامه‌سازی', theory: 0, practical: 1, type: 'الزامی', prereq: '', coreq: 'مبانی برنامه‌سازی' },
+            { name: 'ریاضی عمومی ۱', theory: 3, practical: 0, type: 'پایه', prereq: '', coreq: '' },
+            { name: 'فارسی عمومی', theory: 3, practical: 0, type: 'عمومی', prereq: '', coreq: '' },
+          ],
+        },
+        {
+          semester: 2,
+          title: 'نیم‌سال دوم',
+          courses: [
+            { name: 'برنامه‌سازی پیشرفته', theory: 3, practical: 0, type: 'الزامی', prereq: 'مبانی برنامه‌سازی', coreq: '' },
+            { name: 'ریاضی عمومی ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱', coreq: '' },
+            { name: 'فیزیک ۱', theory: 3, practical: 0, type: 'پایه', prereq: '', coreq: '' },
+          ],
+        },
+      ],
+    };
+
+    // Application state
+    // وضعیت برنامه
+    let customCharts = [];
+    let activeChartId = '1402';
+    let courseStatuses = {};
+    let customNames = {};
+    let customCourses = [];
+    let deletedCourseIds = [];
+    let activeFocusedSemester = null;
+    let editingCourseId = null;
+    let pendingDeleteCourseId = null;
+    let pendingDeleteChartId = null;
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // Floating animation variables for CPU board and circuit traces
+    // متغیرهای انیمیشن شناور بورد CPU و مسیرهای مداری
+    let boardAnimFrameId = null;
+    let boardGeometry = null;
+    let hoveredChipKey = null;
+    const chipDampingMap = new Map();
+
+    // Manage light and dark theme synced with the official site palette
+    // مدیریت تم روشن و تاریک هماهنگ با پالت رسمی سایت
+    function applyTheme(theme) {
+      const normalized = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', normalized);
+      const sunIcon = document.getElementById('themeIconSun');
+      const moonIcon = document.getElementById('themeIconMoon');
+      if (sunIcon && moonIcon) {
+        if (normalized === 'dark') {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+      try {
+        localStorage.setItem(THEME_KEY, normalized);
+      } catch (err) {
+        console.error('خطا در ذخیره تم:', err);
+      }
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try {
+        const stored = localStorage.getItem(THEME_KEY);
+        if (stored === 'light' || stored === 'dark') {
+          saved = stored;
+        }
+      } catch (err) {
+        saved = 'dark';
+      }
+      applyTheme(saved);
+    }
+
+    // Convert English digits to Persian
+    // تبدیل ارقام انگلیسی به فارسی
+    function toFaDigits(value) {
+      const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(value).replace(/\d/g, (d) => fa[Number(d)]);
+    }
+
+    // Convert Persian and Arabic digits to English
+    // تبدیل ارقام فارسی و عربی به انگلیسی
+    function toEnDigits(value) {
+      return String(value ?? '')
+        .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    }
+
+    // Escape text to prevent XSS
+    // ایمن‌سازی متن برای جلوگیری از XSS
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Round fractional credit values
+    // رند کردن واحدهای اعشاری
+    function roundUnit(num) {
+      const parsed = Number(toEnDigits(num));
+      return Math.round((Number.isFinite(parsed) ? parsed : 0) * 100) / 100;
+    }
+
+    // Format credit value with Persian digits
+    // نمایش عدد واحد با ارقام فارسی
+    function formatUnit(num) {
+      return toFaDigits(roundUnit(num));
+    }
+
+    // Copy text to clipboard with full compatibility
+    // کپی متن به کلیپ‌بورد با سازگاری کامل
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      temp.setSelectionRange(0, temp.value.length);
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        console.error('خطا در کپی کردن:', err);
+        showToast('کپی خودکار انجام نشد؛ لطفاً دستی کپی کنید.', 'error');
+      } finally {
+        document.body.removeChild(temp);
+      }
+    }
+
+    // Show toast notification using the site palette
+    // نمایش پیام اعلان (Toast) با پالت سایت
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const content = document.getElementById('toastContent');
+      if (!box || !content) return;
+
+      content.textContent = message;
+      if (type === 'error') {
+        content.style.backgroundColor = 'var(--danger-soft)';
+        content.style.color = 'var(--danger)';
+        content.style.borderColor = 'var(--danger)';
+      } else if (type === 'info') {
+        content.style.backgroundColor = 'var(--surface)';
+        content.style.color = 'var(--fg)';
+        content.style.borderColor = 'var(--line-strong)';
+      } else {
+        content.style.backgroundColor = 'var(--ok-soft)';
+        content.style.color = 'var(--ok)';
+        content.style.borderColor = 'var(--ok)';
+      }
+
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    // Get list of all charts
+    // لیست همه چارت‌ها
+    function getAllCharts() {
+      return [...Object.values(BUILTIN_CHARTS), ...customCharts];
+    }
+
+    function getChartById(chartId = activeChartId) {
+      return BUILTIN_CHARTS[chartId] || customCharts.find((c) => c.id === chartId) || BUILTIN_CHARTS['1402'];
+    }
+
+    function hasChartId(chartId) {
+      return Boolean(BUILTIN_CHARTS[chartId] || customCharts.some((c) => c.id === chartId));
+    }
+
+    function getStorageKeys(chartId = activeChartId) {
+      return {
+        statuses: `jsu_ce_${chartId}_course_statuses_v1`,
+        customNames: `jsu_ce_${chartId}_custom_names_v1`,
+        customCourses: `jsu_ce_${chartId}_custom_courses_v1`,
+        deletedCourses: `jsu_ce_${chartId}_deleted_courses_v1`,
+      };
+    }
+
+    function getBaseCurriculum(chartId = activeChartId) {
+      return getChartById(chartId).semesters;
+    }
+
+    function getDefaultCourseIdSet(chartId = activeChartId) {
+      return new Set(getBaseCurriculum(chartId).flatMap((s) => s.courses.map((c) => c.id)));
+    }
+
+    function getEffectiveCurriculum(chartId = activeChartId) {
+      const deletedSet = new Set(deletedCourseIds);
+      return getBaseCurriculum(chartId).map((sem) => ({
+        semester: sem.semester,
+        title: sem.title,
+        courses: [
+          ...sem.courses.filter((c) => !deletedSet.has(c.id)),
+          ...customCourses.filter((c) => c.semester === sem.semester),
+        ],
+      }));
+    }
+
+    function getValidCourseIdSet(extraCustomCourses = customCourses, chartId = activeChartId) {
+      const ids = getDefaultCourseIdSet(chartId);
+      extraCustomCourses.forEach((c) => ids.add(c.id));
+      return ids;
+    }
+
+    function getCourseName(course) {
+      return customNames[course.id] || course.name;
+    }
+
+    function loadCustomCharts() {
+      customCharts = [];
+      try {
+        const raw = localStorage.getItem(CUSTOM_CHARTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            customCharts = parsed.filter(
+              (c) => c && typeof c === 'object' && typeof c.id === 'string' && !BUILTIN_CHARTS[c.id] && Array.isArray(c.semesters)
+            );
+          }
+        }
+      } catch (err) {
+        console.error('خطا در خواندن چارت‌های سفارشی:', err);
+      }
+    }
+
+    function saveCustomCharts() {
+      try {
+        localStorage.setItem(CUSTOM_CHARTS_KEY, JSON.stringify(customCharts));
+      } catch (err) {
+        console.error('خطا در ذخیره چارت‌های سفارشی:', err);
+      }
+    }
+
+    function loadFromStorage(chartId = activeChartId) {
+      courseStatuses = {};
+      customNames = {};
+      customCourses = [];
+      deletedCourseIds = [];
+      try {
+        const keys = getStorageKeys(chartId);
+        const rawCustomCourses = localStorage.getItem(keys.customCourses);
+        if (rawCustomCourses) {
+          const parsedCustom = JSON.parse(rawCustomCourses);
+          if (Array.isArray(parsedCustom)) {
+            customCourses = sanitizeCustomCourses(parsedCustom, chartId);
+          }
+        }
+        const rawDeleted = localStorage.getItem(keys.deletedCourses);
+        if (rawDeleted) {
+          const parsedDeleted = JSON.parse(rawDeleted);
+          if (Array.isArray(parsedDeleted)) {
+            deletedCourseIds = sanitizeDeletedIds(parsedDeleted, chartId);
+          }
+        }
+        const validIds = getValidCourseIdSet(customCourses, chartId);
+        const raw = localStorage.getItem(keys.statuses);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            courseStatuses = sanitizeStatuses(parsed, validIds);
+          }
+        }
+        const rawNames = localStorage.getItem(keys.customNames);
+        if (rawNames) {
+          const parsedNames = JSON.parse(rawNames);
+          if (parsedNames && typeof parsedNames === 'object') {
+            customNames = sanitizeCustomNames(parsedNames, validIds);
+          }
+        }
+      } catch (err) {
+        console.error('خطا در خواندن حافظه محلی:', err);
+      }
+    }
+
+    function saveToStorage(chartId = activeChartId) {
+      try {
+        const keys = getStorageKeys(chartId);
+        localStorage.setItem(keys.statuses, JSON.stringify(courseStatuses));
+        localStorage.setItem(keys.customNames, JSON.stringify(customNames));
+        localStorage.setItem(keys.customCourses, JSON.stringify(customCourses));
+        localStorage.setItem(keys.deletedCourses, JSON.stringify(deletedCourseIds));
+        localStorage.setItem(SELECTED_YEAR_KEY, chartId);
+      } catch (err) {
+        console.error('خطا در ذخیره حافظه محلی:', err);
+      }
+    }
+
+    function sanitizeStatuses(data, validIds = getValidCourseIdSet()) {
+      const clean = {};
+      for (const [id, status] of Object.entries(data)) {
+        if (validIds.has(id) && (status === 'passed' || status === 'in_progress')) {
+          clean[id] = status;
+        }
+      }
+      return clean;
+    }
+
+    function sanitizeCustomNames(data, validIds = getValidCourseIdSet()) {
+      const clean = {};
+      for (const [id, name] of Object.entries(data)) {
+        if (validIds.has(id) && typeof name === 'string') {
+          const trimmed = name.trim();
+          if (trimmed.length > 0 && trimmed.length <= 120) {
+            clean[id] = trimmed;
+          }
+        }
+      }
+      return clean;
+    }
+
+    function sanitizeCustomCourses(list, chartId = activeChartId) {
+      if (!Array.isArray(list)) return [];
+      const defaultIds = getDefaultCourseIdSet(chartId);
+      const validSemesters = new Set(getBaseCurriculum(chartId).map((s) => s.semester));
+      const seen = new Set();
+      const clean = [];
+      for (const item of list) {
+        if (!item || typeof item !== 'object') continue;
+        const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : '';
+        const semester = Number(item.semester);
+        const name = typeof item.name === 'string' ? item.name.trim() : '';
+        const theory = roundUnit(Math.max(0, Math.min(6, Number(item.theory) || 0)));
+        const practical = roundUnit(Math.max(0, Math.min(6, Number(item.practical) || 0)));
+        const type = VALID_COURSE_TYPES.has(item.type) ? item.type : 'اصلی';
+        const prereq = typeof item.prereq === 'string' ? item.prereq.trim().slice(0, 120) : '';
+        const coreq = typeof item.coreq === 'string' ? item.coreq.trim().slice(0, 120) : '';
+
+        if (!id || seen.has(id) || defaultIds.has(id)) continue;
+        if (!validSemesters.has(semester)) continue;
+        if (!name || name.length > 120 || theory + practical <= 0) continue;
+
+        seen.add(id);
+        const courseObj = { id, semester, name, theory, practical, type, isCustom: true };
+        if (prereq) courseObj.prereq = prereq;
+        if (coreq) courseObj.coreq = coreq;
+        clean.push(courseObj);
+      }
+      return clean;
+    }
+
+    function sanitizeDeletedIds(list, chartId = activeChartId) {
+      if (!Array.isArray(list)) return [];
+      const defaultIds = getDefaultCourseIdSet(chartId);
+      return Array.from(new Set(list.filter((id) => typeof id === 'string' && defaultIds.has(id))));
+    }
+
+    // Parse and normalize imported chart JSON
+    // پارس و استانداردسازی چارت ورودی از JSON
+    function parseAndNormalizeChartJson(rawInput, overrideTitle = '', overrideSubtitle = '') {
+      let cleanedText = String(rawInput || '').trim();
+      cleanedText = cleanedText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+      let parsed;
+      try {
+        parsed = JSON.parse(cleanedText);
+      } catch (err) {
+        throw new Error('ساختار JSON معتبر نیست. لطفاً سینتکس فایل یا متن را بررسی کنید.');
+      }
+
+      let rawSemesters = [];
+      let jsonTitle = '';
+      let jsonSubtitle = '';
+
+      if (Array.isArray(parsed)) {
+        rawSemesters = parsed;
+      } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.semesters)) {
+        rawSemesters = parsed.semesters;
+        jsonTitle = typeof parsed.title === 'string' ? parsed.title.trim() : '';
+        jsonSubtitle = typeof parsed.subtitle === 'string' ? parsed.subtitle.trim() : '';
+      } else {
+        throw new Error('فرمت JSON باید شامل آرایه "semesters" باشد.');
+      }
+
+      if (rawSemesters.length === 0) {
+        throw new Error('هیچ نیم‌سالی در فایل JSON پیدا نشد.');
+      }
+
+      const chartId = `custom_chart_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const normalizedSemesters = [];
+      const seenCourseIds = new Set();
+
+      rawSemesters.forEach((sem, semIdx) => {
+        if (!sem || typeof sem !== 'object' || !Array.isArray(sem.courses)) return;
+        const parsedSemNum = Number(toEnDigits(sem.semester));
+        const semNum = Number.isInteger(parsedSemNum) && parsedSemNum > 0 ? parsedSemNum : semIdx + 1;
+        const semTitle =
+          typeof sem.title === 'string' && sem.title.trim()
+            ? sem.title.trim().slice(0, 80)
+            : `نیم‌سال ${toFaDigits(semNum)}`;
+
+        const courses = [];
+        sem.courses.forEach((c, cIdx) => {
+          if (!c || typeof c !== 'object') return;
+          const name = typeof c.name === 'string' ? c.name.trim().slice(0, 120) : '';
+          if (!name) return;
+
+          let theory = roundUnit(Math.max(0, Math.min(12, roundUnit(c.theory ?? 0))));
+          let practical = roundUnit(Math.max(0, Math.min(12, roundUnit(c.practical ?? 0))));
+          if (theory + practical <= 0 && c.units !== undefined) {
+            theory = roundUnit(Math.max(0, Math.min(12, roundUnit(c.units))));
+          }
+          if (theory + practical <= 0) theory = 1;
+
+          const rawType = typeof c.type === 'string' ? c.type.trim() : '';
+          const type = VALID_COURSE_TYPES.has(rawType) ? rawType : rawType ? rawType.slice(0, 20) : 'اصلی';
+          const prereq = typeof c.prereq === 'string' ? c.prereq.trim().slice(0, 120) : '';
+          const coreq = typeof c.coreq === 'string' ? c.coreq.trim().slice(0, 120) : '';
+
+          let id = typeof c.id === 'string' && c.id.trim() ? c.id.trim() : `${chartId}_s${semNum}_c${cIdx + 1}`;
+          if (seenCourseIds.has(id)) {
+            id = `${chartId}_s${semNum}_c${cIdx + 1}_${Math.random().toString(36).slice(2, 5)}`;
+          }
+          seenCourseIds.add(id);
+
+          const courseObj = { id, name, theory, practical, type };
+          if (prereq && prereq !== '-') courseObj.prereq = prereq;
+          if (coreq && coreq !== '-') courseObj.coreq = coreq;
+          courses.push(courseObj);
+        });
+
+        normalizedSemesters.push({
+          semester: semNum,
+          title: semTitle,
+          courses,
+        });
+      });
+
+      const totalCourses = normalizedSemesters.reduce((sum, s) => sum + s.courses.length, 0);
+      if (normalizedSemesters.length === 0 || totalCourses === 0) {
+        throw new Error('هیچ درس معتبری در نیم‌سال‌های JSON یافت نشد.');
+      }
+
+      normalizedSemesters.sort((a, b) => a.semester - b.semester);
+
+      const finalTitle = (overrideTitle.trim() || jsonTitle || `چارت سفارشی ${toFaDigits(customCharts.length + 1)}`).slice(0, 120);
+      const finalSubtitle = (overrideSubtitle.trim() || jsonSubtitle || 'چارت واردشده با فرمت JSON').slice(0, 120);
+
+      return {
+        id: chartId,
+        label: finalTitle,
+        title: finalTitle,
+        subtitle: finalSubtitle,
+        isBuiltIn: false,
+        createdAt: new Date().toISOString(),
+        semesters: normalizedSemesters,
+      };
+    }
+
+    function selectChart(chartId, silent = false) {
+      if (!hasChartId(chartId)) return;
+      activeChartId = chartId;
+      activeFocusedSemester = null;
+      editingCourseId = null;
+      try {
+        localStorage.setItem(SELECTED_YEAR_KEY, chartId);
+      } catch (err) {
+        console.error('خطا در ذخیره چارت فعال:', err);
+      }
+      loadFromStorage(chartId);
+      renderAll();
+      if (!silent) {
+        const chart = getChartById(chartId);
+        showToast(`چارت «${chart.label || chart.title}» فعال شد.`, 'info');
+      }
+    }
+
+    // Render chart switcher buttons (pill style matching the site dashboard)
+    // رندر دکمه‌های انتخاب چارت (سبک قرصی هماهنگ با داشبورد سایت)
+    function renderChartsHeaderUI() {
+      const activeChart = getChartById(activeChartId);
+      document.title = `${activeChart.title} | ${activeChart.subtitle}`;
+      const mainTitle = document.getElementById('pageMainTitle');
+      const subTitle = document.getElementById('pageSubTitle');
+      if (mainTitle) mainTitle.textContent = activeChart.title;
+      if (subTitle) subTitle.textContent = activeChart.subtitle;
+
+      const switcher = document.getElementById('chartSwitcherContainer');
+      if (!switcher) return;
+
+      switcher.innerHTML = getAllCharts()
+        .map((chart) => {
+          const isActive = chart.id === activeChartId;
+          const displayLabel = chart.label || chart.title;
+
+          if (chart.isBuiltIn) {
+            return `
+              <button
+                type="button"
+                onclick="selectChart('${chart.id}')"
+                class="px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer ${
+                  isActive ? 'btn-brand font-bold' : 'btn-outline font-medium'
+                }"
+              >
+                ${escapeHtml(displayLabel)}
+              </button>
+            `;
+          }
+
+          return `
+            <div class="inline-flex items-center rounded-full overflow-hidden border ${
+              isActive
+                ? 'bg-[var(--brand)] text-[var(--on-brand)] border-transparent'
+                : 'bg-[var(--surface)] text-[var(--fg-soft)] border-[var(--line)] hover:border-[var(--line-strong)]'
+            }">
+              <button
+                type="button"
+                onclick="selectChart('${chart.id}')"
+                class="px-3 py-1.5 text-xs font-semibold transition cursor-pointer max-w-[150px] truncate"
+                title="${escapeHtml(chart.title)}"
+              >
+                ${escapeHtml(displayLabel)}
+              </button>
+              <button
+                type="button"
+                onclick="openDeleteChartModal('${chart.id}')"
+                title="حذف این چارت"
+                class="pl-2.5 pr-1.5 py-1.5 text-[11px] transition cursor-pointer ${
+                  isActive ? 'text-white/80 hover:text-white' : 'text-[var(--muted)] hover:text-[var(--danger)]'
+                }"
+              >
+                ✕
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openImportChartModal() {
+      document.getElementById('importChartTitleInput').value = '';
+      document.getElementById('importChartSubtitleInput').value = '';
+      document.getElementById('importChartTextarea').value = '';
+      document.getElementById('aiPromptPreview').textContent = AI_CONVERSION_PROMPT;
+      const modal = document.getElementById('importChartModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImportChartModal() {
+      const modal = document.getElementById('importChartModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadSampleChartJson() {
+      const blob = new Blob([JSON.stringify(SAMPLE_CHART_JSON, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sample-university-chart.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل نمونه JSON دانلود شد.');
+    }
+
+    function openDeleteChartModal(chartId) {
+      const chart = customCharts.find((c) => c.id === chartId);
+      if (!chart) return;
+      pendingDeleteChartId = chartId;
+      document.getElementById('deleteChartMessage').textContent = `آیا از حذف چارت «${chart.title}» و تمام واحدهای ثبت‌شده آن مطمئن هستید؟`;
+      const modal = document.getElementById('deleteChartModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteChartModal() {
+      pendingDeleteChartId = null;
+      const modal = document.getElementById('deleteChartModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteChart() {
+      if (!pendingDeleteChartId) return;
+      const id = pendingDeleteChartId;
+      const keys = getStorageKeys(id);
+      try {
+        localStorage.removeItem(keys.statuses);
+        localStorage.removeItem(keys.customNames);
+        localStorage.removeItem(keys.customCourses);
+        localStorage.removeItem(keys.deletedCourses);
+      } catch (err) {
+        console.error(err);
+      }
+
+      customCharts = customCharts.filter((c) => c.id !== id);
+      saveCustomCharts();
+      if (activeChartId === id) {
+        activeChartId = '1402';
+        localStorage.setItem(SELECTED_YEAR_KEY, activeChartId);
+      }
+      loadFromStorage(activeChartId);
+      renderAll();
+      closeDeleteChartModal();
+      showToast('چارت سفارشی با موفقیت حذف شد.', 'info');
+    }
+
+    // Minimal and consistent badge style for course type
+    // استایل مینیمال و هماهنگ برای برچسب نوع درس
+    function getCourseTypeStyle(type) {
+      switch (type) {
+        case 'تخصصی':
+          return 'bg-[var(--brand-soft)] text-[var(--brand-text)]';
+        case 'اختیاری':
+        case 'انتخابی':
+          return 'bg-[var(--warn-soft)] text-[var(--warn)]';
+        case 'مهارتی':
+          return 'bg-[var(--ok-soft)] text-[var(--ok)]';
+        case 'اصلی':
+        case 'الزامی':
+        case 'پایه':
+        default:
+          return 'bg-[var(--bg-soft)] text-[var(--fg-soft)] border border-[var(--line)]';
+      }
+    }
+
+    // Normalize Persian text for smart prerequisite/corequisite matching
+    // نرمال‌سازی متن فارسی برای تطبیق هوشمند پیش‌نیاز و هم‌نیاز
+    function normalizeFaText(text) {
+      return toEnDigits(String(text || ''))
+        .replace(/[يی]/g, 'ی')
+        .replace(/[كک]/g, 'ک')
+        .replace(/آ/g, 'ا')
+        .replace(/[أإ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/[\u200c\u200f\u064b-\u065f]/g, ' ')
+        .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    // Split prerequisite/corequisite text into individual items
+    // تفکیک متن پیش‌نیاز یا هم‌نیاز به موارد جداگانه
+    function splitRequirements(reqText) {
+      return String(reqText || '')
+        .split(/[،,؛;]+/)
+        .map((s) => s.trim())
+        .filter((s) => s && s !== '-');
+    }
+
+    // Check if a prerequisite or corequisite requirement is satisfied by passed courses or credit threshold
+    // بررسی پاس شدن پیش‌نیاز یا هم‌نیاز بر اساس دروس پاس‌شده یا حدنصاب واحد
+    function isRequirementPassed(reqText, allCourses, passedUnits) {
+      const normReq = normalizeFaText(reqText);
+      if (!normReq) return false;
+
+      // Check credit-count condition (e.g. passing at least 80 or 100 units)
+      // بررسی شرط تعداد واحد (مثل گذراندن حداقل ۸۰ یا ۱۰۰ واحد)
+      const unitMatch = normReq.match(/(?:گذراندن|حداقل|پس از)\D*(\d{2,3})|(\d{2,3})\s*واحد/);
+      if (unitMatch) {
+        const neededUnits = Number(unitMatch[1] || unitMatch[2]);
+        if (Number.isFinite(neededUnits) && neededUnits > 0) {
+          return passedUnits >= neededUnits;
+        }
+      }
+
+      const isReqLab = /^(از|ازمایشگاه|کارگاه)\b/.test(normReq);
+      const cleanReq = normReq
+        .replace(/^(ازمایشگاه|از|کارگاه)\s+/, '')
+        .replace(/\bعمومی\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const reqTokens = cleanReq.split(' ').filter((t) => t.length > 0 && t !== 'و' && t !== 'در');
+
+      return allCourses.some((course) => {
+        if (courseStatuses[course.id] !== 'passed') return false;
+
+        const candidates = [course.name, customNames[course.id]].filter(Boolean);
+        return candidates.some((cand) => {
+          const normCand = normalizeFaText(cand);
+          if (normCand === normReq) return true;
+
+          const isCandLab = /^(از|ازمایشگاه|کارگاه)\b/.test(normCand);
+          if (isReqLab !== isCandLab) return false;
+
+          const cleanCand = normCand
+            .replace(/^(ازمایشگاه|از|کارگاه)\s+/, '')
+            .replace(/\bعمومی\b/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          if (!cleanReq || !cleanCand) return false;
+          if (cleanCand === cleanReq) return true;
+
+          // Match numbers (e.g. Math 1 vs Math 2) strictly so 1 does not match 2
+          // تطبیق دقیق اعداد (مثل ریاضی ۱ و ۲) تا با هم اشتباه نشوند
+          const reqNums = cleanReq.match(/\d+/g) || [];
+          const candNums = cleanCand.match(/\d+/g) || [];
+          if (reqNums.length > 0 && reqNums.join(',') !== candNums.join(',')) return false;
+
+          if (cleanCand.includes(cleanReq) || cleanReq.includes(cleanCand)) return true;
+
+          if (reqTokens.length > 0) {
+            const matched = reqTokens.filter((t) => cleanCand.includes(t));
+            if (matched.length === reqTokens.length) return true;
+          }
+          return false;
+        });
+      });
+    }
+
+    // Render prerequisite/corequisite chips (green with checkmark when passed)
+    // رندر برچسب‌های پیش‌نیاز و هم‌نیاز (سبز و تیک‌دار در صورت پاس شدن)
+    function renderRequirementChips(reqStr, label, allCourses, passedUnits) {
+      const items = splitRequirements(reqStr);
+      if (items.length === 0) return '';
+      return `
+        <span class="inline-flex flex-wrap items-center gap-1">
+          <span class="text-[var(--muted)]">${label}:</span>
+          ${items
+            .map((item) => {
+              const passed = isRequirementPassed(item, allCourses, passedUnits);
+              return passed
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-[var(--ok-soft)] text-[var(--ok)] border" style="border-color: color-mix(in srgb, var(--ok) 40%, transparent);">✓ ${escapeHtml(item)}</span>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--surface)] text-[var(--fg-soft)] border border-[var(--line)]">${escapeHtml(item)}</span>`;
+            })
+            .join('')}
+        </span>
+      `;
+    }
+
+    // Toggle a single course status (passed / in_progress / cleared)
+    // تغییر وضعیت یک درس (پاس شده / در حال گذراندن / بدون وضعیت)
+    function toggleCourseStatus(courseId, targetStatus) {
+      if (courseStatuses[courseId] === targetStatus) {
+        delete courseStatuses[courseId];
+      } else {
+        courseStatuses[courseId] = targetStatus;
+      }
+      saveToStorage();
+      renderAll();
+    }
+
+    // Batch update all courses in a semester
+    // تغییر دسته‌جمعی وضعیت تمام دروس یک ترم
+    function setSemesterStatus(semesterNumber, targetStatus) {
+      const sem = getEffectiveCurriculum().find((s) => s.semester === semesterNumber);
+      if (!sem) return;
+      sem.courses.forEach((course) => {
+        if (targetStatus === null) {
+          delete courseStatuses[course.id];
+        } else {
+          courseStatuses[course.id] = targetStatus;
+        }
+      });
+      saveToStorage();
+      renderAll();
+    }
+
+    // Start inline editing of a course name
+    // شروع ویرایش مستقیم نام درس
+    function startEditCourseName(courseId) {
+      editingCourseId = courseId;
+      renderSemesters();
+      const input = document.getElementById(`edit-input-${courseId}`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    // Cancel inline editing of a course name
+    // لغو ویرایش نام درس
+    function cancelEditCourseName() {
+      editingCourseId = null;
+      renderSemesters();
+    }
+
+    // Save edited course name
+    // ذخیره نام ویرایش‌شده درس
+    function saveEditCourseName(courseId) {
+      const input = document.getElementById(`edit-input-${courseId}`);
+      if (!input) return;
+      const newName = input.value.trim();
+      if (!newName) {
+        showToast('نام درس نمی‌تواند خالی باشد.', 'error');
+        input.focus();
+        return;
+      }
+
+      const customCourse = customCourses.find((c) => c.id === courseId);
+      if (customCourse) {
+        customCourse.name = newName;
+        delete customNames[courseId];
+      } else {
+        const originalCourse = getBaseCurriculum().flatMap((s) => s.courses).find((c) => c.id === courseId);
+        if (originalCourse && newName === originalCourse.name) {
+          delete customNames[courseId];
+        } else {
+          customNames[courseId] = newName;
+        }
+      }
+
+      editingCourseId = null;
+      saveToStorage();
+      renderAll();
+      showToast('نام درس با موفقیت ذخیره شد.');
+    }
+
+    // Reset a renamed course back to its default name
+    // بازگردانی نام درس به حالت پیش‌فرض
+    function resetCourseName(courseId) {
+      delete customNames[courseId];
+      editingCourseId = null;
+      saveToStorage();
+      renderAll();
+      showToast('نام درس به حالت پیش‌فرض بازگردانده شد.', 'info');
+    }
+
+    // Open modal to add a new course to a semester
+    // باز کردن مودال افزودن درس جدید به ترم
+    function openAddCourseModal(semesterNumber = 1) {
+      const semSelect = document.getElementById('newCourseSemester');
+      const semesters = getEffectiveCurriculum();
+      semSelect.innerHTML = semesters
+        .map((s) => `<option value="${s.semester}">${escapeHtml(s.title)}</option>`)
+        .join('');
+      semSelect.value = String(semesterNumber);
+
+      document.getElementById('newCourseName').value = '';
+      document.getElementById('newCourseType').value = activeChartId === '1402' ? 'اصلی' : 'الزامی';
+      document.getElementById('newCourseTheory').value = '3';
+      document.getElementById('newCoursePractical').value = '0';
+      document.getElementById('newCoursePrereq').value = '';
+      document.getElementById('newCourseCoreq').value = '';
+
+      const modal = document.getElementById('addCourseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('newCourseName').focus(), 50);
+    }
+
+    function closeAddCourseModal() {
+      const modal = document.getElementById('addCourseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Open delete course confirmation modal
+    // باز کردن مودال تایید حذف درس
+    function openDeleteCourseModal(courseId) {
+      const course = getEffectiveCurriculum().flatMap((s) => s.courses).find((c) => c.id === courseId);
+      if (!course) return;
+      pendingDeleteCourseId = courseId;
+      document.getElementById('deleteCourseMessage').textContent = `آیا از حذف درس «${getCourseName(course)}» مطمئن هستید؟`;
+      const modal = document.getElementById('deleteCourseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteCourseModal() {
+      pendingDeleteCourseId = null;
+      const modal = document.getElementById('deleteCourseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteCourse() {
+      if (!pendingDeleteCourseId) return;
+      const id = pendingDeleteCourseId;
+      const defaultIds = getDefaultCourseIdSet();
+
+      if (defaultIds.has(id)) {
+        if (!deletedCourseIds.includes(id)) {
+          deletedCourseIds.push(id);
+        }
+      } else {
+        customCourses = customCourses.filter((c) => c.id !== id);
+      }
+
+      delete courseStatuses[id];
+      delete customNames[id];
+      if (editingCourseId === id) editingCourseId = null;
+
+      saveToStorage();
+      renderAll();
+      closeDeleteCourseModal();
+      showToast('درس با موفقیت حذف شد.', 'info');
+    }
+
+    // Calculate overall credit and course statistics
+    // محاسبه آمار کلی واحدها و دروس
+    function calculateStats() {
+      const effectiveCurriculum = getEffectiveCurriculum();
+      let totalUnits = 0;
+      let passedUnits = 0;
+      let inProgressUnits = 0;
+      let totalCourses = 0;
+      let passedCourses = 0;
+      let inProgressCourses = 0;
+
+      effectiveCurriculum.forEach((sem) => {
+        sem.courses.forEach((course) => {
+          const units = roundUnit(course.theory + course.practical);
+          const status = courseStatuses[course.id];
+          totalUnits = roundUnit(totalUnits + units);
+          totalCourses += 1;
+
+          if (status === 'passed') {
+            passedUnits = roundUnit(passedUnits + units);
+            passedCourses += 1;
+          } else if (status === 'in_progress') {
+            inProgressUnits = roundUnit(inProgressUnits + units);
+            inProgressCourses += 1;
+          }
+        });
+      });
+
+      const remainingUnits = roundUnit(totalUnits - passedUnits - inProgressUnits);
+      const remainingCourses = totalCourses - passedCourses - inProgressCourses;
+
+      return {
+        totalUnits,
+        passedUnits,
+        inProgressUnits,
+        remainingUnits,
+        totalCourses,
+        passedCourses,
+        inProgressCourses,
+        remainingCourses,
+      };
+    }
+
+    // Render overall progress summary cards and progress bar
+    // رندر کارت‌های گزارش کلی و نوار پیشرفت
+    function renderSummary() {
+      const stats = calculateStats();
+
+      document.getElementById('statPassedUnits').textContent = formatUnit(stats.passedUnits);
+      document.getElementById('statPassedCourses').textContent = `${toFaDigits(stats.passedCourses)} درس`;
+
+      document.getElementById('statInProgressUnits').textContent = formatUnit(stats.inProgressUnits);
+      document.getElementById('statInProgressCourses').textContent = `${toFaDigits(stats.inProgressCourses)} درس`;
+
+      document.getElementById('statRemainingUnits').textContent = formatUnit(stats.remainingUnits);
+      document.getElementById('statRemainingCourses').textContent = `${toFaDigits(stats.remainingCourses)} درس`;
+
+      document.getElementById('statTotalUnits').textContent = formatUnit(stats.totalUnits);
+      document.getElementById('statTotalCourses').textContent = `${toFaDigits(stats.totalCourses)} درس در ${toFaDigits(getBaseCurriculum().length)} ترم`;
+
+      const passedPct = stats.totalUnits ? Math.round((stats.passedUnits / stats.totalUnits) * 100) : 0;
+      const inProgressPct = stats.totalUnits ? Math.round((stats.inProgressUnits / stats.totalUnits) * 100) : 0;
+      const remainingPct = Math.max(0, 100 - passedPct - inProgressPct);
+
+      document.getElementById('overallPercentBadge').textContent = `${toFaDigits(passedPct)}٪ تکمیل شده`;
+      document.getElementById('barPassed').style.width = `${stats.totalUnits ? (stats.passedUnits / stats.totalUnits) * 100 : 0}%`;
+      document.getElementById('barInProgress').style.width = `${stats.totalUnits ? (stats.inProgressUnits / stats.totalUnits) * 100 : 0}%`;
+
+      document.getElementById('legendPassedPct').textContent = `${toFaDigits(passedPct)}٪`;
+      document.getElementById('legendInProgressPct').textContent = `${toFaDigits(inProgressPct)}٪`;
+      document.getElementById('legendRemainingPct').textContent = `${toFaDigits(remainingPct)}٪`;
+
+      document.getElementById('remainingSummaryPill').textContent = `مجموع باقی‌مانده: ${formatUnit(stats.remainingUnits)} واحد`;
+    }
+
+    // Render active state of filter buttons
+    // رندر وضعیت فعال دکمه‌های فیلتر
+    function renderFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isActive = btn.dataset.filter === currentFilter;
+        btn.className = isActive
+          ? 'filter-btn btn-brand px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer'
+          : 'filter-btn btn-outline px-3.5 py-2 rounded-full text-xs font-medium transition cursor-pointer';
+      });
+    }
+
+    // Association triangle & laptop logo (inspired by the official logo) for the central CPU chip
+    // لوگوی مثلثی و لپ‌تاپ انجمن (الهام‌گرفته از لوگوی رسمی) برای مرکز چیپ CPU
+    function getCentralTriangleLogoSvg(clipId = 'laptopScreenClip') {
+      return `
+        <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-sm" aria-label="لوگوی انجمن علمی مهندسی کامپیوتر">
+          <defs>
+            <clipPath id="${clipId}">
+              <polygon points="75,54 128,54 176,136 75,136" />
+            </clipPath>
+          </defs>
+          <!-- Outer dark/black triangle -->
+          <!-- مثلث بیرونی مشکی/تیره -->
+          <polygon points="120,14 232,202 8,202" fill="#0d0e12" />
+          <!-- White/silver triangle border -->
+          <!-- خط سفید/نقره‌ای مثلث -->
+          <polygon points="120,23 224,197 16,197" fill="none" stroke="#f1f5f9" stroke-width="3.2" stroke-linejoin="miter" />
+          <!-- Brand red triangle border -->
+          <!-- خط قرمز برند مثلث -->
+          <polygon points="120,31 216,192 24,192" fill="none" stroke="var(--brand)" stroke-width="5.5" stroke-linejoin="miter" />
+          <!-- Inner dark triangle -->
+          <!-- مثلث داخلی تیره -->
+          <polygon points="120,40 208,187 32,187" fill="#181920" />
+
+          <!-- Laptop screen bezel -->
+          <!-- قاب صفحه نمایش لپ‌تاپ -->
+          <polygon points="68,46 130,46 184,142 68,142" fill="#e2e8f0" stroke="#0d0e12" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- Black laptop screen -->
+          <!-- صفحه مشکی لپ‌تاپ -->
+          <polygon points="75,54 127,54 175,136 75,136" fill="#08090c" />
+
+          <!-- Red and white binary code on screen -->
+          <!-- کدهای باینری قرمز و سفید روی صفحه -->
+          <g clip-path="url(#${clipId})" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" direction="ltr" text-anchor="start">
+            <text x="80" y="69" fill="var(--accent)">011<tspan fill="#ffffff">00</tspan>1110</text>
+            <text x="80" y="82" fill="var(--accent)">0110<tspan fill="#ffffff">1</tspan>000010</text>
+            <text x="80" y="95" fill="var(--accent)">0110<tspan fill="#ffffff">111</tspan>10101</text>
+            <text x="80" y="108" fill="var(--accent)">011101<tspan fill="#ffffff">000101</tspan>01</text>
+            <text x="80" y="121" fill="var(--accent)">011000<tspan fill="#ffffff">100101</tspan>0101</text>
+            <text x="80" y="133" fill="var(--accent)">0110100<tspan fill="#ffffff">10101</tspan>01010</text>
+          </g>
+
+          <!-- Red stripe along the right side of the triangle on bezel -->
+          <!-- نوار قرمز ضلع راست مثلث روی قاب -->
+          <polyline points="120,31 180,137 148,137" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Laptop keyboard base -->
+          <!-- بدنه کیبورد لپ‌تاپ -->
+          <polygon points="68,142 186,142 210,180 44,180" fill="#e2e8f0" stroke="#0d0e12" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- Subtle shadow on keyboard base -->
+          <!-- سایه ملایم روی بدنه کیبورد -->
+          <polygon points="150,142 186,142 210,180 120,180" fill="#cbd5e1" opacity="0.55" />
+
+          <!-- Keyboard keys -->
+          <!-- کلیدهای کیبورد -->
+          <g fill="#2d313b">
+            <polygon points="73,147 181,147 184,152 70,152" />
+            <polygon points="68,155 186,155 190,160 64,160" />
+            <polygon points="62,163 192,163 196,168 58,168" />
+            <polygon points="56,171 198,171 202,176 52,176" />
+          </g>
+          <!-- Key divider lines -->
+          <!-- خطوط جداکننده کلیدها -->
+          <g stroke="#e2e8f0" stroke-width="1.6">
+            <line x1="88" y1="146" x2="77" y2="177" />
+            <line x1="104" y1="146" x2="96" y2="177" />
+            <line x1="120" y1="146" x2="117" y2="177" />
+            <line x1="136" y1="146" x2="138" y2="177" />
+            <line x1="152" y1="146" x2="159" y2="177" />
+            <line x1="168" y1="146" x2="180" y2="177" />
+          </g>
+          <!-- Front lip of the laptop -->
+          <!-- لبه جلویی لپ‌تاپ -->
+          <path d="M 44,180 L 210,180 L 206,187 Q 204,190 198,190 L 56,190 Q 50,190 48,187 Z" fill="#94a3b8" stroke="#0d0e12" stroke-width="3" stroke-linejoin="round" />
+          <rect x="108" y="182.5" width="38" height="3.5" rx="1.75" fill="#181920" />
+        </svg>
+      `;
+    }
+
+    // Rotating red binary (0 & 1) magic ring SVG placed behind the central CPU chip
+    // گرافیک SVG مجیک رینگ قرمز چرخان (ساخته‌شده از ۰ و ۱) در پشت چیپ مرکزی CPU
+    function getCpuMagicRingSvg(idPrefix = 'main') {
+      const outerBinary = '01001101 01100001 01100111 01101001 01100011 00100000 01000011 01000101 00100000 10110010 01101001 ';
+      const innerBinary = '10100110 01011001 11001010 00110101 10011010 01100101 11010010 01001101 ';
+      const glowId = `${idPrefix}MagicRingGlow`;
+      const outerPathId = `${idPrefix}OuterBinaryPath`;
+      const innerPathId = `${idPrefix}InnerBinaryPath`;
+      return `
+        <svg viewBox="0 0 360 360" class="w-full h-full overflow-visible" direction="ltr" aria-hidden="true">
+          <defs>
+            <radialGradient id="${glowId}" cx="50%" cy="50%" r="50%">
+              <stop offset="52%" stop-color="var(--accent)" stop-opacity="0.22" />
+              <stop offset="78%" stop-color="var(--brand)" stop-opacity="0.09" />
+              <stop offset="100%" stop-color="var(--brand)" stop-opacity="0" />
+            </radialGradient>
+            <path id="${outerPathId}" d="M 180,180 m -154,0 a 154,154 0 1,1 308,0 a 154,154 0 1,1 -308,0" />
+            <path id="${innerPathId}" d="M 180,180 m -133,0 a 133,133 0 1,1 266,0 a 133,133 0 1,1 -266,0" />
+          </defs>
+
+          <!-- Soft red ambient aura -->
+          <!-- هاله قرمز ملایم پس‌زمینه -->
+          <circle cx="180" cy="180" r="176" fill="url(#${glowId})" />
+
+          <!-- Outer clockwise rotating binary ring & arcane arcs -->
+          <!-- حلقه بیرونی باینری و قوس‌های مداری با چرخش ساعت‌گرد -->
+          <g class="magic-ring-spin-cw">
+            <circle cx="180" cy="180" r="167" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="28 10 6 10" opacity="0.65" />
+            <circle cx="180" cy="180" r="144" fill="none" stroke="var(--brand)" stroke-width="1" stroke-dasharray="4 8" opacity="0.55" />
+            <text
+              fill="var(--accent)"
+              font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="11.5"
+              font-weight="800"
+              opacity="0.9"
+            >
+              <textPath href="#${outerPathId}" startOffset="0%" textLength="962" lengthAdjust="spacing">${outerBinary}</textPath>
+            </text>
+          </g>
+
+          <!-- Inner counter-clockwise rotating binary ring -->
+          <!-- حلقه درونی باینری با چرخش پادساعت‌گرد -->
+          <g class="magic-ring-spin-ccw">
+            <circle cx="180" cy="180" r="122" fill="none" stroke="var(--brand-text)" stroke-width="1.1" stroke-dasharray="18 14 4 14" opacity="0.5" />
+            <text
+              fill="var(--brand-text)"
+              font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="9.5"
+              font-weight="700"
+              opacity="0.72"
+            >
+              <textPath href="#${innerPathId}" startOffset="0%" textLength="830" lengthAdjust="spacing">${innerBinary}</textPath>
+            </text>
+          </g>
+        </svg>
+      `;
+    }
+
+    // Initialize floating bottom-right mini CPU button graphics
+    // مقداردهی اولیه گرافیک دکمه شناور مینیاتوری چیپ CPU در گوشه پایین سمت راست
+    function initFloatingCpuFab() {
+      const ringContainer = document.getElementById('fabMagicRingContainer');
+      const logoContainer = document.getElementById('fabLogoContainer');
+      if (ringContainer) {
+        ringContainer.innerHTML = getCpuMagicRingSvg('fab');
+      }
+      if (logoContainer) {
+        logoContainer.innerHTML = getCentralTriangleLogoSvg('fabLaptopScreenClip');
+      }
+    }
+
+    // Scroll smoothly back to the central CPU processor
+    // اسکرول نرم به سمت پردازنده مرکزی CPU
+    function scrollToCentralCpu() {
+      const cpuEl = document.getElementById('centralCpuChip') || document.getElementById('cpuBoardSection');
+      if (cpuEl) {
+        cpuEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Measure sticky navbar height + spacing so scrolled targets sit cleanly below it
+    // محاسبه ارتفاع واقعی نوار ناوبری چسبان + فاصله استاندارد تا المان هدف دقیقاً زیر آن قرار بگیرد
+    function getNavScrollOffset() {
+      const navWrap = document.getElementById('stickyNavWrapper');
+      if (!navWrap) return 110;
+      return Math.ceil(navWrap.getBoundingClientRect().height) + 10;
+    }
+
+    // Sync CSS scroll-margin-top variable with current navbar height across mobile & desktop
+    // همگام‌سازی متغیر CSS فاصله اسکرول با ارتفاع فعلی نوار ناوبری در موبایل و دسکتاپ
+    function updateNavScrollOffset() {
+      document.documentElement.style.setProperty('--nav-offset', `${getNavScrollOffset()}px`);
+    }
+
+    // Scroll smoothly to an element right underneath the sticky navbar
+    // اسکرول نرم به المان هدف دقیقاً در زیر نوار ناوبری چسبان
+    function scrollElementBelowNav(el) {
+      if (!el) return;
+      updateNavScrollOffset();
+      const targetTop = window.scrollY + el.getBoundingClientRect().top - getNavScrollOffset();
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    }
+
+    // Scroll smoothly from a CPU semester chip to its mapped full semester card at the bottom
+    // هدایت نرم از چیپ هر ترم روی مادربورد CPU به کارت کامل همان ترم در پایین صفحه
+    function jumpToSemesterCard(semesterNumber) {
+      activeFocusedSemester = semesterNumber;
+      renderCpuBoard();
+
+      const targetEl = document.getElementById(`semester-detail-${semesterNumber}`);
+      if (targetEl) {
+        scrollElementBelowNav(targetEl);
+        targetEl.classList.remove('sem-target-highlight');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('sem-target-highlight');
+      } else {
+        // If filtered out, clear filters and scroll to the semester
+        // در صورت مخفی بودن به‌دلیل فیلتر، فیلتر پاک شده و به ترم هدایت می‌شود
+        currentFilter = 'all';
+        searchQuery = '';
+        const searchEl = document.getElementById('searchInput');
+        if (searchEl) searchEl.value = '';
+        renderFilterButtons();
+        renderSemesters();
+        const freshTarget = document.getElementById(`semester-detail-${semesterNumber}`);
+        if (freshTarget) {
+          scrollElementBelowNav(freshTarget);
+          freshTarget.classList.add('sem-target-highlight');
+        }
+      }
+    }
+
+    // Click on central CPU chip to jump to the full curriculum section at the bottom
+    // کلیک روی چیپ مرکزی CPU برای رفتن به ابتدای چارت کامل دروس در پایین صفحه
+    function handleCentralCpuClick() {
+      const section = document.getElementById('full-curriculum-section');
+      if (section) {
+        scrollElementBelowNav(section);
+      }
+    }
+
+    // Render collapsed semester card (matching the hand-drawn sketch)
+    // ساخت کارت کلپس‌شده هر ترم (دقیقاً مطابق طرح روی کاغذ)
+    function renderCollapsedSemesterChip(sem, side) {
+      const semTotalUnits = roundUnit(sem.courses.reduce((sum, c) => sum + c.theory + c.practical, 0));
+      const semPassedUnits = roundUnit(
+        sem.courses.reduce((sum, c) => sum + (courseStatuses[c.id] === 'passed' ? c.theory + c.practical : 0), 0)
+      );
+      const semInProgressUnits = roundUnit(
+        sem.courses.reduce((sum, c) => sum + (courseStatuses[c.id] === 'in_progress' ? c.theory + c.practical : 0), 0)
+      );
+      const semRemainingUnits = roundUnit(semTotalUnits - semPassedUnits - semInProgressUnits);
+
+      const q = searchQuery.trim().toLowerCase();
+      const hasActiveFilter = Boolean(q || currentFilter !== 'all');
+      const matchedCount = sem.courses.filter((course) => {
+        const status = courseStatuses[course.id];
+        if (currentFilter === 'passed' && status !== 'passed') return false;
+        if (currentFilter === 'in_progress' && status !== 'in_progress') return false;
+        if (currentFilter === 'remaining' && status) return false;
+        if (q) {
+          const haystack = [getCourseName(course), course.name, course.type, course.prereq || '', course.coreq || '']
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      }).length;
+
+      const isComplete = semTotalUnits > 0 && semRemainingUnits === 0 && semInProgressUnits === 0;
+      const isFocused = activeFocusedSemester === sem.semester;
+      const isDimmed = hasActiveFilter && matchedCount === 0;
+
+      return `
+        <button
+          type="button"
+          data-sem-chip="${sem.semester}"
+          data-chip-side="${side}"
+          data-active="${isFocused ? 'true' : 'false'}"
+          data-complete="${isComplete ? 'true' : 'false'}"
+          onclick="jumpToSemesterCard(${sem.semester})"
+          class="sem-chip-card ${isFocused ? 'is-active' : ''} ${isComplete ? 'is-complete' : ''} ${isDimmed ? 'is-dimmed' : ''} w-full text-right p-0"
+        >
+          <div class="p-3 sm:p-3.5">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--line)]">
+              <span class="text-xs sm:text-sm font-extrabold text-[var(--fg)] truncate">${escapeHtml(sem.title)}</span>
+              ${
+                hasActiveFilter
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                      matchedCount > 0 ? 'bg-[var(--brand-soft)] text-[var(--brand-text)]' : 'bg-[var(--bg-soft)] text-[var(--muted)]'
+                    }">${toFaDigits(matchedCount)} مورد</span>`
+                  : isComplete
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 bg-[var(--ok-soft)] text-[var(--ok)]">تکمیل ✓</span>`
+                  : `<span class="w-5 h-5 rounded-full text-[10px] font-bold shrink-0 flex items-center justify-center bg-[var(--bg-soft)] text-[var(--muted)] border border-[var(--line)]">${toFaDigits(sem.semester)}</span>`
+              }
+            </div>
+
+            <div class="space-y-1 text-[11px] sm:text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted)]">کل:</span>
+                <strong class="text-[var(--fg)] font-bold">${formatUnit(semTotalUnits)}</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted)]">پاس:</span>
+                <strong class="text-[var(--ok)] font-bold">${formatUnit(semPassedUnits)}</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted)]">در حال گذراندن:</span>
+                <strong class="text-[var(--brand-text)] font-bold">${formatUnit(semInProgressUnits)}</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted)]">مانده:</span>
+                <strong class="text-[var(--fg-soft)] font-bold">${formatUnit(semRemainingUnits)}</strong>
+              </div>
+            </div>
+          </div>
+        </button>
+      `;
+    }
+
+    // Render full semester card for the bottom 2-column curriculum grid
+    // ساخت کارت کامل هر ترم برای شبکه ۲ ستونه پایین صفحه
+    function renderFullSemesterCard(sem, allCourses, passedUnits) {
+      const q = searchQuery.trim().toLowerCase();
+      const semTotalUnits = roundUnit(sem.courses.reduce((sum, c) => sum + c.theory + c.practical, 0));
+      const semPassedUnits = roundUnit(
+        sem.courses.reduce((sum, c) => sum + (courseStatuses[c.id] === 'passed' ? c.theory + c.practical : 0), 0)
+      );
+      const semInProgressUnits = roundUnit(
+        sem.courses.reduce((sum, c) => sum + (courseStatuses[c.id] === 'in_progress' ? c.theory + c.practical : 0), 0)
+      );
+      const semRemainingUnits = roundUnit(semTotalUnits - semPassedUnits - semInProgressUnits);
+
+      const visibleCourses = sem.courses.filter((course) => {
+        const status = courseStatuses[course.id];
+        if (currentFilter === 'passed' && status !== 'passed') return false;
+        if (currentFilter === 'in_progress' && status !== 'in_progress') return false;
+        if (currentFilter === 'remaining' && status) return false;
+
+        if (q) {
+          const haystack = [
+            getCourseName(course),
+            course.name,
+            course.type,
+            course.prereq || '',
+            course.coreq || '',
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if ((q || currentFilter !== 'all') && visibleCourses.length === 0) {
+        return '';
+      }
+
+      return `
+        <article id="semester-detail-${sem.semester}" class="ui-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 scroll-mt-24">
+          <!-- Full semester header -->
+          <!-- هدر کامل ترم -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--line)]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-full bg-[var(--brand-soft)] text-[var(--brand-text)] text-xs font-extrabold flex items-center justify-center shrink-0">
+                ${toFaDigits(sem.semester)}
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-[var(--fg)] truncate">${escapeHtml(sem.title)}</h3>
+                <p class="text-[11px] text-[var(--muted)] mt-0.5 flex flex-wrap items-center gap-x-1.5">
+                  <span>کل: <strong class="text-[var(--fg)]">${formatUnit(semTotalUnits)}</strong></span>
+                  <span>•</span>
+                  <span>پاس: <strong class="text-[var(--ok)]">${formatUnit(semPassedUnits)}</strong></span>
+                  <span>•</span>
+                  <span>جاری: <strong class="text-[var(--brand-text)]">${formatUnit(semInProgressUnits)}</strong></span>
+                  <span>•</span>
+                  <span>مانده: <strong class="text-[var(--fg-soft)]">${formatUnit(semRemainingUnits)}</strong></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onclick="openAddCourseModal(${sem.semester})"
+                class="btn-soft-brand px-2.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer"
+              >
+                + درس جدید
+              </button>
+              <button
+                type="button"
+                onclick="setSemesterStatus(${sem.semester}, 'passed')"
+                class="btn-soft-ok px-2.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer"
+              >
+                همه پاس
+              </button>
+              <button
+                type="button"
+                onclick="setSemesterStatus(${sem.semester}, null)"
+                class="btn-outline px-2.5 py-1.5 rounded-full text-[11px] font-medium cursor-pointer"
+              >
+                پاک کردن
+              </button>
+              <a
+                href="#cpuBoardSection"
+                title="بازگشت به نقشه CPU"
+                class="btn-outline px-2 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer"
+              >
+                ↑
+              </a>
+            </div>
+          </div>
+
+          <!-- Semester course list -->
+          <!-- لیست دروس ترم -->
+          <div class="space-y-2.5">
+            ${
+              visibleCourses.length === 0
+                ? `<p class="text-xs text-[var(--muted)] text-center py-6">درسی در این نیم‌سال ثبت نشده است.</p>`
+                : visibleCourses
+                    .map((course) => {
+                      const units = roundUnit(course.theory + course.practical);
+                      const status = courseStatuses[course.id];
+                      const isPassed = status === 'passed';
+                      const isInProgress = status === 'in_progress';
+                      const isEditing = editingCourseId === course.id;
+                      const isRenamed = Boolean(customNames[course.id]);
+                      const displayName = getCourseName(course);
+
+                      const cardStatusClass = isPassed
+                        ? 'course-card course-card-passed'
+                        : isInProgress
+                        ? 'course-card course-card-progress'
+                        : 'course-card';
+
+                      const unitDetail =
+                        course.theory > 0 && course.practical > 0
+                          ? `${formatUnit(course.theory)} نظری + ${formatUnit(course.practical)} عملی`
+                          : course.practical > 0
+                          ? `${formatUnit(course.practical)} عملی`
+                          : `${formatUnit(course.theory)} نظری`;
+
+                      return `
+                        <div class="${cardStatusClass} rounded-xl p-3.5 flex flex-col gap-2.5">
+                          <div class="flex items-start justify-between gap-2">
+                            <div class="flex-1 min-w-0">
+                              ${
+                                isEditing
+                                  ? `<div class="flex flex-wrap items-center gap-1.5">
+                                      <input
+                                        id="edit-input-${course.id}"
+                                        type="text"
+                                        value="${escapeHtml(displayName)}"
+                                        maxlength="120"
+                                        onkeydown="if(event.key==='Enter'){saveEditCourseName('${course.id}')}else if(event.key==='Escape'){cancelEditCourseName()}"
+                                        class="ui-input flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm"
+                                      />
+                                      <button type="button" onclick="saveEditCourseName('${course.id}')" class="btn-soft-ok px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer">ذخیره</button>
+                                      <button type="button" onclick="cancelEditCourseName()" class="btn-outline px-3 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">لغو</button>
+                                      ${
+                                        isRenamed
+                                          ? `<button type="button" onclick="resetCourseName('${course.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[var(--warn-soft)] text-[var(--warn)] cursor-pointer">پیش‌فرض</button>`
+                                          : ''
+                                      }
+                                    </div>`
+                                  : `<div class="flex items-center flex-wrap gap-1.5">
+                                      <h4 class="text-xs sm:text-sm font-bold text-[var(--fg)] leading-snug">${escapeHtml(displayName)}</h4>
+                                      ${
+                                        course.isCustom
+                                          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-text)] font-semibold">سفارشی</span>`
+                                          : ''
+                                      }
+                                      <button
+                                        type="button"
+                                        onclick="startEditCourseName('${course.id}')"
+                                        title="ویرایش نام درس"
+                                        class="p-1 rounded-md text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--bg-soft)] transition cursor-pointer"
+                                      >
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z" />
+                                        </svg>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onclick="openDeleteCourseModal('${course.id}')"
+                                        title="حذف درس"
+                                        class="p-1 rounded-md text-[var(--muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition cursor-pointer"
+                                      >
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                      </button>
+                                    </div>`
+                              }
+
+                              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--surface)] text-[var(--fg)] border border-[var(--line)]">
+                                  ${formatUnit(units)} واحد
+                                  <span class="text-[10px] font-normal text-[var(--muted)]">(${unitDetail})</span>
+                                </span>
+                                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${getCourseTypeStyle(course.type)}">
+                                  ${escapeHtml(course.type)}
+                                </span>
+                              </div>
+
+                              ${
+                                course.prereq || course.coreq
+                                  ? `<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]">
+                                      ${course.prereq ? renderRequirementChips(course.prereq, 'پیش‌نیاز', allCourses, passedUnits) : ''}
+                                      ${course.coreq ? renderRequirementChips(course.coreq, 'هم‌نیاز', allCourses, passedUnits) : ''}
+                                    </div>`
+                                  : ''
+                              }
+                            </div>
+                          </div>
+
+                          <!-- Course status toggle buttons -->
+                          <!-- دکمه‌های انتخاب وضعیت -->
+                          <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <button
+                              type="button"
+                              onclick="toggleCourseStatus('${course.id}', 'passed')"
+                              class="py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                                isPassed
+                                  ? 'bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok)]'
+                                  : 'bg-[var(--surface)] text-[var(--fg-soft)] border border-[var(--line)] hover:border-[var(--line-strong)] hover:text-[var(--fg)]'
+                              }"
+                            >
+                              <span>${isPassed ? '✓ پاس شده' : 'پاس شده'}</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onclick="toggleCourseStatus('${course.id}', 'in_progress')"
+                              class="py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                                isInProgress
+                                  ? 'btn-brand'
+                                  : 'bg-[var(--surface)] text-[var(--fg-soft)] border border-[var(--line)] hover:border-[var(--line-strong)] hover:text-[var(--fg)]'
+                              }"
+                            >
+                              <span>${isInProgress ? '● در حال گذراندن' : 'در حال گذراندن'}</span>
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    // Render CPU motherboard with always-collapsed semester chips mapped to the bottom section
+    // رندر مادربورد CPU با کارت‌های همیشه کلپس‌شده ترم‌ها (متصل به بخش پایین صفحه)
+    function renderCpuBoard() {
+      const boardGrid = document.getElementById('cpuBoardGrid');
+      const hintEl = document.getElementById('activeSemesterHint');
+      const effectiveCurriculum = getEffectiveCurriculum();
+
+      const validSemSet = new Set(effectiveCurriculum.map((s) => s.semester));
+      if (activeFocusedSemester !== null && !validSemSet.has(activeFocusedSemester)) {
+        activeFocusedSemester = null;
+      }
+
+      const half = Math.ceil(effectiveCurriculum.length / 2);
+      const rightSemesters = effectiveCurriculum.slice(0, half);
+      const leftSemesters = effectiveCurriculum.slice(half);
+
+      if (hintEl) {
+        if (activeFocusedSemester !== null) {
+          const activeSem = effectiveCurriculum.find((s) => s.semester === activeFocusedSemester);
+          hintEl.textContent = activeSem ? `انتخاب‌شده: ${activeSem.title}` : '';
+        } else {
+          hintEl.textContent = '';
+        }
+      }
+
+      boardGrid.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(200px,240px)_1fr_minmax(200px,240px)] gap-5 lg:gap-4 items-center py-4 sm:py-6">
+          <!-- First column (right in RTL): semesters 1 to 4 -->
+          <!-- ستون اول (راست در RTL): نیم‌سال‌های اول تا چهارم -->
+          <div class="order-2 lg:order-1 grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 self-stretch content-center">
+            ${rightSemesters.map((sem) => renderCollapsedSemesterChip(sem, 'right')).join('')}
+          </div>
+
+          <!-- Central CPU core with triangle logo (click to jump to full curriculum) -->
+          <!-- هسته مرکزی CPU با لوگوی مثلثی (با کلیک به ابتدای چارت کامل دروس می‌روید) -->
+          <div class="order-1 lg:order-2 flex items-center justify-center py-12 lg:py-8">
+            <div class="relative flex items-center justify-center">
+              <!-- Rotating red binary magic ring behind the CPU chip -->
+              <!-- مجیک رینگ قرمز باینری در پشت چیپ CPU -->
+              <div id="cpuMagicRing" class="cpu-magic-ring-wrap" aria-hidden="true">
+                ${getCpuMagicRingSvg()}
+              </div>
+
+              <div
+                id="centralCpuChip"
+                role="button"
+                tabindex="0"
+                onclick="handleCentralCpuClick()"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleCentralCpuClick();}"
+                title="کلیک کنید تا به چارت کامل دروس بروید"
+                class="cpu-core-chip relative z-10 flex flex-col items-center justify-center p-4 select-none"
+              >
+                <!-- Decorative pins around the chip -->
+                <!-- پین‌های تزئینی اطراف چیپ -->
+                <div class="cpu-pins-row cpu-pins-top">
+                  <span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span>
+                </div>
+                <div class="cpu-pins-row cpu-pins-bottom">
+                  <span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span><span class="cpu-pin-h"></span>
+                </div>
+                <div class="cpu-pins-row cpu-pins-left">
+                  <span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span>
+                </div>
+                <div class="cpu-pins-row cpu-pins-right">
+                  <span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span><span class="cpu-pin-v"></span>
+                </div>
+
+                <!-- Triangle laptop logo at the center of the chip -->
+                <!-- لوگوی مثلثی لپ‌تاپ در مرکز چیپ -->
+                <div class="w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+                  ${getCentralTriangleLogoSvg()}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Second column (left in RTL): semesters 5 to 8 -->
+          <!-- ستون دوم (چپ در RTL): نیم‌سال‌های پنجم تا هشتم -->
+          <div class="order-3 grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 self-stretch content-center">
+            ${leftSemesters.map((sem) => renderCollapsedSemesterChip(sem, 'left')).join('')}
+          </div>
+        </div>
+      `;
+
+      // Attach hover events to slow down chip floating on mouse hover
+      // اتصال رویداد هاور برای آرام شدن حرکت چیپ هنگام اشاره ماوس
+      boardGrid.querySelectorAll('[data-sem-chip]').forEach((el) => {
+        const key = el.dataset.semChip;
+        el.addEventListener('mouseenter', () => { hoveredChipKey = key; });
+        el.addEventListener('mouseleave', () => { if (hoveredChipKey === key) hoveredChipKey = null; });
+      });
+
+      // Measure coordinates and start/continue floating animation and PCB traces
+      // اندازه‌گیری مختصات و شروع/ادامه انیمیشن شناور و اتصالات PCB
+      requestAnimationFrame(() => {
+        measureBoardGeometry();
+        startBoardFloatLoop();
+      });
+    }
+
+    // Render full expanded semesters grid at the bottom of the page
+    // رندر شبکه ۲ ستونه تمام ترم‌های بازشده در انتهای صفحه
+    function renderFullSemestersList() {
+      const container = document.getElementById('fullSemestersContainer');
+      if (!container) return;
+      const effectiveCurriculum = getEffectiveCurriculum();
+      const allCourses = effectiveCurriculum.flatMap((s) => s.courses);
+      const passedUnits = calculateStats().passedUnits;
+
+      const html = effectiveCurriculum
+        .map((sem) => renderFullSemesterCard(sem, allCourses, passedUnits))
+        .filter(Boolean)
+        .join('');
+
+      container.innerHTML =
+        html ||
+        `
+          <div class="lg:col-span-2 ui-card rounded-2xl p-10 text-center space-y-2">
+            <p class="text-sm font-bold text-[var(--fg)]">هیچ درسی با این جستجو یا فیلتر پیدا نشد.</p>
+            <p class="text-xs text-[var(--muted)]">فیلتر را روی «همه» بگذارید یا عبارت جستجو را پاک کنید.</p>
+          </div>
+        `;
+    }
+
+    // Render both the CPU motherboard map and the bottom full semesters list
+    // رندر هم‌زمان نقشه مادربورد CPU و لیست کامل ترم‌ها در پایین صفحه
+    function renderSemesters() {
+      renderCpuBoard();
+      renderFullSemestersList();
+    }
+
+    // Measure base coordinates of central chip and semester chips for smooth PCB trace rendering
+    // اندازه‌گیری مختصات پایه چیپ مرکزی و چیپ‌های ترم برای رسم دقیق اتصالات PCB بدون افت فریم
+    function measureBoardGeometry() {
+      const stage = document.getElementById('cpuBoardStage');
+      const cpuEl = document.getElementById('centralCpuChip');
+      const ringEl = document.getElementById('cpuMagicRing');
+      const svg = document.getElementById('pcbTracesSvg');
+      if (!stage || !cpuEl || !svg) return;
+
+      // Temporarily reset transform to measure accurate coordinates
+      // ریست موقت ترنسفورم برای اندازه‌گیری مختصات دقیق
+      cpuEl.style.transform = '';
+      if (ringEl) ringEl.style.transform = '';
+      const chipEls = Array.from(stage.querySelectorAll('[data-sem-chip]'));
+      chipEls.forEach((el) => { el.style.transform = ''; });
+
+      const stageRect = stage.getBoundingClientRect();
+      const cpuRect = cpuEl.getBoundingClientRect();
+      const isDesktop = window.innerWidth >= 1024;
+
+      const cpu = {
+        el: cpuEl,
+        ringEl,
+        x: cpuRect.left - stageRect.left,
+        y: cpuRect.top - stageRect.top,
+        w: cpuRect.width,
+        h: cpuRect.height,
+      };
+
+      const rightChips = [];
+      const leftChips = [];
+      const chips = chipEls.map((el, idx) => {
+        const r = el.getBoundingClientRect();
+        const side = el.dataset.chipSide || 'right';
+        const semNum = Number(el.dataset.semChip);
+        const isActive = el.dataset.active === 'true';
+        const isComplete = el.dataset.complete === 'true';
+        const item = {
+          el,
+          key: String(semNum),
+          semester: semNum,
+          side,
+          isActive,
+          isComplete,
+          index: idx,
+          phase: idx * 0.95 + (side === 'left' ? 1.8 : 0.3),
+          x: r.left - stageRect.left,
+          y: r.top - stageRect.top,
+          w: r.width,
+          h: r.height,
+        };
+        if (side === 'right') rightChips.push(item);
+        else leftChips.push(item);
+        return item;
+      });
+
+      rightChips.forEach((c, i) => {
+        c.sideIndex = i;
+        c.sideCount = rightChips.length;
+      });
+      leftChips.forEach((c, i) => {
+        c.sideIndex = i;
+        c.sideCount = leftChips.length;
+      });
+
+      // Assign a dedicated lane to each wire per side so traces never overlap
+      // تخصیص لاین اختصاصی به هر سیم در هر سمت تا هیچ سیمی روی هم نیفتد
+      const assignSideLanes = (sideList) => {
+        const upGroup = [];
+        const downGroup = [];
+        sideList.forEach((c) => {
+          const frac = (c.sideIndex + 1) / (c.sideCount + 1);
+          const baseStartY = cpu.y + 24 + frac * (cpu.h - 48);
+          const baseEndY = c.y + c.h * 0.5;
+          if (baseEndY < baseStartY) {
+            upGroup.push(c);
+          } else {
+            downGroup.push(c);
+          }
+        });
+
+        upGroup.forEach((c, idx) => {
+          c.laneRank = idx;
+          c.laneGroupSize = upGroup.length;
+        });
+        downGroup.forEach((c, idx) => {
+          c.laneRank = (downGroup.length - 1) - idx;
+          c.laneGroupSize = downGroup.length;
+        });
+      };
+
+      assignSideLanes(rightChips);
+      assignSideLanes(leftChips);
+
+      svg.setAttribute('viewBox', `0 0 ${Math.max(1, stageRect.width)} ${Math.max(1, stageRect.height)}`);
+
+      // Build SVG trace elements structure (once per render/resize)
+      // ساخت ساختار المان‌های SVG مسیرها (یک بار پس از هر رندر/تغییر سایز)
+      const svgNS = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+
+      // Decorative corner circuit branches (inspired by the full association logo)
+      // شاخه‌های تزئینی مداری در گوشه‌ها (الهام‌گرفته از لوگوی کامل انجمن)
+      const decorGroup = document.createElementNS(svgNS, 'g');
+      decorGroup.setAttribute('opacity', '0.35');
+      const w = stageRect.width;
+      const h = stageRect.height;
+      const decorPaths = [
+        `M ${w - 8} 18 L ${w - 48} 18 L ${w - 68} 38 L ${w - 92} 38`,
+        `M ${w - 8} 32 L ${w - 36} 32 L ${w - 52} 48`,
+        `M 8 ${h - 18} L 48 ${h - 18} L 68 ${h - 38} L 92 ${h - 38}`,
+        `M 8 ${h - 32} L 36 ${h - 32} L 52 ${h - 48}`,
+      ];
+      decorPaths.forEach((d, i) => {
+        const p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', i % 2 === 0 ? 'var(--brand)' : 'var(--line-strong)');
+        p.setAttribute('stroke-width', '1.6');
+        p.setAttribute('stroke-linecap', 'round');
+        decorGroup.appendChild(p);
+      });
+      svg.appendChild(decorGroup);
+
+      // Create main path, parallel accent path, pulse, and solder pads for each semester
+      // ساخت مسیر اصلی + مسیر موازی تزئینی + پالس + پد لحیم برای هر ترم
+      chips.forEach((chip) => {
+        const isActive = Boolean(chip.isActive);
+        const isComplete = Boolean(chip.isComplete);
+        const g = document.createElementNS(svgNS, 'g');
+
+        const baseStroke = isComplete
+          ? 'var(--ok)'
+          : isActive
+          ? 'var(--brand)'
+          : chip.sideIndex % 2 === 0
+          ? 'var(--brand)'
+          : 'var(--line-strong)';
+        const accentStroke = isComplete ? 'var(--ok)' : isActive ? 'var(--brand-text)' : 'var(--line-strong)';
+        const pulseStroke = isComplete ? 'var(--ok)' : isActive ? 'var(--brand-text)' : 'var(--brand)';
+
+        const basePath = document.createElementNS(svgNS, 'path');
+        basePath.setAttribute('fill', 'none');
+        basePath.setAttribute('stroke', baseStroke);
+        basePath.setAttribute('stroke-width', isActive ? '2.6' : isComplete ? '2.1' : '1.9');
+        basePath.setAttribute('stroke-linecap', 'round');
+        basePath.setAttribute('stroke-linejoin', 'round');
+        basePath.setAttribute('opacity', isActive ? '0.95' : isComplete ? '0.82' : '0.62');
+
+        const accentPath = document.createElementNS(svgNS, 'path');
+        accentPath.setAttribute('fill', 'none');
+        accentPath.setAttribute('stroke', accentStroke);
+        accentPath.setAttribute('stroke-width', '1');
+        accentPath.setAttribute('stroke-linecap', 'round');
+        accentPath.setAttribute('stroke-linejoin', 'round');
+        accentPath.setAttribute('opacity', isActive ? '0.55' : isComplete ? '0.38' : '0.32');
+
+        const pulsePath = document.createElementNS(svgNS, 'path');
+        pulsePath.setAttribute('fill', 'none');
+        pulsePath.setAttribute('stroke', pulseStroke);
+        pulsePath.setAttribute('stroke-width', isActive ? '3' : isComplete ? '2.6' : '2.2');
+        pulsePath.setAttribute('stroke-linecap', 'round');
+        pulsePath.setAttribute('class', isActive ? 'pcb-trace-pulse-fast' : 'pcb-trace-pulse');
+        pulsePath.style.animationDelay = `${(chip.index * 0.35).toFixed(2)}s`;
+
+        const startPad = document.createElementNS(svgNS, 'circle');
+        startPad.setAttribute('r', isActive ? '3.8' : '3');
+        startPad.setAttribute('fill', 'var(--surface)');
+        startPad.setAttribute('stroke', isComplete ? 'var(--ok)' : isActive ? 'var(--brand)' : 'var(--line-strong)');
+        startPad.setAttribute('stroke-width', '1.8');
+
+        const endPad = document.createElementNS(svgNS, 'circle');
+        endPad.setAttribute('r', isActive ? '4.8' : '4');
+        endPad.setAttribute('fill', isComplete ? 'var(--ok)' : isActive ? 'var(--brand)' : 'var(--surface)');
+        endPad.setAttribute('stroke', isComplete ? 'var(--ok)' : isActive ? 'var(--brand-text)' : chip.sideIndex % 2 === 0 ? 'var(--brand)' : 'var(--line-strong)');
+        endPad.setAttribute('stroke-width', '2');
+
+        g.appendChild(accentPath);
+        g.appendChild(basePath);
+        g.appendChild(pulsePath);
+        g.appendChild(startPad);
+        g.appendChild(endPad);
+        svg.appendChild(g);
+
+        chip.svg = { basePath, accentPath, pulsePath, startPad, endPad };
+      });
+
+      boardGeometry = { width: stageRect.width, height: stageRect.height, isDesktop, cpu, chips };
+      updateBoardFrame(performance.now());
+    }
+
+    // Compute 45-degree PCB path with dedicated vertical lanes (preventing wire overlap)
+    // محاسبه مسیر ۴۵ درجه PCB با لاین‌های عمودی مجزا (بدون هم‌پوشانی سیم‌ها)
+    function buildPcbTracePath(x1, y1, x2, y2, isDesktop, chip, offset = 0) {
+      if (isDesktop) {
+        const dir = x2 > x1 ? 1 : -1;
+        const dx = Math.abs(x2 - x1);
+        const dy = y2 - y1;
+        const groupSize = Math.max(1, chip.laneGroupSize || 1);
+        const laneRank = chip.laneRank || 0;
+
+        const minStub = 14;
+        const endMargin = 16;
+        const maxSpacing = groupSize > 1 ? Math.floor((dx - minStub - endMargin - 12) / (groupSize - 1)) : 14;
+        const laneSpacing = Math.max(8, Math.min(16, maxSpacing));
+
+        const stub1 = minStub + laneRank * laneSpacing;
+        const distFromChip = endMargin + (groupSize - 1 - laneRank) * laneSpacing;
+        const availDiag = Math.max(10, dx - stub1 - distFromChip);
+
+        const bendX = x1 + dir * (stub1 + offset);
+        const laneX = x2 - dir * (distFromChip - offset);
+        const yStart = y1 + offset * 0.5;
+        const yEnd = y2 + offset * 0.5;
+
+        if (Math.abs(dy) <= availDiag) {
+          const diagEndX = bendX + dir * Math.abs(dy);
+          return `M ${x1.toFixed(1)} ${yStart.toFixed(1)} L ${bendX.toFixed(1)} ${yStart.toFixed(1)} L ${diagEndX.toFixed(1)} ${yEnd.toFixed(1)} L ${x2.toFixed(1)} ${yEnd.toFixed(1)}`;
+        }
+
+        const diagEndY = yStart + Math.sign(dy || 1) * availDiag;
+        return `M ${x1.toFixed(1)} ${yStart.toFixed(1)} L ${bendX.toFixed(1)} ${yStart.toFixed(1)} L ${laneX.toFixed(1)} ${diagEndY.toFixed(1)} L ${laneX.toFixed(1)} ${yEnd.toFixed(1)} L ${x2.toFixed(1)} ${yEnd.toFixed(1)}`;
+      }
+
+      // Mobile layout: assign distinct bend heights to prevent overlap
+      // حالت موبایل: تخصیص ارتفاع شکست مجزا برای جلوگیری از هم‌پوشانی
+      const midY = y1 + 14 + (chip.index % 4) * 8 + offset;
+      return `M ${(x1 + offset * 0.5).toFixed(1)} ${y1.toFixed(1)} L ${(x1 + offset * 0.5).toFixed(1)} ${midY.toFixed(1)} L ${(x2 + offset * 0.5).toFixed(1)} ${midY.toFixed(1)} L ${(x2 + offset * 0.5).toFixed(1)} ${y2.toFixed(1)}`;
+    }
+
+    // Update animation frame for floating CPU, semester chips, and SVG traces
+    // به‌روزرسانی فریم حرکت شناور CPU، چیپ‌ها و اتصالات SVG
+    function updateBoardFrame(now) {
+      if (!boardGeometry) return;
+      const t = now * 0.001;
+      const { cpu, chips, isDesktop } = boardGeometry;
+
+      // Smooth floating motion for the central CPU chip
+      // حرکت شناور نرم برای چیپ مرکزی CPU
+      const cpuDx = Math.sin(t * 0.75) * (isDesktop ? 4 : 2.5);
+      const cpuDy = Math.cos(t * 1.05) * (isDesktop ? 6 : 4);
+      const cpuTransform = `translate3d(${cpuDx.toFixed(2)}px, ${cpuDy.toFixed(2)}px, 0)`;
+      cpu.el.style.transform = cpuTransform;
+      if (cpu.ringEl) cpu.ringEl.style.transform = cpuTransform;
+
+      const cx1 = cpu.x + cpuDx;
+      const cy1 = cpu.y + cpuDy;
+
+      chips.forEach((chip) => {
+        const targetDamp = hoveredChipKey === chip.key ? 0.18 : 1;
+        const prevDamp = chipDampingMap.get(chip.key) ?? 1;
+        const damp = prevDamp + (targetDamp - prevDamp) * 0.12;
+        chipDampingMap.set(chip.key, damp);
+
+        const chipDx = Math.sin(t * 0.9 + chip.phase) * (isDesktop ? 4.5 : 2) * damp;
+        const chipDy = Math.cos(t * 1.15 + chip.phase) * (isDesktop ? 6.5 : 3.5) * damp;
+        chip.el.style.transform = `translate3d(${chipDx.toFixed(2)}px, ${chipDy.toFixed(2)}px, 0)`;
+
+        let startX, startY, endX, endY;
+        if (isDesktop) {
+          const frac = (chip.sideIndex + 1) / (chip.sideCount + 1);
+          const padMargin = 24;
+          startY = cy1 + padMargin + frac * (cpu.h - padMargin * 2);
+          if (chip.side === 'right') {
+            startX = cx1 + cpu.w + 4;
+            endX = chip.x + chipDx - 7;
+          } else {
+            startX = cx1 - 4;
+            endX = chip.x + chipDx + chip.w + 7;
+          }
+          endY = chip.y + chipDy + chip.h * 0.5;
+        } else {
+          const frac = (chip.index + 1) / (chips.length + 1);
+          startX = cx1 + 18 + frac * (cpu.w - 36);
+          startY = cy1 + cpu.h + 4;
+          endX = chip.x + chipDx + chip.w * 0.5;
+          endY = chip.y + chipDy - 6;
+        }
+
+        const mainD = buildPcbTracePath(startX, startY, endX, endY, isDesktop, chip, 0);
+        const sideD = buildPcbTracePath(startX, startY, endX, endY, isDesktop, chip, 3.2);
+
+        chip.svg.basePath.setAttribute('d', mainD);
+        chip.svg.pulsePath.setAttribute('d', mainD);
+        chip.svg.accentPath.setAttribute('d', sideD);
+        chip.svg.startPad.setAttribute('cx', startX.toFixed(1));
+        chip.svg.startPad.setAttribute('cy', startY.toFixed(1));
+        chip.svg.endPad.setAttribute('cx', endX.toFixed(1));
+        chip.svg.endPad.setAttribute('cy', endY.toFixed(1));
+      });
+    }
+
+    function startBoardFloatLoop() {
+      if (boardAnimFrameId !== null) return;
+      const tick = (now) => {
+        updateBoardFrame(now);
+        boardAnimFrameId = requestAnimationFrame(tick);
+      };
+      boardAnimFrameId = requestAnimationFrame(tick);
+    }
+
+    let boardResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(boardResizeTimer);
+      boardResizeTimer = setTimeout(() => {
+        updateNavScrollOffset();
+        measureBoardGeometry();
+      }, 120);
+    });
+
+    // Render remaining credits report broken down by semester
+    // رندر گزارش واحدهای باقی‌مانده به تفکیک هر ترم
+    function renderRemainingBySemester() {
+      const grid = document.getElementById('remainingBySemesterGrid');
+      const effectiveCurriculum = getEffectiveCurriculum();
+      let html = '';
+
+      effectiveCurriculum.forEach((sem) => {
+        const remainingCourses = sem.courses.filter((c) => !courseStatuses[c.id]);
+        const inProgressCourses = sem.courses.filter((c) => courseStatuses[c.id] === 'in_progress');
+        const remainingUnits = roundUnit(remainingCourses.reduce((sum, c) => sum + c.theory + c.practical, 0));
+        const inProgressUnits = roundUnit(inProgressCourses.reduce((sum, c) => sum + c.theory + c.practical, 0));
+        const isFullyPassed = remainingCourses.length === 0 && inProgressCourses.length === 0;
+
+        let statusBadgeHtml = '';
+        if (isFullyPassed) {
+          statusBadgeHtml = `
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--ok-soft)] text-[var(--ok)]">
+              تکمیل شده ✓
+            </span>
+          `;
+        } else if (remainingCourses.length > 0) {
+          statusBadgeHtml = `
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-text)]">
+              ${formatUnit(remainingUnits)} واحد باقی‌مانده
+            </span>
+          `;
+        } else {
+          statusBadgeHtml = `
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-text)]">
+              ${formatUnit(inProgressUnits)} واحد در حال گذراندن
+            </span>
+          `;
+        }
+
+        let bodyHtml = '';
+        if (remainingCourses.length > 0) {
+          bodyHtml = `
+            <div class="flex flex-wrap gap-1.5">
+              ${remainingCourses
+                .map((c) => {
+                  const u = roundUnit(c.theory + c.practical);
+                  return `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-[var(--surface)] text-[var(--fg-soft)] border border-[var(--line)]">
+                      <span>${escapeHtml(getCourseName(c))}</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--bg-soft)] text-[var(--fg)]">${formatUnit(u)}</span>
+                    </span>
+                  `;
+                })
+                .join('')}
+            </div>
+          `;
+        } else if (inProgressCourses.length > 0) {
+          bodyHtml = `
+            <div class="flex flex-wrap gap-1.5">
+              ${inProgressCourses
+                .map((c) => {
+                  const u = roundUnit(c.theory + c.practical);
+                  return `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-[var(--surface)] text-[var(--fg-soft)] border" style="border-color: color-mix(in srgb, var(--brand) 38%, var(--line));">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0"></span>
+                      <span>${escapeHtml(getCourseName(c))}</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-text)]">${formatUnit(u)}</span>
+                    </span>
+                  `;
+                })
+                .join('')}
+            </div>
+          `;
+        } else {
+          bodyHtml = `<p class="text-xs text-[var(--ok)]">تمام واحدهای این نیم‌سال با موفقیت پاس شده‌اند.</p>`;
+        }
+
+        html += `
+          <div class="ui-card-sub rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--bg-soft)] text-[var(--fg-soft)] text-xs font-bold flex items-center justify-center border border-[var(--line)]">
+                  ${toFaDigits(sem.semester)}
+                </span>
+                <h3 class="text-sm font-bold text-[var(--fg)]">${escapeHtml(sem.title)}</h3>
+              </div>
+
+              ${statusBadgeHtml}
+            </div>
+
+            ${bodyHtml}
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderChartsHeaderUI();
+      renderSummary();
+      renderFilterButtons();
+      renderSemesters();
+      renderRemainingBySemester();
+    }
+
+    // --- Backup and Restore System ---
+    // --- سیستم پشتیبان‌گیری و بازیابی ---
+    function createBackupPayload() {
+      const allStates = {};
+      getAllCharts().forEach((chart) => {
+        const keys = getStorageKeys(chart.id);
+        try {
+          allStates[chart.id] = {
+            statuses: JSON.parse(localStorage.getItem(keys.statuses) || '{}'),
+            customNames: JSON.parse(localStorage.getItem(keys.customNames) || '{}'),
+            customCourses: JSON.parse(localStorage.getItem(keys.customCourses) || '[]'),
+            deletedCourseIds: JSON.parse(localStorage.getItem(keys.deletedCourses) || '[]'),
+          };
+        } catch (err) {
+          allStates[chart.id] = { statuses: {}, customNames: {}, customCourses: [], deletedCourseIds: [] };
+        }
+      });
+
+      return {
+        app: 'JSU_CE_Tracker',
+        author: 'Yasin Nakhli Sahraei (یاسین نخلی صحرائی)',
+        github: 'https://github.com/DarkWinter83',
+        version: 5,
+        entryYear: activeChartId,
+        activeChartId: activeChartId,
+        exportedAt: new Date().toISOString(),
+        statuses: courseStatuses,
+        customNames: customNames,
+        customCourses: customCourses,
+        deletedCourseIds: deletedCourseIds,
+        customCharts: customCharts,
+        states: allStates,
+      };
+    }
+
+    function openBackupModal() {
+      const textarea = document.getElementById('backupCodeTextarea');
+      textarea.value = JSON.stringify(createBackupPayload());
+      const modal = document.getElementById('backupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadJsonBackup() {
+      const payload = createBackupPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `backup-ce-charts-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل بکاپ با موفقیت دانلود شد.');
+    }
+
+    function copyBackupCode() {
+      const textarea = document.getElementById('backupCodeTextarea');
+      textarea.value = JSON.stringify(createBackupPayload());
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      try {
+        document.execCommand('copy');
+        showToast('کد بکاپ در حافظه کپی شد.');
+      } catch (err) {
+        console.error('خطا در کپی کردن:', err);
+        showToast('لطفاً کد داخل کادر را به‌صورت دستی کپی کنید.', 'error');
+      }
+    }
+
+    function restoreFromParsedObject(parsed) {
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('فرمت فایل نامعتبر است.');
+      }
+
+      if (Array.isArray(parsed.semesters) && !parsed.statuses && !parsed.states) {
+        const newChart = parseAndNormalizeChartJson(JSON.stringify(parsed));
+        customCharts.push(newChart);
+        saveCustomCharts();
+        selectChart(newChart.id, true);
+        closeBackupModal();
+        showToast(`چارت «${newChart.title}» با موفقیت اضافه شد.`);
+        return;
+      }
+
+      if (Array.isArray(parsed.customCharts)) {
+        customCharts = parsed.customCharts.filter(
+          (c) => c && typeof c === 'object' && typeof c.id === 'string' && !BUILTIN_CHARTS[c.id] && Array.isArray(c.semesters)
+        );
+        saveCustomCharts();
+      }
+
+      if (parsed.states && typeof parsed.states === 'object') {
+        getAllCharts().forEach((chart) => {
+          const st = parsed.states[chart.id];
+          if (!st || typeof st !== 'object') return;
+          const nextCustom = sanitizeCustomCourses(Array.isArray(st.customCourses) ? st.customCourses : [], chart.id);
+          const nextDeleted = sanitizeDeletedIds(Array.isArray(st.deletedCourseIds) ? st.deletedCourseIds : [], chart.id);
+          const validIds = getValidCourseIdSet(nextCustom, chart.id);
+          const nextStatuses = sanitizeStatuses(st.statuses && typeof st.statuses === 'object' ? st.statuses : {}, validIds);
+          const nextNames = sanitizeCustomNames(st.customNames && typeof st.customNames === 'object' ? st.customNames : {}, validIds);
+
+          const keys = getStorageKeys(chart.id);
+          localStorage.setItem(keys.customCourses, JSON.stringify(nextCustom));
+          localStorage.setItem(keys.deletedCourses, JSON.stringify(nextDeleted));
+          localStorage.setItem(keys.statuses, JSON.stringify(nextStatuses));
+          localStorage.setItem(keys.customNames, JSON.stringify(nextNames));
+        });
+
+        const targetId =
+          typeof parsed.activeChartId === 'string' && hasChartId(parsed.activeChartId)
+            ? parsed.activeChartId
+            : typeof parsed.entryYear === 'string' && hasChartId(parsed.entryYear)
+            ? parsed.entryYear
+            : '1402';
+        activeChartId = targetId;
+        localStorage.setItem(SELECTED_YEAR_KEY, targetId);
+        editingCourseId = null;
+        loadFromStorage(targetId);
+        renderAll();
+        closeBackupModal();
+        showToast('اطلاعات و چارت‌ها با موفقیت بازیابی شد.');
+        return;
+      }
+
+      const targetYear =
+        typeof parsed.entryYear === 'string' && hasChartId(parsed.entryYear)
+          ? parsed.entryYear
+          : '1402';
+      activeChartId = targetYear;
+
+      const nextCustomCourses = Array.isArray(parsed.customCourses)
+        ? sanitizeCustomCourses(parsed.customCourses, targetYear)
+        : [];
+      const nextDeletedIds = Array.isArray(parsed.deletedCourseIds)
+        ? sanitizeDeletedIds(parsed.deletedCourseIds, targetYear)
+        : [];
+      const validIds = getValidCourseIdSet(nextCustomCourses, targetYear);
+      const rawStatuses = parsed.statuses && typeof parsed.statuses === 'object' ? parsed.statuses : parsed;
+
+      customCourses = nextCustomCourses;
+      deletedCourseIds = nextDeletedIds;
+      courseStatuses = sanitizeStatuses(rawStatuses, validIds);
+      customNames =
+        parsed.customNames && typeof parsed.customNames === 'object'
+          ? sanitizeCustomNames(parsed.customNames, validIds)
+          : {};
+      editingCourseId = null;
+      saveToStorage(targetYear);
+      renderAll();
+      closeBackupModal();
+      showToast(`اطلاعات چارت «${getChartById(targetYear).label}» با موفقیت بازیابی شد.`);
+    }
+
+    function openResetConfirmModal() {
+      const modal = document.getElementById('resetConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetConfirmModal() {
+      const modal = document.getElementById('resetConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetAllData() {
+      courseStatuses = {};
+      customNames = {};
+      customCourses = [];
+      deletedCourseIds = [];
+      editingCourseId = null;
+      saveToStorage(activeChartId);
+      renderAll();
+      closeResetConfirmModal();
+      closeBackupModal();
+      showToast(`داده‌های چارت «${getChartById(activeChartId).label}» به حالت پیش‌فرض بازنشانی شد.`, 'info');
+    }
+
+    // --- Event Listeners ---
+    // --- رویدادها ---
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('openImportChartModalBtn').addEventListener('click', openImportChartModal);
+    document.getElementById('closeImportChartModalBtn').addEventListener('click', closeImportChartModal);
+    document.getElementById('cancelImportChartBtn').addEventListener('click', closeImportChartModal);
+
+    document.getElementById('copyAiPromptBtn').addEventListener('click', () => {
+      copyTextToClipboard(AI_CONVERSION_PROMPT, 'پرامپت آماده هوش مصنوعی کپی شد.');
+    });
+    document.getElementById('downloadSampleJsonBtn').addEventListener('click', downloadSampleChartJson);
+
+    document.getElementById('importChartFileInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('importChartTextarea').value = String(reader.result || '');
+        showToast('محتوای فایل بارگذاری شد؛ برای ثبت روی «ثبت و افزودن چارت» بزنید.', 'info');
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('confirmImportChartBtn').addEventListener('click', () => {
+      const rawText = document.getElementById('importChartTextarea').value.trim();
+      const titleOverride = document.getElementById('importChartTitleInput').value;
+      const subtitleOverride = document.getElementById('importChartSubtitleInput').value;
+      if (!rawText) {
+        showToast('لطفاً فایل JSON را انتخاب یا متن آن را وارد کنید.', 'error');
+        return;
+      }
+      try {
+        const newChart = parseAndNormalizeChartJson(rawText, titleOverride, subtitleOverride);
+        customCharts.push(newChart);
+        saveCustomCharts();
+        selectChart(newChart.id, true);
+        closeImportChartModal();
+        showToast(`چارت «${newChart.title}» با موفقیت اضافه شد.`);
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'خطا در خواندن JSON چارت.', 'error');
+      }
+    });
+
+    document.getElementById('cancelDeleteChartBtn').addEventListener('click', closeDeleteChartModal);
+    document.getElementById('confirmDeleteChartBtn').addEventListener('click', confirmDeleteChart);
+
+    document.getElementById('openBackupModalBtn').addEventListener('click', openBackupModal);
+    document.getElementById('closeBackupModalBtn').addEventListener('click', closeBackupModal);
+    document.getElementById('downloadBackupBtn').addEventListener('click', downloadJsonBackup);
+    document.getElementById('copyBackupCodeBtn').addEventListener('click', copyBackupCode);
+
+    document.getElementById('uploadBackupInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          restoreFromParsedObject(parsed);
+        } catch (err) {
+          console.error(err);
+          showToast('فایل انتخاب‌شده معتبر نیست.', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('restoreBackupCodeBtn').addEventListener('click', () => {
+      const rawText = document.getElementById('backupCodeTextarea').value.trim();
+      if (!rawText) {
+        showToast('لطفاً ابتدا کد بکاپ را وارد کنید.', 'error');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        restoreFromParsedObject(parsed);
+      } catch (err) {
+        console.error(err);
+        showToast('کد بکاپ نامعتبر است.', 'error');
+      }
+    });
+
+    document.getElementById('openResetConfirmBtn').addEventListener('click', openResetConfirmModal);
+    document.getElementById('cancelResetBtn').addEventListener('click', closeResetConfirmModal);
+    document.getElementById('confirmResetBtn').addEventListener('click', resetAllData);
+
+    document.getElementById('closeAddCourseModalBtn').addEventListener('click', closeAddCourseModal);
+    document.getElementById('cancelAddCourseBtn').addEventListener('click', closeAddCourseModal);
+
+    document.getElementById('addCourseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const semester = Number(document.getElementById('newCourseSemester').value);
+      const name = document.getElementById('newCourseName').value.trim();
+      const type = document.getElementById('newCourseType').value;
+      const theory = roundUnit(Math.max(0, Math.min(6, Number(document.getElementById('newCourseTheory').value) || 0)));
+      const practical = roundUnit(Math.max(0, Math.min(6, Number(document.getElementById('newCoursePractical').value) || 0)));
+      const prereq = document.getElementById('newCoursePrereq').value.trim();
+      const coreq = document.getElementById('newCourseCoreq').value.trim();
+
+      if (!name) {
+        showToast('لطفاً عنوان درس را وارد کنید.', 'error');
+        return;
+      }
+      if (theory + practical <= 0) {
+        showToast('مجموع واحد نظری و عملی باید بیشتر از ۰ باشد.', 'error');
+        return;
+      }
+
+      const newCourse = {
+        id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        semester,
+        name,
+        type: VALID_COURSE_TYPES.has(type) ? type : 'اصلی',
+        theory,
+        practical,
+        isCustom: true,
+      };
+      if (prereq) newCourse.prereq = prereq;
+      if (coreq) newCourse.coreq = coreq;
+
+      customCourses.push(newCourse);
+      saveToStorage();
+      renderAll();
+      closeAddCourseModal();
+      showToast(`درس «${name}» با موفقیت اضافه شد.`);
+    });
+
+    document.getElementById('cancelDeleteCourseBtn').addEventListener('click', closeDeleteCourseModal);
+    document.getElementById('confirmDeleteCourseBtn').addEventListener('click', confirmDeleteCourse);
+
+    // Close modals when clicking on the backdrop
+    // بستن مودال‌ها با کلیک روی پس‌زمینه
+    ['backupModal', 'importChartModal', 'deleteChartModal', 'addCourseModal', 'deleteCourseModal', 'resetConfirmModal'].forEach((modalId) => {
+      const el = document.getElementById(modalId);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderSemesters();
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        renderFilterButtons();
+        renderSemesters();
+      });
+    });
+
+    // Initial bootstrap
+    // اجرای اولیه
+    console.info(
+      '%c چارت یار (Chart Yar) %c Developed by Yasin Nakhli Sahraei | https://github.com/DarkWinter83 ',
+      'background:#C8202D;color:#fff;font-weight:bold;padding:3px 6px;border-radius:4px 0 0 4px;',
+      'background:#1B1B21;color:#F0F0F3;padding:3px 6px;border-radius:0 4px 4px 0;border:1px solid #2C2C35;'
+    );
+    initTheme();
+    initFloatingCpuFab();
+    updateNavScrollOffset();
+    if (typeof ResizeObserver !== 'undefined') {
+      const navWrapEl = document.getElementById('stickyNavWrapper');
+      if (navWrapEl) {
+        new ResizeObserver(() => updateNavScrollOffset()).observe(navWrapEl);
+      }
+    }
+    loadCustomCharts();
+    try {
+      const savedChartId = localStorage.getItem(SELECTED_YEAR_KEY);
+      if (savedChartId && hasChartId(savedChartId)) {
+        activeChartId = savedChartId;
+      }
+    } catch (err) {
+      console.error('خطا در خواندن چارت فعال:', err);
+    }
+    loadFromStorage(activeChartId);
+    renderAll();
+  </script>
+</body>
+</html>
