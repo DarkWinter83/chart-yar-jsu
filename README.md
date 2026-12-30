@@ -57,8 +57,24 @@
 No build steps, bundlers, or package installations are required:
 
 1. Clone or download the repository:
-   git clone [https://github.com/DarkWinter83/chart-yar-jsu.git](https://github.com/DarkWinter83/chart-yar-jsu.git)
-Open index.html directly in your browser.Or use the hosted version right away:👉 https://darkwinter83.github.io/chart-yar-jsu/🧩 Custom Chart JSON FormatTo add a custom curriculum, prepare a JSON file following this structure and import it via the Add Chart (افزودن چارت) button in the navbar:{
+
+```bash
+git clone https://github.com/DarkWinter83/chart-yar-jsu.git
+```
+
+2. Open `index.html` directly in your browser.
+
+Or use the hosted version right away:
+👉 **[https://darkwinter83.github.io/chart-yar-jsu/](https://darkwinter83.github.io/chart-yar-jsu/)**
+
+---
+
+## 🧩 Custom Chart JSON Format
+
+To add a custom curriculum, prepare a JSON file following this structure and import it via the **Add Chart (افزودن چارت)** button in the navbar:
+
+```json
+{
   "title": "برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۵",
   "subtitle": "دانشگاه صنعتی جندی شاپور دزفول",
   "semesters": [
@@ -78,4 +94,31 @@ Open index.html directly in your browser.Or use the hosted version right away:�
     }
   ]
 }
-Tip: Open the Add Chart modal inside the app to copy the built-in AI prompt, then paste it alongside a screenshot or PDF of your university curriculum into any AI assistant to generate a valid JSON file automatically.🛠️ Tech StackHTML5 & CSS3 (CSS Custom Properties for theming, keyframe animations)Tailwind CSS (via CDN)Vanilla JavaScript (ES6+) (state management, dynamic SVG PCB routing, requestAnimationFrame floating physics)LocalStorage API (persistent client-side storage)Vazirmatn Font (Persian typography)👨‍💻 AuthorDeveloped for the Computer Engineering Scientific Association — Jundi-Shapur University of Technology, Dezful (1405–1406)Designer & Developer: Yasin Nakhli Sahraei (یاسین نخلی صحرائی)GitHub: @DarkWinter83📄 LicenseFree to use, customize, and share for students and university scientific associations. Attribution to the original author is appreciated.
+```
+
+> **Tip:** Open the **Add Chart** modal inside the app to copy the built-in AI prompt, then paste it alongside a screenshot or PDF of your university curriculum into any AI assistant to generate a valid JSON file automatically.
+
+---
+
+## 🛠️ Tech Stack
+
+- **HTML5 & CSS3** (CSS Custom Properties for theming, keyframe animations)
+- **Tailwind CSS** (via CDN)
+- **Vanilla JavaScript (ES6+)** (state management, dynamic SVG PCB routing, requestAnimationFrame floating physics)
+- **LocalStorage API** (persistent client-side storage)
+- **Vazirmatn Font** (Persian typography)
+
+---
+
+## 👨‍💻 Author
+
+Developed for the **Computer Engineering Scientific Association — Jundi-Shapur University of Technology, Dezful (1405–1406)**
+
+- **Designer & Developer:** Yasin Nakhli Sahraei (یاسین نخلی صحرائی)
+- **GitHub:** [@DarkWinter83](https://github.com/DarkWinter83)
+
+---
+
+## 📄 License
+
+Free to use, customize, and share for students and university scientific associations. Attribution to the original author is appreciated.
