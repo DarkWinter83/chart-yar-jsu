@@ -17,11 +17,12 @@
   <meta property="og:title" content="چارت یار" />
   <meta property="og:description" content="همیار تعاملی چارت درسی و واحدهای دانشگاهی | دانشگاه صنعتی جندی شاپور دزفول" />
   <meta property="og:type" content="website" />
-<title>چارت یار | همیار چارت درسی و واحدهای دانشگاهی</title>  <!-- Vazirmatn Persian font -->
+  <title>برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۲ | دانشگاه صنعتی جندی شاپور دزفول</title>
+  <!-- Vazirmatn Persian font -->
   <!-- فونت فارسی وزیرمتن -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -107,8 +108,31 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Standard site cards */
-    /* کارت‌های استاندارد سایت */
+    /* English font priority when LTR English mode is active */
+    /* اولویت فونت انگلیسی Inter هنگام فعال بودن زبان انگلیسی */
+    html[lang="en"] body {
+      font-family: 'Inter', 'Vazirmatn', sans-serif;
+    }
+
+    /* Mirror tour agent & close button automatically in LTR mode */
+    /* آینه‌سازی خودکار موقعیت ایجنت و دکمه بستن راهنما در حالت LTR */
+    html[dir="ltr"] #tourAgentMount {
+      left: auto;
+      right: 2.75rem;
+    }
+    html[dir="ltr"] #tourCloseBtn {
+      left: auto;
+      right: 0.75rem;
+    }
+    html[dir="ltr"] #tourProgressBars {
+      padding-left: 0;
+      padding-right: 2.25rem;
+    }
+    html[dir="ltr"] #tourTitleWrap {
+      padding-left: 0;
+      padding-right: 6.5rem;
+    }
+
     .ui-card {
       background-color: var(--surface);
       border: 1px solid var(--line);
@@ -709,14 +733,14 @@
     <header class="floating-nav pointer-events-auto max-w-7xl mx-auto rounded-2xl md:rounded-full px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <!-- Brand identity (Chart Yar) -->
       <!-- هویت برند (چارت یار) -->
-      <a href="#top" class="brand-pill inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1 rounded-full transition hover:scale-[1.02]">
+      <a href="#top" class="brand-pill inline-flex items-center gap-2.5 pe-4 ps-1.5 py-1 rounded-full transition hover:scale-[1.02]">
         <div class="brand-emblem w-8 h-8 rounded-full flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </div>
-        <span class="brand-wordmark text-base sm:text-lg font-black tracking-tight leading-none">
+        <span data-i18n="brandName" class="brand-wordmark text-base sm:text-lg font-black tracking-tight leading-none">
           چارت یار
         </span>
         <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse shrink-0" aria-hidden="true"></span>
@@ -725,13 +749,13 @@
       <!-- Navigation links and actions -->
       <!-- لینک‌ها و اکشن‌های ناوبری -->
       <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <a href="#cpuBoardSection" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--brand-soft)] text-[var(--brand-text)]">
+        <a href="#cpuBoardSection" data-i18n="navMap" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--brand-soft)] text-[var(--brand-text)]">
           نقشه ترم‌ها
         </a>
-        <a href="#remaining-report" class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition">
+        <a href="#remaining-report" data-i18n="navRemaining" class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition">
           گزارش باقی‌مانده‌ها
         </a>
-        <a href="#full-curriculum-section" class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition">
+        <a href="#full-curriculum-section" data-i18n="navFull" class="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition">
           چارت کامل دروس
         </a>
         <button
@@ -742,7 +766,7 @@
           <svg class="w-3.5 h-3.5 text-[var(--brand-text)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
-          <span>افزودن چارت</span>
+          <span data-i18n="navAddChart">افزودن چارت</span>
         </button>
         <button
           id="openBackupModalBtn"
@@ -752,7 +776,23 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>بکاپ و بازیابی</span>
+          <span data-i18n="navBackup">بکاپ و بازیابی</span>
+        </button>
+
+        <!-- Language switcher button (FA / EN) -->
+        <!-- دکمه تغییر زبان (فارسی / انگلیسی) -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          title="تغییر زبان / Switch Language"
+          aria-label="تغییر زبان / Switch Language"
+          class="h-8 px-2.5 rounded-full flex items-center justify-center gap-1 text-[11px] font-extrabold text-[var(--fg-soft)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-soft)] border border-[var(--line)] hover:border-[var(--brand)] transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <path stroke-linecap="round" d="M2.5 12h19M12 2.5a14.5 14.5 0 010 19M12 2.5a14.5 14.5 0 000 19" />
+          </svg>
+          <span id="langToggleLabel">EN</span>
         </button>
 
         <!-- Replay interactive tour guide button (?) -->
@@ -760,6 +800,7 @@
         <button
           id="openTourBtn"
           type="button"
+          data-i18n-title="tourBtnTitle"
           title="راهنمای معرفی سایت"
           aria-label="راهنمای معرفی سایت"
           class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--fg-soft)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-soft)] border border-[var(--line)] hover:border-[var(--brand)] transition cursor-pointer"
@@ -776,6 +817,7 @@
         <button
           id="themeToggleBtn"
           type="button"
+          data-i18n-title="themeBtnTitle"
           title="تغییر تم روشن / تاریک"
           aria-label="تغییر تم روشن / تاریک"
           class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--fg-soft)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition cursor-pointer"
@@ -803,7 +845,7 @@
       <div class="space-y-1.5">
         <div class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-text)]">
           <span class="w-4 h-[2px] bg-[var(--brand)] rounded-full"></span>
-          <span>ابزارهای دانشجویی</span>
+          <span data-i18n="studentTools">ابزارهای دانشجویی</span>
         </div>
         <h1 id="pageMainTitle" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)] tracking-tight leading-tight">
           برنامه ترم‌بندی مهندسی کامپیوتر ۱۴۰۲
@@ -827,8 +869,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
           <div>
-            <h2 class="text-base font-bold text-[var(--fg)]">گزارش کلی وضعیت تحصیلی</h2>
-            <p class="text-xs text-[var(--muted)] mt-0.5">آمار لحظه‌ای واحدهای پاس شده، در حال گذراندن و باقی‌مانده</p>
+            <h2 data-i18n="summaryTitle" class="text-base font-bold text-[var(--fg)]">گزارش کلی وضعیت تحصیلی</h2>
+            <p data-i18n="summarySub" class="text-xs text-[var(--muted)] mt-0.5">آمار لحظه‌ای واحدهای پاس شده، در حال گذراندن و باقی‌مانده</p>
           </div>
         </div>
         <span id="overallPercentBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--ok-soft)] text-[var(--ok)]">
@@ -845,9 +887,9 @@
           <div>
             <div class="flex items-baseline gap-1.5">
               <span id="statPassedUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
-              <span class="text-xs text-[var(--muted)]">واحد</span>
+              <span data-i18n="unitLabel" class="text-xs text-[var(--muted)]">واحد</span>
             </div>
-            <p class="text-xs font-semibold text-[var(--ok)] mt-1">پاس شده</p>
+            <p data-i18n="statusPassed" class="text-xs font-semibold text-[var(--ok)] mt-1">پاس شده</p>
             <p id="statPassedCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس</p>
           </div>
           <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--ok-soft)] text-[var(--ok)]">
@@ -863,9 +905,9 @@
           <div>
             <div class="flex items-baseline gap-1.5">
               <span id="statInProgressUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
-              <span class="text-xs text-[var(--muted)]">واحد</span>
+              <span data-i18n="unitLabel" class="text-xs text-[var(--muted)]">واحد</span>
             </div>
-            <p class="text-xs font-semibold text-[var(--brand-text)] mt-1">در حال گذراندن</p>
+            <p data-i18n="statusInProgress" class="text-xs font-semibold text-[var(--brand-text)] mt-1">در حال گذراندن</p>
             <p id="statInProgressCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس</p>
           </div>
           <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--brand-soft)] text-[var(--brand-text)]">
@@ -881,9 +923,9 @@
           <div>
             <div class="flex items-baseline gap-1.5">
               <span id="statRemainingUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
-              <span class="text-xs text-[var(--muted)]">واحد</span>
+              <span data-i18n="unitLabel" class="text-xs text-[var(--muted)]">واحد</span>
             </div>
-            <p class="text-xs font-semibold text-[var(--warn)] mt-1">باقی‌مانده</p>
+            <p data-i18n="statusRemaining" class="text-xs font-semibold text-[var(--warn)] mt-1">باقی‌مانده</p>
             <p id="statRemainingCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس</p>
           </div>
           <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--warn-soft)] text-[var(--warn)]">
@@ -899,9 +941,9 @@
           <div>
             <div class="flex items-baseline gap-1.5">
               <span id="statTotalUnits" class="text-2xl sm:text-3xl font-extrabold text-[var(--fg)]">۰</span>
-              <span class="text-xs text-[var(--muted)]">واحد</span>
+              <span data-i18n="unitLabel" class="text-xs text-[var(--muted)]">واحد</span>
             </div>
-            <p class="text-xs font-semibold text-[var(--fg-soft)] mt-1">کل واحدهای چارت</p>
+            <p data-i18n="statusTotal" class="text-xs font-semibold text-[var(--fg-soft)] mt-1">کل واحدهای چارت</p>
             <p id="statTotalCourses" class="text-[11px] text-[var(--muted)] mt-0.5">۰ درس در ۸ ترم</p>
           </div>
           <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--bg-soft)] text-[var(--fg-soft)] border border-[var(--line)]">
@@ -923,18 +965,18 @@
           <div class="flex flex-wrap items-center gap-4">
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full inline-block" style="background-color: var(--ok);"></span>
-              پاس شده: <strong id="legendPassedPct" class="text-[var(--fg)]">۰٪</strong>
+              <span data-i18n="legendPassed">پاس شده:</span> <strong id="legendPassedPct" class="text-[var(--fg)]">۰٪</strong>
             </span>
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full inline-block" style="background-color: var(--brand);"></span>
-              در حال گذراندن: <strong id="legendInProgressPct" class="text-[var(--fg)]">۰٪</strong>
+              <span data-i18n="legendInProgress">در حال گذراندن:</span> <strong id="legendInProgressPct" class="text-[var(--fg)]">۰٪</strong>
             </span>
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full inline-block bg-[var(--line-strong)]"></span>
-              باقی‌مانده: <strong id="legendRemainingPct" class="text-[var(--fg)]">۱۰۰٪</strong>
+              <span data-i18n="legendRemaining">باقی‌مانده:</span> <strong id="legendRemainingPct" class="text-[var(--fg)]">۱۰۰٪</strong>
             </span>
           </div>
-          <span class="text-[11px] text-[var(--muted)]">تغییرات به‌صورت خودکار در مرورگر ذخیره می‌شوند</span>
+          <span data-i18n="autoSaveNotice" class="text-[11px] text-[var(--muted)]">تغییرات به‌صورت خودکار در مرورگر ذخیره می‌شوند</span>
         </div>
       </div>
     </section>
@@ -946,8 +988,8 @@
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-[var(--brand)] shrink-0"></span>
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-[var(--fg)]">نقشه ترم‌بندی (روی چیپ هر ترم کلیک کنید)</h2>
-            <p class="text-[11px] text-[var(--muted)] mt-0.5">با کلیک روی هر کارت ترم، مستقیماً به بخش همان ترم در چارت کامل پایین صفحه هدایت می‌شوید.</p>
+            <h2 data-i18n="cpuMapTitle" class="text-sm sm:text-base font-bold text-[var(--fg)]">نقشه ترم‌بندی (روی چیپ هر ترم کلیک کنید)</h2>
+            <p data-i18n="cpuMapSub" class="text-[11px] text-[var(--muted)] mt-0.5">با کلیک روی هر کارت ترم، مستقیماً به بخش همان ترم در چارت کامل پایین صفحه هدایت می‌شوید.</p>
           </div>
         </div>
         <div class="flex items-center gap-2 self-start sm:self-auto">
@@ -974,8 +1016,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
           <div>
-            <h2 class="text-base font-bold text-[var(--fg)]">واحدهای باقی‌مانده به تفکیک هر ترم</h2>
-            <p class="text-xs text-[var(--muted)] mt-0.5">دروسی که نه پاس شده‌اند و نه در حال گذراندن هستند</p>
+            <h2 data-i18n="remainingTitle" class="text-base font-bold text-[var(--fg)]">واحدهای باقی‌مانده به تفکیک هر ترم</h2>
+            <p data-i18n="remainingSub" class="text-xs text-[var(--muted)] mt-0.5">دروسی که نه پاس شده‌اند و نه در حال گذراندن هستند</p>
           </div>
         </div>
         <span id="remainingSummaryPill" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-text)]">
@@ -993,22 +1035,23 @@
       <!-- نوار جستجو و فیلتر -->
       <div class="ui-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="relative flex-1">
-          <svg class="w-4 h-4 text-[var(--muted)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[var(--muted)] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
           </svg>
           <input
             id="searchInput"
             type="text"
+            data-i18n-placeholder="searchPlaceholder"
             placeholder="جستجوی نام درس، پیش‌نیاز، هم‌نیاز یا نوع درس..."
-            class="ui-input w-full pr-10 pl-4 py-2 rounded-xl text-sm"
+            class="ui-input w-full ps-10 pe-4 py-2 rounded-xl text-sm"
           />
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="فیلتر وضعیت دروس">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">همه</button>
-          <button type="button" data-filter="passed" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">پاس شده</button>
-          <button type="button" data-filter="in_progress" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">در حال گذراندن</button>
-          <button type="button" data-filter="remaining" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">باقی‌مانده</button>
+          <button type="button" data-filter="all" data-i18n="filterAll" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">همه</button>
+          <button type="button" data-filter="passed" data-i18n="statusPassed" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">پاس شده</button>
+          <button type="button" data-filter="in_progress" data-i18n="statusInProgress" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">در حال گذراندن</button>
+          <button type="button" data-filter="remaining" data-i18n="statusRemaining" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer">باقی‌مانده</button>
         </div>
       </div>
 
@@ -1021,19 +1064,19 @@
   <!-- Footer (matching the main site's footer structure) -->
   <!-- فوتر (هماهنگ با ساختار فوتر سایت اصلی) -->
   <footer class="mt-auto border-t border-[var(--line)] bg-[var(--bg-soft)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-right text-xs text-[var(--muted)]">
-      <span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-start text-xs text-[var(--muted)]">
+      <span data-i18n="footerOrg">
         توسعه داده شده توسط انجمن علمی مهندسی کامپیوتر دانشگاه صنعتی جندی شاپور دزفول ۱۴۰۵-۱۴۰۶
       </span>
       <!-- Developer credit & GitHub link -->
       <!-- نام توسعه‌دهنده و لینک گیت‌هاب -->
       <div class="inline-flex items-center gap-2">
-        <span>طراحی و توسعه: <strong class="text-[var(--fg-soft)] font-semibold">یاسین نخلی صحرائی</strong></span>
+        <span><span data-i18n="footerDevLabel">طراحی و توسعه:</span> <strong data-i18n="footerDevName" class="text-[var(--fg-soft)] font-semibold">یاسین نخلی صحرائی</strong></span>
         <a
           href="https://github.com/DarkWinter83"
           target="_blank"
           rel="noopener noreferrer"
-          title="گیت‌هاب یاسین نخلی صحرائی"
+          title="Yasin Nakhli Sahraei GitHub"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--fg-soft)] hover:text-[var(--brand-text)] hover:border-[var(--brand)] transition"
           dir="ltr"
         >
@@ -1052,8 +1095,8 @@
     <div id="importChartModalCard" class="ui-card w-full max-w-xl rounded-2xl p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
       <div class="flex items-center justify-between border-b border-[var(--line)] pb-3.5">
         <div>
-          <h3 class="text-base font-bold text-[var(--fg)]">افزودن چارت درسی جدید (JSON)</h3>
-          <p class="text-xs text-[var(--muted)] mt-0.5">فایل JSON چارت را بارگذاری کنید یا متن آن را در کادر زیر قرار دهید</p>
+          <h3 data-i18n="importTitle" class="text-base font-bold text-[var(--fg)]">افزودن چارت درسی جدید (JSON)</h3>
+          <p data-i18n="importSub" class="text-xs text-[var(--muted)] mt-0.5">فایل JSON چارت را بارگذاری کنید یا متن آن را در کادر زیر قرار دهید</p>
         </div>
         <div class="flex items-center gap-1.5">
           <!-- Replay import modal interactive tour button (?) -->
@@ -1061,6 +1104,7 @@
           <button
             id="openImportTourBtn"
             type="button"
+            data-i18n-title="importTourBtnTitle"
             title="راهنمای افزودن چارت JSON"
             aria-label="راهنمای افزودن چارت JSON"
             class="btn-outline w-8 h-8 rounded-full flex items-center justify-center hover:text-[var(--brand-text)] hover:border-[var(--brand)] cursor-pointer"
@@ -1071,7 +1115,7 @@
               <circle cx="12" cy="16.75" r="0.85" fill="currentColor" stroke="none" />
             </svg>
           </button>
-          <button id="closeImportChartModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="بستن">
+          <button id="closeImportChartModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="Close">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -1083,12 +1127,12 @@
       <!-- بخش پرامپت پیشنهادی هوش مصنوعی -->
       <div id="importTourPromptBox" class="ui-card-sub rounded-xl p-3.5 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-[var(--fg)]">پرامپت پیشنهادی تبدیل عکس/PDF چارت به JSON:</span>
+          <span data-i18n="importPromptLabel" class="text-xs font-bold text-[var(--fg)]">پرامپت پیشنهادی تبدیل عکس/PDF چارت به JSON:</span>
           <div class="flex flex-wrap gap-1.5">
-            <button id="copyAiPromptBtn" type="button" class="btn-soft-brand px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer">
+            <button id="copyAiPromptBtn" data-i18n="copyPromptBtn" type="button" class="btn-soft-brand px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer">
               کپی پرامپت
             </button>
-            <button id="downloadSampleJsonBtn" type="button" class="btn-outline px-3 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
+            <button id="downloadSampleJsonBtn" data-i18n="sampleFileBtn" type="button" class="btn-outline px-3 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer">
               فایل نمونه
             </button>
           </div>
@@ -1100,21 +1144,23 @@
       <!-- عنوان اختیاری چارت -->
       <div id="importTourMetaFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div>
-          <label for="importChartTitleInput" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1">عنوان چارت (اختیاری)</label>
+          <label for="importChartTitleInput" data-i18n="importTitleField" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1">عنوان چارت (اختیاری)</label>
           <input
             id="importChartTitleInput"
             type="text"
             maxlength="120"
+            data-i18n-placeholder="importTitlePlaceholder"
             placeholder="مثلاً: مهندسی کامپیوتر ۱۴۰۲"
             class="ui-input w-full px-3 py-2 rounded-xl text-xs"
           />
         </div>
         <div>
-          <label for="importChartSubtitleInput" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1">دانشگاه / توضیحات (اختیاری)</label>
+          <label for="importChartSubtitleInput" data-i18n="importSubField" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1">دانشگاه / توضیحات (اختیاری)</label>
           <input
             id="importChartSubtitleInput"
             type="text"
             maxlength="120"
+            data-i18n-placeholder="importSubPlaceholder"
             placeholder="مثلاً: دانشگاه صنعتی جندی شاپور دزفول"
             class="ui-input w-full px-3 py-2 rounded-xl text-xs"
           />
@@ -1128,7 +1174,7 @@
           <svg class="w-4 h-4 text-[var(--brand-text)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
-          <span>انتخاب فایل JSON چارت از دستگاه</span>
+          <span data-i18n="importFileBtn">انتخاب فایل JSON چارت از دستگاه</span>
           <input id="importChartFileInput" type="file" accept=".json,application/json" class="hidden" />
         </label>
       </div>
@@ -1136,21 +1182,22 @@
       <!-- Paste JSON text -->
       <!-- چسباندن متن JSON -->
       <div id="importTourJsonArea">
-        <label for="importChartTextarea" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">یا متن JSON چارت را اینجا Paste کنید:</label>
+        <label for="importChartTextarea" data-i18n="importPasteLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">یا متن JSON چارت را اینجا Paste کنید:</label>
         <textarea
           id="importChartTextarea"
           rows="6"
           dir="ltr"
+          data-i18n-placeholder="importJsonPlaceholder"
           placeholder='{"title": "چارت درسی", "semesters": [{"semester": 1, "title": "نیم‌سال اول", "courses": [{"name": "ریاضی عمومی ۱", "theory": 3, "practical": 0, "type": "پایه"}]}]}'
           class="ui-input w-full p-3 rounded-xl text-xs font-mono"
         ></textarea>
       </div>
 
       <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="cancelImportChartBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+        <button id="cancelImportChartBtn" data-i18n="cancelBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
           انصراف
         </button>
-        <button id="confirmImportChartBtn" type="button" class="btn-brand px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
+        <button id="confirmImportChartBtn" data-i18n="confirmImportBtn" type="button" class="btn-brand px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
           ثبت و افزودن چارت
         </button>
       </div>
@@ -1161,15 +1208,15 @@
   <!-- مودال تایید حذف چارت سفارشی -->
   <div id="deleteChartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
     <div class="ui-card w-full max-w-sm rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
-      <h3 class="text-base font-bold text-[var(--danger)]">حذف چارت سفارشی</h3>
+      <h3 data-i18n="deleteChartTitle" class="text-base font-bold text-[var(--danger)]">حذف چارت سفارشی</h3>
       <p id="deleteChartMessage" class="text-xs text-[var(--fg-soft)] leading-relaxed">
         آیا از حذف این چارت و تمام وضعیت‌های ثبت‌شده آن مطمئن هستید؟
       </p>
       <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="cancelDeleteChartBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+        <button id="cancelDeleteChartBtn" data-i18n="cancelBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
           انصراف
         </button>
-        <button id="confirmDeleteChartBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+        <button id="confirmDeleteChartBtn" data-i18n="deleteChartBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
           حذف چارت
         </button>
       </div>
@@ -1182,10 +1229,10 @@
     <div class="ui-card w-full max-w-lg rounded-2xl p-5 sm:p-6 space-y-5 max-h-[90vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
       <div class="flex items-center justify-between border-b border-[var(--line)] pb-3.5">
         <div>
-          <h3 class="text-base font-bold text-[var(--fg)]">پشتیبان‌گیری و بازیابی اطلاعات</h3>
-          <p class="text-xs text-[var(--muted)] mt-0.5">ذخیره و انتقال وضعیت دروس، نام‌های ویرایش‌شده، دروس و چارت‌های سفارشی</p>
+          <h3 data-i18n="backupTitle" class="text-base font-bold text-[var(--fg)]">پشتیبان‌گیری و بازیابی اطلاعات</h3>
+          <p data-i18n="backupSub" class="text-xs text-[var(--muted)] mt-0.5">ذخیره و انتقال وضعیت دروس، نام‌های ویرایش‌شده، دروس و چارت‌های سفارشی</p>
         </div>
-        <button id="closeBackupModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="بستن">
+        <button id="closeBackupModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="Close">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -1195,13 +1242,13 @@
       <!-- JSON file backup -->
       <!-- بکاپ فایل JSON -->
       <div class="ui-card-sub rounded-xl p-4 space-y-3">
-        <h4 class="text-xs font-bold text-[var(--fg)]">۱. فایل پشتیبان (JSON)</h4>
+        <h4 data-i18n="backupFileHeading" class="text-xs font-bold text-[var(--fg)]">۱. فایل پشتیبان (JSON)</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button id="downloadBackupBtn" type="button" class="btn-brand px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">
+          <button id="downloadBackupBtn" data-i18n="downloadBackupBtn" type="button" class="btn-brand px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">
             دانلود فایل بکاپ
           </button>
           <label class="btn-outline px-4 py-2.5 rounded-full text-xs font-bold text-center cursor-pointer">
-            بازیابی از فایل JSON
+            <span data-i18n="restoreBackupFileBtn">بازیابی از فایل JSON</span>
             <input id="uploadBackupInput" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
@@ -1211,8 +1258,8 @@
       <!-- بکاپ متنی برای موبایل -->
       <div class="ui-card-sub rounded-xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h4 class="text-xs font-bold text-[var(--fg)]">۲. کد بکاپ متنی (مناسب موبایل)</h4>
-          <button id="copyBackupCodeBtn" type="button" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+          <h4 data-i18n="backupTextHeading" class="text-xs font-bold text-[var(--fg)]">۲. کد بکاپ متنی (مناسب موبایل)</h4>
+          <button id="copyBackupCodeBtn" data-i18n="copyBackupCodeBtn" type="button" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
             کپی کد بکاپ
           </button>
         </div>
@@ -1220,10 +1267,11 @@
           id="backupCodeTextarea"
           rows="4"
           dir="ltr"
+          data-i18n-placeholder="backupCodePlaceholder"
           placeholder="کد بکاپ را اینجا کپی کنید یا برای بازیابی جای‌گذاری (Paste) نمایید..."
           class="ui-input w-full p-3 rounded-xl text-xs font-mono"
         ></textarea>
-        <button id="restoreBackupCodeBtn" type="button" class="btn-outline w-full px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">
+        <button id="restoreBackupCodeBtn" data-i18n="restoreBackupCodeBtn" type="button" class="btn-outline w-full px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">
           بازیابی از کد متنی بالا
         </button>
       </div>
@@ -1231,8 +1279,8 @@
       <!-- Reset data -->
       <!-- بازنشانی داده‌ها -->
       <div class="pt-3 border-t border-[var(--line)] flex items-center justify-between gap-3">
-        <span class="text-xs text-[var(--muted)]">بازگردانی چارت فعال به حالت پیش‌فرض</span>
-        <button id="openResetConfirmBtn" type="button" class="btn-soft-danger px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer">
+        <span data-i18n="resetHint" class="text-xs text-[var(--muted)]">بازگردانی چارت فعال به حالت پیش‌فرض</span>
+        <button id="openResetConfirmBtn" data-i18n="resetAllBtn" type="button" class="btn-soft-danger px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer">
           بازنشانی کل داده‌ها
         </button>
       </div>
@@ -1244,8 +1292,8 @@
   <div id="addCourseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
     <div class="ui-card w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto" style="box-shadow: var(--shadow-lg);">
       <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
-        <h3 class="text-base font-bold text-[var(--fg)]">افزودن درس جدید به ترم</h3>
-        <button id="closeAddCourseModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="بستن">
+        <h3 data-i18n="addCourseTitle" class="text-base font-bold text-[var(--fg)]">افزودن درس جدید به ترم</h3>
+        <button id="closeAddCourseModalBtn" type="button" class="btn-outline p-2 rounded-full cursor-pointer" aria-label="Close">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -1254,17 +1302,18 @@
 
       <form id="addCourseForm" class="space-y-3.5">
         <div>
-          <label for="newCourseSemester" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">نیم‌سال</label>
+          <label for="newCourseSemester" data-i18n="semesterLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">نیم‌سال</label>
           <select id="newCourseSemester" class="ui-input w-full px-3 py-2.5 rounded-xl text-sm"></select>
         </div>
 
         <div>
-          <label for="newCourseName" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">عنوان درس</label>
+          <label for="newCourseName" data-i18n="courseNameLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">عنوان درس</label>
           <input
             id="newCourseName"
             type="text"
             required
             maxlength="120"
+            data-i18n-placeholder="courseNamePlaceholder"
             placeholder="مثلاً: یادگیری ماشین"
             class="ui-input w-full px-3 py-2.5 rounded-xl text-sm"
           />
@@ -1272,20 +1321,20 @@
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label for="newCourseType" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">نوع درس</label>
+            <label for="newCourseType" data-i18n="courseTypeLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">نوع درس</label>
             <select id="newCourseType" class="ui-input w-full px-2.5 py-2.5 rounded-xl text-xs sm:text-sm">
-              <option value="الزامی">الزامی</option>
-              <option value="اصلی">اصلی</option>
-              <option value="تخصصی">تخصصی</option>
-              <option value="پایه">پایه</option>
-              <option value="انتخابی">انتخابی</option>
-              <option value="اختیاری">اختیاری</option>
-              <option value="مهارتی">مهارتی</option>
-              <option value="عمومی">عمومی</option>
+              <option value="الزامی" data-i18n="typeMandatory">الزامی</option>
+              <option value="اصلی" data-i18n="typeCore">اصلی</option>
+              <option value="تخصصی" data-i18n="typeSpecialized">تخصصی</option>
+              <option value="پایه" data-i18n="typeBasic">پایه</option>
+              <option value="انتخابی" data-i18n="typeElective">انتخابی</option>
+              <option value="اختیاری" data-i18n="typeOptional">اختیاری</option>
+              <option value="مهارتی" data-i18n="typeSkill">مهارتی</option>
+              <option value="عمومی" data-i18n="typeGeneral">عمومی</option>
             </select>
           </div>
           <div>
-            <label for="newCourseTheory" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">واحد نظری</label>
+            <label for="newCourseTheory" data-i18n="theoryLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">واحد نظری</label>
             <input
               id="newCourseTheory"
               type="number"
@@ -1297,7 +1346,7 @@
             />
           </div>
           <div>
-            <label for="newCoursePractical" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">واحد عملی</label>
+            <label for="newCoursePractical" data-i18n="practicalLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">واحد عملی</label>
             <input
               id="newCoursePractical"
               type="number"
@@ -1312,21 +1361,23 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label for="newCoursePrereq" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">پیش‌نیاز (اختیاری)</label>
+            <label for="newCoursePrereq" data-i18n="prereqOptLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">پیش‌نیاز (اختیاری)</label>
             <input
               id="newCoursePrereq"
               type="text"
               maxlength="120"
+              data-i18n-placeholder="prereqPlaceholder"
               placeholder="مثلاً: ساختمان داده‌ها"
               class="ui-input w-full px-3 py-2 rounded-xl text-xs"
             />
           </div>
           <div>
-            <label for="newCourseCoreq" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">هم‌نیاز (اختیاری)</label>
+            <label for="newCourseCoreq" data-i18n="coreqOptLabel" class="block text-xs font-semibold text-[var(--fg-soft)] mb-1.5">هم‌نیاز (اختیاری)</label>
             <input
               id="newCourseCoreq"
               type="text"
               maxlength="120"
+              data-i18n-placeholder="coreqPlaceholder"
               placeholder="مثلاً: آزمایشگاه"
               class="ui-input w-full px-3 py-2 rounded-xl text-xs"
             />
@@ -1334,10 +1385,10 @@
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button id="cancelAddCourseBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          <button id="cancelAddCourseBtn" data-i18n="cancelBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
             انصراف
           </button>
-          <button type="submit" class="btn-brand px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
+          <button type="submit" data-i18n="addCourseSubmitBtn" class="btn-brand px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
             افزودن درس
           </button>
         </div>
@@ -1349,15 +1400,15 @@
   <!-- مودال تایید حذف درس -->
   <div id="deleteCourseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
     <div class="ui-card w-full max-w-sm rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
-      <h3 class="text-base font-bold text-[var(--fg)]">تایید حذف درس</h3>
+      <h3 data-i18n="deleteCourseTitle" class="text-base font-bold text-[var(--fg)]">تایید حذف درس</h3>
       <p id="deleteCourseMessage" class="text-xs text-[var(--fg-soft)] leading-relaxed">
         آیا از حذف این درس اطمینان دارید؟
       </p>
       <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="cancelDeleteCourseBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+        <button id="cancelDeleteCourseBtn" data-i18n="cancelBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
           انصراف
         </button>
-        <button id="confirmDeleteCourseBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+        <button id="confirmDeleteCourseBtn" data-i18n="deleteCourseBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
           حذف درس
         </button>
       </div>
@@ -1368,15 +1419,15 @@
   <!-- مودال تایید بازنشانی کل داده‌ها -->
   <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
     <div class="ui-card w-full max-w-sm rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-lg);">
-      <h3 class="text-base font-bold text-[var(--danger)]">بازنشانی کامل اطلاعات</h3>
-      <p class="text-xs text-[var(--fg-soft)] leading-relaxed">
+      <h3 data-i18n="resetModalTitle" class="text-base font-bold text-[var(--danger)]">بازنشانی کامل اطلاعات</h3>
+      <p data-i18n="resetModalBody" class="text-xs text-[var(--fg-soft)] leading-relaxed">
         تمام انتخاب‌ها، ویرایش‌های نام و دروس اضافه‌شده یا حذف‌شده برای چارت فعال پاک شده و به حالت پیش‌فرض برمی‌گردند. ادامه می‌دهید؟
       </p>
       <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="cancelResetBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+        <button id="cancelResetBtn" data-i18n="cancelBtn" type="button" class="btn-outline px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
           انصراف
         </button>
-        <button id="confirmResetBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+        <button id="confirmResetBtn" data-i18n="confirmResetBtn" type="button" class="btn-brand px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
           بله، بازنشانی شود
         </button>
       </div>
@@ -1428,7 +1479,7 @@
 
           <!-- Step title -->
           <!-- عنوان مرحله -->
-          <div class="pt-0.5 pl-24 sm:pl-28">
+          <div id="tourTitleWrap" class="pt-0.5 pl-24 sm:pl-28">
             <h3 id="tourStepTitle" class="text-sm sm:text-base font-extrabold text-[var(--fg)] leading-snug"></h3>
           </div>
 
@@ -1470,6 +1521,7 @@
     id="floatingCpuFab"
     type="button"
     onclick="scrollToCentralCpu()"
+    data-i18n-title="fabTitle"
     title="بازگشت به پردازنده مرکزی"
     aria-label="بازگشت به پردازنده مرکزی"
     class="floating-cpu-fab"
@@ -1849,19 +1901,29 @@
     const SELECTED_YEAR_KEY = 'jsu_ce_selected_year_v1';
     const CUSTOM_CHARTS_KEY = 'jsu_ce_custom_charts_v1';
     const THEME_KEY = 'jsu_ce_theme_v1';
+    const LANG_KEY = 'jsu_ce_lang_v1';
     const TOUR_SEEN_KEY = 'jsu_ce_tour_seen_v1';
     const IMPORT_TOUR_SEEN_KEY = 'jsu_ce_import_tour_seen_v1';
-    // Exact agent image path (place your PNG next to index.html as agent.png or set a URL)
-    // مسیر فایل تصویر دقیق ایجنت (فایل PNG خود را با نام agent.png کنار index.html قرار دهید یا آدرس آن را بگذارید)
-    const AGENT_IMAGE_URL = './agent.png';
     const VALID_COURSE_TYPES = new Set(['اصلی', 'تخصصی', 'پایه', 'اختیاری', 'عمومی', 'الزامی', 'انتخابی', 'مهارتی']);
+    const EN_TO_FA_COURSE_TYPE = {
+      mandatory: 'الزامی',
+      core: 'اصلی',
+      specialized: 'تخصصی',
+      basic: 'پایه',
+      elective: 'انتخابی',
+      optional: 'اختیاری',
+      skill: 'مهارتی',
+      general: 'عمومی',
+    };
+    const AGENT_IMAGE_URL = 'agent.png';
 
-    // Ready-to-use AI prompt for converting a curriculum image/PDF into valid JSON
-    // پرامپت آماده هوش مصنوعی برای تبدیل عکس یا PDF چارت درسی به فرمت JSON استاندارد
-    const AI_CONVERSION_PROMPT = `لطفاً تصویر یا متن چارت درسی زیر را به یک فایل JSON دقیق و معتبر تبدیل کن.
+    // Bilingual suggested AI prompts for converting a curriculum image/PDF to JSON
+    // پرامپت پیشنهادی دوزبانه هوش مصنوعی برای تبدیل تصویر یا PDF چارت به JSON
+    const AI_CONVERSION_PROMPTS = {
+      fa: `لطفاً تصویر یا متن چارت درسی زیر را به یک فایل JSON دقیق و معتبر تبدیل کن.
 خروجی باید فقط و فقط کد JSON باشد (بدون هیچ توضیح اضافه) و دقیقاً مطابق ساختار زیر باشد:
 {
-  "title": "نام رشته و سال ورودی (مثلاً مهندسی کامپیوتر ۱۴۰۴)",
+  "title": "نام رشته و سال ورودی (مثلاً مهندسی کامپیوتر ۱۴۰۲)",
   "subtitle": "نام دانشگاه",
   "semesters": [
     {
@@ -1869,12 +1931,12 @@
       "title": "نیم‌سال اول",
       "courses": [
         {
-          "name": "نام دقیق درس",
+          "name": "نام درس",
           "theory": 3,
           "practical": 0,
-          "type": "اصلی | تخصصی | پایه | عمومی | الزامی | انتخابی | اختیاری | مهارتی",
-          "prereq": "نام پیش‌نیازها جداشده با ویرگول فارسی (در صورت نبود این فیلد را حذف کن)",
-          "coreq": "نام هم‌نیازها جداشده با ویرگول فارسی (در صورت نبود این فیلد را حذف کن)"
+          "type": "اصلی",
+          "prereq": "نام پیش‌نیازها با ویرگول فارسی (اختیاری)",
+          "coreq": "نام هم‌نیازها با ویرگول فارسی (اختیاری)"
         }
       ]
     }
@@ -1882,36 +1944,97 @@
 }
 نکات مهم:
 - تمام اعداد (semester, theory, practical) باید عدد انگلیسی باشند (مثلاً 3 یا 0.75).
-- تمام ترم‌ها و دروس موجود در چارت را کامل و بدون جا انداختن وارد کن.`;
-
-    // Sample JSON chart for download
-    // فایل نمونه چارت JSON برای دانلود
-    const SAMPLE_CHART_JSON = {
-      title: 'چارت نمونه مهندسی کامپیوتر',
-      subtitle: 'دانشگاه صنعتی جندی شاپور دزفول',
-      semesters: [
+- تمام ترم‌ها و دروس موجود در چارت را کامل و بدون جا انداختن وارد کن.`,
+      en: `Please convert the following curriculum chart image or text into a clean, valid JSON file.
+Output ONLY raw JSON (no extra explanation or markdown fences) following this exact structure:
+{
+  "title": "Major & Intake (e.g., Computer Engineering 1402)",
+  "subtitle": "University Name",
+  "semesters": [
+    {
+      "semester": 1,
+      "title": "Semester 1",
+      "courses": [
         {
-          semester: 1,
-          title: 'نیم‌سال اول',
-          courses: [
-            { name: 'مبانی کامپیوتر و برنامه‌سازی', theory: 3, practical: 0, type: 'اصلی', coreq: 'کارگاه کامپیوتر' },
-            { name: 'کارگاه کامپیوتر', theory: 0, practical: 1, type: 'اصلی', coreq: 'مبانی کامپیوتر و برنامه‌سازی' },
-            { name: 'ریاضی عمومی ۱', theory: 3, practical: 0, type: 'پایه' },
-          ],
-        },
-        {
-          semester: 2,
-          title: 'نیم‌سال دوم',
-          courses: [
-            { name: 'برنامه‌سازی پیشرفته', theory: 3, practical: 0, type: 'اصلی', prereq: 'مبانی کامپیوتر و برنامه‌سازی' },
-            { name: 'ریاضی عمومی ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
-          ],
-        },
-      ],
+          "name": "Course Name",
+          "theory": 3,
+          "practical": 0,
+          "type": "Core",
+          "prereq": "Comma-separated prerequisites (optional)",
+          "coreq": "Comma-separated corequisites (optional)"
+        }
+      ]
+    }
+  ]
+}
+Important notes:
+- Use numeric values for semester, theory, and practical (e.g., 3 or 0.75).
+- Valid course types: Core, Mandatory, Specialized, Basic, Elective, Optional, Skill, General.
+- Include every semester and course completely without omitting anything.`,
     };
+
+    // Bilingual sample JSON charts for download
+    // فایل‌های نمونه چارت JSON برای دانلود به دو زبان فارسی و انگلیسی
+    const SAMPLE_CHART_JSONS = {
+      fa: {
+        title: 'چارت نمونه مهندسی کامپیوتر',
+        subtitle: 'دانشگاه صنعتی جندی شاپور دزفول',
+        semesters: [
+          {
+            semester: 1,
+            title: 'نیم‌سال اول',
+            courses: [
+              { name: 'مبانی کامپیوتر و برنامه‌سازی', theory: 3, practical: 0, type: 'اصلی', coreq: 'کارگاه کامپیوتر' },
+              { name: 'کارگاه کامپیوتر', theory: 0, practical: 1, type: 'اصلی', coreq: 'مبانی کامپیوتر و برنامه‌سازی' },
+              { name: 'ریاضی عمومی ۱', theory: 3, practical: 0, type: 'پایه' },
+            ],
+          },
+          {
+            semester: 2,
+            title: 'نیم‌سال دوم',
+            courses: [
+              { name: 'برنامه‌سازی پیشرفته', theory: 3, practical: 0, type: 'اصلی', prereq: 'مبانی کامپیوتر و برنامه‌سازی' },
+              { name: 'ریاضی عمومی ۲', theory: 3, practical: 0, type: 'پایه', prereq: 'ریاضی عمومی ۱' },
+            ],
+          },
+        ],
+      },
+      en: {
+        title: 'Sample Computer Engineering Chart',
+        subtitle: 'Jundi-Shapur University of Technology, Dezful',
+        semesters: [
+          {
+            semester: 1,
+            title: 'Semester 1',
+            courses: [
+              { name: 'Fundamentals of Computer & Programming', theory: 3, practical: 0, type: 'Core', coreq: 'Computer Workshop' },
+              { name: 'Computer Workshop', theory: 0, practical: 1, type: 'Core', coreq: 'Fundamentals of Computer & Programming' },
+              { name: 'Calculus I', theory: 3, practical: 0, type: 'Basic' },
+            ],
+          },
+          {
+            semester: 2,
+            title: 'Semester 2',
+            courses: [
+              { name: 'Advanced Programming', theory: 3, practical: 0, type: 'Core', prereq: 'Fundamentals of Computer & Programming' },
+              { name: 'Calculus II', theory: 3, practical: 0, type: 'Basic', prereq: 'Calculus I' },
+            ],
+          },
+        ],
+      },
+    };
+
+    function getAiConversionPrompt() {
+      return AI_CONVERSION_PROMPTS[currentLang] || AI_CONVERSION_PROMPTS.fa;
+    }
+
+    function getSampleChartJson() {
+      return SAMPLE_CHART_JSONS[currentLang] || SAMPLE_CHART_JSONS.fa;
+    }
 
     // Application state variables
     // متغیرهای وضعیت برنامه
+    let currentLang = 'fa';
     let activeChartId = '1402';
     let customCharts = [];
     let courseStatuses = {};
@@ -1939,6 +2062,375 @@
     let activeTourType = 'main';
     let currentTourStep = 0;
     let tourRepositionTimer = null;
+
+    // Bilingual UI translation dictionary (Persian RTL & English LTR)
+    // دیکشنری دوزبانه رابط کاربری (فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست)
+    const I18N = {
+      fa: {
+        brandName: 'چارت یار',
+        navMap: 'نقشه ترم‌ها',
+        navRemaining: 'گزارش باقی‌مانده‌ها',
+        navFull: 'چارت کامل دروس',
+        navAddChart: 'افزودن چارت',
+        navBackup: 'بکاپ و بازیابی',
+        tourBtnTitle: 'راهنمای معرفی سایت',
+        themeBtnTitle: 'تغییر تم روشن / تاریک',
+        studentTools: 'ابزارهای دانشجویی',
+        summaryTitle: 'گزارش کلی وضعیت تحصیلی',
+        summarySub: 'آمار لحظه‌ای واحدهای پاس شده، در حال گذراندن و باقی‌مانده',
+        unitLabel: 'واحد',
+        courseLabel: 'درس',
+        statusPassed: 'پاس شده',
+        statusInProgress: 'در حال گذراندن',
+        statusRemaining: 'باقی‌مانده',
+        statusTotal: 'کل واحدهای چارت',
+        legendPassed: 'پاس شده:',
+        legendInProgress: 'در حال گذراندن:',
+        legendRemaining: 'باقی‌مانده:',
+        autoSaveNotice: 'تغییرات به‌صورت خودکار در مرورگر ذخیره می‌شوند',
+        cpuMapTitle: 'نقشه ترم‌بندی (روی چیپ هر ترم کلیک کنید)',
+        cpuMapSub: 'با کلیک روی هر کارت ترم، مستقیماً به بخش همان ترم در چارت کامل پایین صفحه هدایت می‌شوید.',
+        remainingTitle: 'واحدهای باقی‌مانده به تفکیک هر ترم',
+        remainingSub: 'دروسی که نه پاس شده‌اند و نه در حال گذراندن هستند',
+        searchPlaceholder: 'جستجوی نام درس، پیش‌نیاز، هم‌نیاز یا نوع درس...',
+        filterAll: 'همه',
+        footerOrg: 'توسعه داده شده توسط انجمن علمی مهندسی کامپیوتر دانشگاه صنعتی جندی شاپور دزفول ۱۴۰۵-۱۴۰۶',
+        footerDevLabel: 'طراحی و توسعه:',
+        footerDevName: 'یاسین نخلی صحرائی',
+        importTitle: 'افزودن چارت درسی جدید (JSON)',
+        importSub: 'فایل JSON چارت را بارگذاری کنید یا متن آن را در کادر زیر قرار دهید',
+        importTourBtnTitle: 'راهنمای افزودن چارت JSON',
+        importPromptLabel: 'پرامپت پیشنهادی تبدیل عکس/PDF چارت به JSON:',
+        copyPromptBtn: 'کپی پرامپت',
+        sampleFileBtn: 'فایل نمونه',
+        importTitleField: 'عنوان چارت (اختیاری)',
+        importTitlePlaceholder: 'مثلاً: مهندسی کامپیوتر ۱۴۰۲',
+        importSubField: 'دانشگاه / توضیحات (اختیاری)',
+        importSubPlaceholder: 'مثلاً: دانشگاه صنعتی جندی شاپور دزفول',
+        importFileBtn: 'انتخاب فایل JSON چارت از دستگاه',
+        importPasteLabel: 'یا متن JSON چارت را اینجا Paste کنید:',
+        importJsonPlaceholder: '{"title": "چارت درسی", "semesters": [{"semester": 1, "title": "نیم‌سال اول", "courses": [{"name": "ریاضی عمومی ۱", "theory": 3, "practical": 0, "type": "پایه"}]}]}',
+        promptCopiedToast: 'پرامپت هوش مصنوعی کپی شد.',
+        sampleDownloadedToast: 'فایل نمونه JSON دانلود شد.',
+        cancelBtn: 'انصراف',
+        confirmImportBtn: 'ثبت و افزودن چارت',
+        deleteChartTitle: 'حذف چارت سفارشی',
+        deleteChartBtn: 'حذف چارت',
+        backupTitle: 'پشتیبان‌گیری و بازیابی اطلاعات',
+        backupSub: 'ذخیره و انتقال وضعیت دروس، نام‌های ویرایش‌شده، دروس و چارت‌های سفارشی',
+        backupFileHeading: '۱. فایل پشتیبان (JSON)',
+        downloadBackupBtn: 'دانلود فایل بکاپ',
+        restoreBackupFileBtn: 'بازیابی از فایل JSON',
+        backupTextHeading: '۲. کد بکاپ متنی (مناسب موبایل)',
+        copyBackupCodeBtn: 'کپی کد بکاپ',
+        backupCodePlaceholder: 'کد بکاپ را اینجا کپی کنید یا برای بازیابی جای‌گذاری (Paste) نمایید...',
+        restoreBackupCodeBtn: 'بازیابی از کد متنی بالا',
+        resetHint: 'بازگردانی چارت فعال به حالت پیش‌فرض',
+        resetAllBtn: 'بازنشانی کل داده‌ها',
+        addCourseTitle: 'افزودن درس جدید به ترم',
+        semesterLabel: 'نیم‌سال',
+        courseNameLabel: 'عنوان درس',
+        courseNamePlaceholder: 'مثلاً: یادگیری ماشین',
+        courseTypeLabel: 'نوع درس',
+        typeMandatory: 'الزامی',
+        typeCore: 'اصلی',
+        typeSpecialized: 'تخصصی',
+        typeBasic: 'پایه',
+        typeElective: 'انتخابی',
+        typeOptional: 'اختیاری',
+        typeSkill: 'مهارتی',
+        typeGeneral: 'عمومی',
+        theoryLabel: 'واحد نظری',
+        practicalLabel: 'واحد عملی',
+        prereqOptLabel: 'پیش‌نیاز (اختیاری)',
+        prereqPlaceholder: 'مثلاً: ساختمان داده‌ها',
+        coreqOptLabel: 'هم‌نیاز (اختیاری)',
+        coreqPlaceholder: 'مثلاً: آزمایشگاه',
+        addCourseSubmitBtn: 'افزودن درس',
+        deleteCourseTitle: 'تایید حذف درس',
+        deleteCourseBtn: 'حذف درس',
+        resetModalTitle: 'بازنشانی کامل اطلاعات',
+        resetModalBody: 'تمام انتخاب‌ها، ویرایش‌های نام و دروس اضافه‌شده یا حذف‌شده برای چارت فعال پاک شده و به حالت پیش‌فرض برمی‌گردند. ادامه می‌دهید؟',
+        confirmResetBtn: 'بله، بازنشانی شود',
+        fabTitle: 'بازگشت به پردازنده مرکزی',
+        completedPct: '{pct}٪ تکمیل شده',
+        totalCoursesInSems: '{courses} درس در {sems} ترم',
+        totalRemainingPill: 'مجموع باقی‌مانده: {units} واحد',
+        chipTotal: 'کل:',
+        chipPassed: 'پاس:',
+        chipActive: 'جاری:',
+        chipLeft: 'مانده:',
+        chipDoneBadge: '✓ پاس',
+        chipViewAction: 'مشاهده ←',
+        selectedSemHint: 'ترم انتخاب‌شده: {title}',
+        connectedSemsHint: '{count} ترم متصل به هسته مرکزی',
+        addNewCourseBtn: '+ درس جدید',
+        passAllBtn: 'همه پاس',
+        clearAllBtn: 'پاک کردن',
+        noCourseInSem: 'درسی در این نیم‌سال ثبت نشده است.',
+        noSearchResultTitle: 'هیچ درسی با این جستجو یا فیلتر پیدا نشد.',
+        noSearchResultSub: 'فیلتر را روی «همه» بگذارید یا عبارت جستجو را پاک کنید.',
+        theoryShort: 'نظری',
+        practicalShort: 'عملی',
+        prereqLabel: 'پیش‌نیاز',
+        coreqLabel: 'هم‌نیاز',
+        customBadge: 'سفارشی',
+        saveBtn: 'ذخیره',
+        defaultBtn: 'پیش‌فرض',
+        passedActiveBtn: '✓ پاس شده',
+        inProgressActiveBtn: '● در حال گذراندن',
+        completedBadge: 'تکمیل شده ✓',
+        remainingUnitsBadge: '{units} واحد باقی‌مانده',
+        inProgressUnitsBadge: '{units} واحد در حال گذراندن',
+        allSemPassedMsg: 'تمام واحدهای این نیم‌سال با موفقیت پاس شده‌اند.',
+        tourNext: 'بعدی',
+        tourStart: 'شروع کار',
+        tourStepOf: 'مرحله {cur} از {total}',
+        langSwitchedToast: 'زبان برنامه به فارسی (RTL) تغییر یافت.',
+      },
+      en: {
+        brandName: 'Chart Yar',
+        navMap: 'Semester Map',
+        navRemaining: 'Remaining Credits',
+        navFull: 'Full Curriculum',
+        navAddChart: 'Add Chart',
+        navBackup: 'Backup & Restore',
+        tourBtnTitle: 'Interactive Site Guide',
+        themeBtnTitle: 'Toggle Light / Dark Theme',
+        studentTools: 'Student Tools',
+        summaryTitle: 'Academic Progress Overview',
+        summarySub: 'Live summary of passed, in-progress, and remaining credits',
+        unitLabel: 'cr',
+        courseLabel: 'courses',
+        statusPassed: 'Passed',
+        statusInProgress: 'In Progress',
+        statusRemaining: 'Remaining',
+        statusTotal: 'Total Curriculum Credits',
+        legendPassed: 'Passed:',
+        legendInProgress: 'In Progress:',
+        legendRemaining: 'Remaining:',
+        autoSaveNotice: 'Changes are automatically saved in your browser',
+        cpuMapTitle: 'Curriculum Map (Click any semester chip)',
+        cpuMapSub: 'Click any semester card to jump directly to its full course list below.',
+        remainingTitle: 'Remaining Credits by Semester',
+        remainingSub: 'Courses that are neither passed nor currently in progress',
+        searchPlaceholder: 'Search course name, prerequisite, corequisite, or type...',
+        filterAll: 'All',
+        footerOrg: 'Developed by Computer Engineering Scientific Association, Jundi-Shapur University of Technology, Dezful (2026-2027)',
+        footerDevLabel: 'Designed & Developed by:',
+        footerDevName: 'Yasin Nakhli Sahraei',
+        importTitle: 'Add New Curriculum Chart (JSON)',
+        importSub: 'Upload a curriculum JSON file or paste its JSON code below',
+        importTourBtnTitle: 'JSON Chart Import Guide',
+        importPromptLabel: 'Suggested AI prompt to convert chart image/PDF to JSON:',
+        copyPromptBtn: 'Copy Prompt',
+        sampleFileBtn: 'Sample File',
+        importTitleField: 'Chart Title (Optional)',
+        importTitlePlaceholder: 'e.g., Computer Engineering 1402',
+        importSubField: 'University / Notes (Optional)',
+        importSubPlaceholder: 'e.g., Jundi-Shapur University of Technology, Dezful',
+        importFileBtn: 'Choose JSON Chart File from Device',
+        importPasteLabel: 'Or paste the chart JSON text here:',
+        importJsonPlaceholder: '{"title": "Curriculum Chart", "semesters": [{"semester": 1, "title": "Semester 1", "courses": [{"name": "Calculus I", "theory": 3, "practical": 0, "type": "Basic"}]}]}',
+        promptCopiedToast: 'AI prompt copied to clipboard.',
+        sampleDownloadedToast: 'Sample JSON file downloaded.',
+        cancelBtn: 'Cancel',
+        confirmImportBtn: 'Save & Add Chart',
+        deleteChartTitle: 'Delete Custom Chart',
+        deleteChartBtn: 'Delete Chart',
+        backupTitle: 'Backup & Restore Data',
+        backupSub: 'Export or transfer your course statuses, edited names, and custom charts',
+        backupFileHeading: '1. Backup File (JSON)',
+        downloadBackupBtn: 'Download Backup File',
+        restoreBackupFileBtn: 'Restore from JSON File',
+        backupTextHeading: '2. Text Backup Code (Mobile-friendly)',
+        copyBackupCodeBtn: 'Copy Backup Code',
+        backupCodePlaceholder: 'Copy the backup code here or paste a code to restore...',
+        restoreBackupCodeBtn: 'Restore from Code Above',
+        resetHint: 'Reset the active chart back to default state',
+        resetAllBtn: 'Reset All Data',
+        addCourseTitle: 'Add New Course to Semester',
+        semesterLabel: 'Semester',
+        courseNameLabel: 'Course Name',
+        courseNamePlaceholder: 'e.g., Machine Learning',
+        courseTypeLabel: 'Course Type',
+        typeMandatory: 'Mandatory',
+        typeCore: 'Core',
+        typeSpecialized: 'Specialized',
+        typeBasic: 'Basic',
+        typeElective: 'Elective',
+        typeOptional: 'Optional',
+        typeSkill: 'Skill',
+        typeGeneral: 'General',
+        theoryLabel: 'Theory Cr',
+        practicalLabel: 'Practical Cr',
+        prereqOptLabel: 'Prerequisite (Optional)',
+        prereqPlaceholder: 'e.g., Data Structures',
+        coreqOptLabel: 'Corequisite (Optional)',
+        coreqPlaceholder: 'e.g., Lab',
+        addCourseSubmitBtn: 'Add Course',
+        deleteCourseTitle: 'Confirm Course Deletion',
+        deleteCourseBtn: 'Delete Course',
+        resetModalTitle: 'Full Data Reset',
+        resetModalBody: 'All statuses, renamed courses, and added/removed courses for the active chart will be reset to default. Continue?',
+        confirmResetBtn: 'Yes, Reset Data',
+        fabTitle: 'Back to Central CPU',
+        completedPct: '{pct}% Completed',
+        totalCoursesInSems: '{courses} courses across {sems} semesters',
+        totalRemainingPill: 'Total Remaining: {units} cr',
+        chipTotal: 'Total:',
+        chipPassed: 'Passed:',
+        chipActive: 'Active:',
+        chipLeft: 'Left:',
+        chipDoneBadge: '✓ Done',
+        chipViewAction: 'View →',
+        selectedSemHint: 'Selected: {title}',
+        connectedSemsHint: '{count} semesters connected to CPU core',
+        addNewCourseBtn: '+ Add Course',
+        passAllBtn: 'Pass All',
+        clearAllBtn: 'Clear',
+        noCourseInSem: 'No courses registered in this semester.',
+        noSearchResultTitle: 'No courses matched your search or filter.',
+        noSearchResultSub: 'Switch the filter back to "All" or clear the search input.',
+        theoryShort: 'Theory',
+        practicalShort: 'Lab',
+        prereqLabel: 'Prereq',
+        coreqLabel: 'Coreq',
+        customBadge: 'Custom',
+        saveBtn: 'Save',
+        defaultBtn: 'Default',
+        passedActiveBtn: '✓ Passed',
+        inProgressActiveBtn: '● In Progress',
+        completedBadge: 'Completed ✓',
+        remainingUnitsBadge: '{units} cr left',
+        inProgressUnitsBadge: '{units} cr in progress',
+        allSemPassedMsg: 'All credits in this semester have been successfully passed.',
+        tourNext: 'Next',
+        tourStart: 'Get Started',
+        tourStepOf: 'Step {cur} of {total}',
+        langSwitchedToast: 'Language switched to English (LTR).',
+      },
+    };
+
+    // Translate UI key with optional placeholder interpolation
+    // ترجمه کلید رابط کاربری با جایگذاری پارامترهای اختیاری
+    function t(key, params = {}) {
+      const dict = I18N[currentLang] || I18N.fa;
+      let str = dict[key] ?? I18N.fa[key] ?? key;
+      for (const [k, v] of Object.entries(params)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+      return str;
+    }
+
+    // Translate course type badge label
+    // ترجمه عنوان نوع درس در حالت انگلیسی
+    function translateCourseType(type) {
+      if (currentLang === 'fa') return type;
+      const map = {
+        'الزامی': 'Mandatory',
+        'اصلی': 'Core',
+        'تخصصی': 'Specialized',
+        'پایه': 'Basic',
+        'انتخابی': 'Elective',
+        'اختیاری': 'Optional',
+        'مهارتی': 'Skill',
+        'عمومی': 'General',
+      };
+      return map[type] || type;
+    }
+
+    // Translate built-in semester titles when in English mode
+    // ترجمه عنوان نیم‌سال‌های پیش‌فرض در حالت انگلیسی
+    function getSemesterDisplayTitle(sem) {
+      if (currentLang === 'en') {
+        if (/^نیم‌سال\s/.test(sem.title || '')) {
+          return `Semester ${sem.semester}`;
+        }
+      }
+      return sem.title || (currentLang === 'en' ? `Semester ${sem.semester}` : `نیم‌سال ${toFaDigits(sem.semester)}`);
+    }
+
+    // Get localized chart title, label, and subtitle for built-in charts
+    // دریافت عنوان و برچسب بومی‌سازی‌شده برای چارت‌های پیش‌فرض
+    function getLocalizedChartMeta(chart) {
+      if (currentLang === 'en' && chart.isBuiltIn) {
+        return {
+          label: `Intake ${chart.id}`,
+          title: `Computer Engineering Curriculum ${chart.id}`,
+          subtitle: 'Jundi-Shapur University of Technology, Dezful',
+        };
+      }
+      return {
+        label: chart.label || chart.title,
+        title: chart.title,
+        subtitle: chart.subtitle || (currentLang === 'en' ? 'Custom Curriculum Chart' : 'چارت درسی سفارشی'),
+      };
+    }
+
+    // Apply language, direction (RTL/LTR), and update all static DOM labels
+    // اعمال زبان، جهت صفحه (RTL/LTR) و به‌روزرسانی تمام متون ثابت رابط کاربری
+    function applyLanguage(lang, silent = false) {
+      currentLang = lang === 'en' ? 'en' : 'fa';
+      const isEn = currentLang === 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+
+      const langLabel = document.getElementById('langToggleLabel');
+      if (langLabel) {
+        langLabel.textContent = isEn ? 'فا' : 'EN';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const val = t(el.dataset.i18nTitle);
+        el.title = val;
+        el.setAttribute('aria-label', val);
+      });
+
+      const promptEl = document.getElementById('aiPromptPreview');
+      if (promptEl) {
+        promptEl.textContent = getAiConversionPrompt();
+        promptEl.dir = isEn ? 'ltr' : 'rtl';
+      }
+
+      try {
+        localStorage.setItem(LANG_KEY, currentLang);
+      } catch (err) {
+        console.error('Error saving language:', err);
+      }
+
+      renderAll();
+      updateNavOffset();
+      if (isTourActive) {
+        renderTourStep(false);
+      }
+      if (!silent) {
+        showToast(t('langSwitchedToast'), 'info');
+      }
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fa' ? 'en' : 'fa', false);
+    }
+
+    function initLanguage() {
+      let saved = 'fa';
+      try {
+        const stored = localStorage.getItem(LANG_KEY);
+        if (stored === 'en' || stored === 'fa') {
+          saved = stored;
+        }
+      } catch (err) {
+        console.error('Error loading language:', err);
+      }
+      applyLanguage(saved, true);
+    }
 
     // High-fidelity fallback SVG matching the exact cyber agent artwork (used if agent.png is not found)
     // نسخه وکتور دقیق مطابق تصویر اصلی ایجنت (در صورت نبود فایل agent.png به‌صورت خودکار نمایش داده می‌شود)
@@ -2093,70 +2585,58 @@
               <path
                 d="M 90 66
                    L 96 42
-                   L 114 22
-                   L 121 31
-                   L 130 19
-                   L 139 31
-                   L 146 22
+                   L 111 25
+                   L 117 34
+                   L 130 18
+                   L 143 34
+                   L 149 25
                    L 164 42
                    L 170 66
-                   L 172 86
-                   L 161 114
-                   L 130 135
-                   L 99 114
-                   L 88 86 Z"
-                fill="#050507"
+                   L 168 102
+                   L 130 124
+                   L 92 102 Z"
+                fill="url(#agInkDark)"
                 stroke="#050507"
-                stroke-width="5"
+                stroke-width="5.5"
                 stroke-linejoin="round"
               />
+              <!-- Left steel-gray half of helmet -->
+              <path
+                d="M 93 66 L 98 44 L 111 28 L 118 38 L 130 22 L 130 121 L 95 100 Z"
+                fill="url(#agSteelL)"
+              />
+              <!-- Crimson helmet crest & edge highlights -->
+              <polyline points="148,29 162,45 166,68 164,97 154,107" fill="none" stroke="#D21A28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="130" y1="22" x2="130" y2="75" stroke="#050507" stroke-width="3.5" />
+              <line x1="130" y1="95" x2="130" y2="122" stroke="#050507" stroke-width="3.5" />
 
-              <!-- Left half cel-shaded metallic gray plates -->
-              <!-- نیمه چپ کلاه‌خود با سایه‌زنی خاکستری فلزی -->
-              <path d="M 93 66 L 99 44 L 114 28 L 122 46 L 116 62 L 130 68 L 130 84 L 92 78 Z" fill="url(#agSteelL)" />
-              <path d="M 124 27 L 130 22 L 130 64 L 123 58 Z" fill="#525560" />
-
-              <!-- Right half dark ink armor with sharp crimson edge highlights -->
-              <!-- نیمه راست مشکی کلاه‌خود با خطوط قرمز تیز -->
-              <path d="M 130 22 L 136 27 L 136 62 L 146 46 L 146 28 L 161 44 L 167 66 L 168 78 L 130 84 Z" fill="#090a0e" />
-              <polyline points="147,29 159,45 153,61" fill="none" stroke="#D21A28" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 132 54 C 142 58, 146 66, 134 73 L 133 82" fill="none" stroke="#D21A28" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="164" y1="60" x2="167" y2="75" stroke="#D21A28" stroke-width="2.6" stroke-linecap="round" />
-
-              <!-- Lower faceplate / chin guard (left gray, right pitch black) -->
-              <!-- بخش پایینی صورت و چانه (چپ خاکستری، راست مشکی) -->
-              <polygon points="94,85 130,101 130,130 102,112" fill="url(#agSteelL)" stroke="#050507" stroke-width="3" stroke-linejoin="round" />
-              <polygon points="166,85 130,101 130,130 158,112" fill="#0b0c10" stroke="#050507" stroke-width="3" stroke-linejoin="round" />
-              <!-- Red cheek scratch & right chin highlight -->
-              <polyline points="99,102 108,107 104,109" fill="none" stroke="#D21A28" stroke-width="2" stroke-linecap="round" />
-              <polyline points="164,92 157,112 141,123" fill="none" stroke="#D21A28" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- Sleek glowing crimson visor -->
+              <!-- Glowing crimson visor -->
               <!-- ویزور قرمز درخشان -->
               <path
-                class="agent-visor-glow"
-                d="M 101 79 Q 130 91 159 79 L 155 92 Q 130 106 105 92 Z"
+                d="M 101 74 Q 130 84 159 74 L 154 90 Q 130 98 106 90 Z"
                 fill="url(#agCrimson)"
                 stroke="#050507"
-                stroke-width="3.2"
+                stroke-width="3.5"
                 stroke-linejoin="round"
+                class="agent-visor-glow"
               />
+              <path d="M 108 79 Q 130 86 152 79" fill="none" stroke="#ff7a84" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
             </g>
           </g>
         </svg>
       `;
     }
 
-    // Build agent markup: loads exact user PNG (agent.png) with live floating animation, falling back to faithful SVG
-    // ساخت نمایش ایجنت: ابتدا تصویر دقیق کاربر (agent.png) را با انیمیشن شناور بارگذاری می‌کند و در نبود فایل، وکتور دقیق را نشان می‌دهد
+    // Render custom agent.png if present, automatically falling back to the animated vector mascot
+    // نمایش تصویر دقیق agent.png در صورت وجود، با جایگزینی خودکار نسخه وکتور انیمیشنی
     function getTourAgentMarkup() {
       return `
         <div class="relative w-full h-full flex items-center justify-center">
           <img
             src="${AGENT_IMAGE_URL}"
-            alt="راهنمای چارت یار"
-            class="agent-body-float w-full h-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)] select-none"
-            onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.classList.remove('hidden');}"
+            alt="Chart Yar Guide Agent"
+            class="agent-body-float w-full h-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.5)]"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           />
           <div class="hidden w-full h-full">
             ${getCyberAgentSvg()}
@@ -2165,9 +2645,9 @@
       `;
     }
 
-    // Onboarding tour steps definitions
-    // تعریف مراحل تور معرفی سایت
-    const TOUR_STEPS = [
+    // Onboarding tour steps definitions (Persian & English)
+    // تعریف مراحل تور معرفی سایت (فارسی و انگلیسی)
+    const TOUR_STEPS_FA = [
       {
         targetId: 'chartSwitcherContainer',
         title: 'انتخاب سال ورودی و چارت درسی',
@@ -2210,9 +2690,52 @@
       },
     ];
 
-    // Dedicated onboarding tour steps for the Import JSON Chart modal
-    // مراحل تور راهنمای اختصاصی برای پنجره افزودن چارت درسی جدید (JSON)
-    const IMPORT_TOUR_STEPS = [
+    const TOUR_STEPS_EN = [
+      {
+        targetId: 'chartSwitcherContainer',
+        title: 'Select Intake & Curriculum Chart',
+        desc: 'Hi! I am the Chart Yar guide. Switch between 1402, 1403, 1404 intakes or your own custom JSON charts right here.',
+      },
+      {
+        targetId: 'summarySection',
+        title: 'Live Academic Progress Overview',
+        desc: 'Your passed, in-progress, and remaining credits along with the progress bar are automatically calculated and saved here.',
+      },
+      {
+        targetId: 'cpuBoardSection',
+        title: 'Smart CPU Semester Map',
+        desc: 'Click any semester chip to jump straight to its courses! Circuit traces automatically turn green once a semester is fully passed.',
+      },
+      {
+        targetId: 'remaining-report',
+        title: 'Remaining Credits by Semester',
+        desc: 'See exactly which courses and how many credits remain or are in progress per semester so you can plan your next term easily.',
+      },
+      {
+        targetId: 'full-curriculum-section',
+        title: 'Course Management & Green Prerequisites',
+        desc: 'Mark course statuses, rename courses, or add new ones. Passed prerequisites automatically light up with a green checkmark!',
+      },
+      {
+        targetId: 'floatingCpuFab',
+        title: 'Quick Return to Central CPU',
+        desc: 'From anywhere on the page, click this floating mini CPU button to jump right back to the central processor map.',
+      },
+      {
+        targetId: 'openImportChartModalBtn',
+        title: 'Import Any Chart via JSON',
+        desc: 'Convert any major’s curriculum image or PDF to JSON using our ready-made AI prompt and import it in seconds.',
+      },
+      {
+        targetId: 'openBackupModalBtn',
+        title: 'Backup & Transfer Your Data',
+        desc: 'Export a JSON file or mobile-friendly text code anytime to back up and restore your progress on any device.',
+      },
+    ];
+
+    // Dedicated onboarding tour steps for the Import JSON Chart modal (Persian & English)
+    // مراحل تور راهنمای اختصاصی برای پنجره افزودن چارت درسی جدید (فارسی و انگلیسی)
+    const IMPORT_TOUR_STEPS_FA = [
       {
         targetId: 'importTourPromptBox',
         title: '۱. تبدیل عکس یا PDF چارت با هوش مصنوعی',
@@ -2240,9 +2763,38 @@
       },
     ];
 
-    // Convert English digits to Persian digits
-    // تبدیل ارقام انگلیسی به ارقام فارسی
+    const IMPORT_TOUR_STEPS_EN = [
+      {
+        targetId: 'importTourPromptBox',
+        title: '1. Convert Chart Image/PDF with AI',
+        desc: 'Click "Copy Prompt" and send it with your curriculum image or PDF to any AI to generate a valid JSON file. You can also download a sample file.',
+      },
+      {
+        targetId: 'importTourMetaFields',
+        title: '2. Title & University (Optional)',
+        desc: 'Optionally override the chart title or university name here; otherwise they are read automatically from the JSON.',
+      },
+      {
+        targetId: 'importTourFileUpload',
+        title: '3. Upload a JSON File',
+        desc: 'If you already have a .json chart file on your device, pick it here to load its contents into the editor below.',
+      },
+      {
+        targetId: 'importTourJsonArea',
+        title: '4. Paste JSON Code',
+        desc: 'Paste the JSON output generated by AI directly into this box and review it before saving.',
+      },
+      {
+        targetId: 'confirmImportChartBtn',
+        title: '5. Save & Activate Chart',
+        desc: 'Click this button to add your new curriculum chart alongside the built-in intakes and activate it immediately!',
+      },
+    ];
+
+    // Format digits according to active language (Persian digits in FA, Latin digits in EN)
+    // فرمت ارقام بر اساس زبان فعال (ارقام فارسی در حالت فارسی و انگلیسی در حالت انگلیسی)
     function toFaDigits(value) {
+      if (currentLang === 'en') return toEnDigits(value);
       const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       return String(value).replace(/\d/g, (d) => fa[Number(d)]);
     }
@@ -2934,11 +3486,12 @@
 
     function renderHeaderTitles() {
       const chart = getActiveChart();
-      document.title = `${chart.title} | ${chart.subtitle || 'چارت یار'}`;
+      const meta = getLocalizedChartMeta(chart);
+      document.title = `${meta.title} | ${meta.subtitle || t('brandName')}`;
       const mainTitle = document.getElementById('pageMainTitle');
       const subTitle = document.getElementById('pageSubTitle');
-      if (mainTitle) mainTitle.textContent = chart.title;
-      if (subTitle) subTitle.textContent = chart.subtitle || 'چارت درسی سفارشی';
+      if (mainTitle) mainTitle.textContent = meta.title;
+      if (subTitle) subTitle.textContent = meta.subtitle;
     }
 
     function renderChartSwitcher() {
@@ -2948,7 +3501,7 @@
       container.innerHTML = charts
         .map((chart) => {
           const isActive = chart.id === activeChartId;
-          const label = escapeHtml(chart.label || chart.title);
+          const label = escapeHtml(getLocalizedChartMeta(chart).label);
           if (chart.isBuiltIn) {
             return `
               <button
@@ -2969,15 +3522,15 @@
               <button
                 type="button"
                 onclick="selectChart('${escapeHtml(chart.id)}')"
-                class="pr-3.5 pl-2 py-1.5 text-xs font-bold cursor-pointer"
+                class="ps-3.5 pe-2 py-1.5 text-xs font-bold cursor-pointer"
               >
                 ${label}
               </button>
               <button
                 type="button"
                 onclick="openDeleteChartModal('${escapeHtml(chart.id)}')"
-                title="حذف این چارت سفارشی"
-                class="pl-2.5 pr-1 py-1.5 text-xs opacity-75 hover:opacity-100 cursor-pointer"
+                title="${escapeHtml(t('deleteChartTitle'))}"
+                class="pe-2.5 ps-1 py-1.5 text-xs opacity-75 hover:opacity-100 cursor-pointer"
               >
                 ✕
               </button>
@@ -2992,38 +3545,46 @@
       const semCount = getBaseCurriculum().length;
 
       document.getElementById('statPassedUnits').textContent = formatUnit(stats.passedUnits);
-      document.getElementById('statPassedCourses').textContent = `${toFaDigits(stats.passedCourses)} درس`;
+      document.getElementById('statPassedCourses').textContent = `${toFaDigits(stats.passedCourses)} ${t('courseLabel')}`;
 
       document.getElementById('statInProgressUnits').textContent = formatUnit(stats.inProgressUnits);
-      document.getElementById('statInProgressCourses').textContent = `${toFaDigits(stats.inProgressCourses)} درس`;
+      document.getElementById('statInProgressCourses').textContent = `${toFaDigits(stats.inProgressCourses)} ${t('courseLabel')}`;
 
       document.getElementById('statRemainingUnits').textContent = formatUnit(stats.remainingUnits);
-      document.getElementById('statRemainingCourses').textContent = `${toFaDigits(stats.remainingCourses)} درس`;
+      document.getElementById('statRemainingCourses').textContent = `${toFaDigits(stats.remainingCourses)} ${t('courseLabel')}`;
 
       document.getElementById('statTotalUnits').textContent = formatUnit(stats.totalUnits);
-      document.getElementById('statTotalCourses').textContent = `${toFaDigits(stats.totalCourses)} درس در ${toFaDigits(semCount)} ترم`;
+      document.getElementById('statTotalCourses').textContent = t('totalCoursesInSems', {
+        courses: toFaDigits(stats.totalCourses),
+        sems: toFaDigits(semCount),
+      });
 
       const passedPct = stats.totalUnits ? Math.round((stats.passedUnits / stats.totalUnits) * 100) : 0;
       const inProgressPct = stats.totalUnits ? Math.round((stats.inProgressUnits / stats.totalUnits) * 100) : 0;
       const remainingPct = Math.max(0, 100 - passedPct - inProgressPct);
+      const pctSuffix = currentLang === 'en' ? '%' : '٪';
 
-      document.getElementById('overallPercentBadge').textContent = `${toFaDigits(passedPct)}٪ تکمیل شده`;
+      document.getElementById('overallPercentBadge').textContent = t('completedPct', { pct: toFaDigits(passedPct) });
       document.getElementById('barPassed').style.width = `${stats.totalUnits ? (stats.passedUnits / stats.totalUnits) * 100 : 0}%`;
       document.getElementById('barInProgress').style.width = `${stats.totalUnits ? (stats.inProgressUnits / stats.totalUnits) * 100 : 0}%`;
 
-      document.getElementById('legendPassedPct').textContent = `${toFaDigits(passedPct)}٪`;
-      document.getElementById('legendInProgressPct').textContent = `${toFaDigits(inProgressPct)}٪`;
-      document.getElementById('legendRemainingPct').textContent = `${toFaDigits(remainingPct)}٪`;
+      document.getElementById('legendPassedPct').textContent = `${toFaDigits(passedPct)}${pctSuffix}`;
+      document.getElementById('legendInProgressPct').textContent = `${toFaDigits(inProgressPct)}${pctSuffix}`;
+      document.getElementById('legendRemainingPct').textContent = `${toFaDigits(remainingPct)}${pctSuffix}`;
 
-      document.getElementById('remainingSummaryPill').textContent = `مجموع باقی‌مانده: ${formatUnit(stats.remainingUnits)} واحد`;
+      document.getElementById('remainingSummaryPill').textContent = t('totalRemainingPill', {
+        units: formatUnit(stats.remainingUnits),
+      });
     }
 
+    // Render filter buttons active state
+    // رندر وضعیت فعال دکمه‌های فیلتر دروس
     function renderFilterButtons() {
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         const isActive = btn.dataset.filter === currentFilter;
         btn.className = isActive
-          ? 'filter-btn btn-brand px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer'
-          : 'filter-btn btn-outline px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer';
+          ? 'filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer btn-brand'
+          : 'filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer btn-outline';
       });
     }
 
@@ -3041,6 +3602,7 @@
       const isComplete = sem.courses.length > 0 && semPassedUnits === semTotalUnits;
       const isActive = activeFocusedSemester === sem.semester;
       const chipKey = `sem_${sem.semester}`;
+      const displaySemTitle = getSemesterDisplayTitle(sem);
 
       return `
         <button
@@ -3054,7 +3616,7 @@
           onclick="jumpToSemesterCard(${sem.semester})"
           onmouseenter="hoveredChipKey='${chipKey}'"
           onmouseleave="if(hoveredChipKey==='${chipKey}') hoveredChipKey=null"
-          class="sem-chip-card ${isComplete ? 'is-complete' : ''} ${isActive ? 'is-active' : ''} w-full text-right p-3.5 space-y-2"
+          class="sem-chip-card ${isComplete ? 'is-complete' : ''} ${isActive ? 'is-active' : ''} w-full text-start p-3.5 space-y-2"
         >
           <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--line)]">
             <div class="flex items-center gap-2 min-w-0">
@@ -3067,30 +3629,30 @@
               }">
                 ${toFaDigits(sem.semester)}
               </span>
-              <span class="text-xs sm:text-sm font-extrabold text-[var(--fg)] truncate">${escapeHtml(sem.title)}</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[var(--fg)] truncate">${escapeHtml(displaySemTitle)}</span>
             </div>
             ${
               isComplete
-                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--ok-soft)] text-[var(--ok)] shrink-0">✓ پاس</span>`
-                : `<span class="text-[10px] font-semibold text-[var(--muted)] shrink-0">مشاهده ←</span>`
+                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--ok-soft)] text-[var(--ok)] shrink-0">${escapeHtml(t('chipDoneBadge'))}</span>`
+                : `<span class="text-[10px] font-semibold text-[var(--muted)] shrink-0">${escapeHtml(t('chipViewAction'))}</span>`
             }
           </div>
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
             <div class="flex items-center justify-between">
-              <span class="text-[var(--muted)]">کل:</span>
+              <span class="text-[var(--muted)]">${escapeHtml(t('chipTotal'))}</span>
               <strong class="text-[var(--fg)]">${formatUnit(semTotalUnits)}</strong>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[var(--muted)]">پاس:</span>
+              <span class="text-[var(--muted)]">${escapeHtml(t('chipPassed'))}</span>
               <strong style="color: var(--ok);">${formatUnit(semPassedUnits)}</strong>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[var(--muted)]">جاری:</span>
+              <span class="text-[var(--muted)]">${escapeHtml(t('chipActive'))}</span>
               <strong style="color: var(--brand-text);">${formatUnit(semInProgressUnits)}</strong>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[var(--muted)]">مانده:</span>
+              <span class="text-[var(--muted)]">${escapeHtml(t('chipLeft'))}</span>
               <strong class="text-[var(--fg)]">${formatUnit(semRemainingUnits)}</strong>
             </div>
           </div>
@@ -3111,9 +3673,9 @@
       if (hintEl) {
         if (activeFocusedSemester) {
           const activeSem = effectiveCurriculum.find((s) => s.semester === activeFocusedSemester);
-          hintEl.textContent = activeSem ? `ترم انتخاب‌شده: ${activeSem.title}` : '';
+          hintEl.textContent = activeSem ? t('selectedSemHint', { title: getSemesterDisplayTitle(activeSem) }) : '';
         } else {
-          hintEl.textContent = `${toFaDigits(effectiveCurriculum.length)} ترم متصل به هسته مرکزی`;
+          hintEl.textContent = t('connectedSemsHint', { count: toFaDigits(effectiveCurriculum.length) });
         }
       }
 
@@ -3258,17 +3820,17 @@
             : 'filter: drop-shadow(0 0 4px var(--accent));';
 
           if (isDesktop) {
-            // Dedicated non-overlapping bus lanes between CPU and left/right columns
-            // لاین‌های اختصاصی بدون تداخل بین CPU و ستون‌های راست و چپ
+            // Dedicated non-overlapping bus lanes between CPU and left/right columns (works in both RTL and LTR)
+            // لاین‌های اختصاصی بدون تداخل بین CPU و ستون‌های راست و چپ (سازگار با هر دو حالت RTL و LTR)
             const spread = Math.min(120, cpuRect.height * 0.62);
             const pinRatio = totalInSide > 1 ? idx / (totalInSide - 1) - 0.5 : 0;
             const startY = cpuCenterY + pinRatio * spread;
             const endY = (r.top + r.bottom) / 2 - stageRect.top;
 
-            const isRightSide = side === 'right';
-            const startX = isRightSide ? cpuRight : cpuLeft;
-            const endX = isRightSide ? r.left - stageRect.left : r.right - stageRect.left;
-            const dir = isRightSide ? 1 : -1;
+            const isVisuallyRight = (r.left + r.right) / 2 > (cpuRect.left + cpuRect.right) / 2;
+            const startX = isVisuallyRight ? cpuRight : cpuLeft;
+            const endX = isVisuallyRight ? r.left - stageRect.left : r.right - stageRect.left;
+            const dir = isVisuallyRight ? 1 : -1;
             const gap = Math.abs(endX - startX);
 
             // Order lanes from outer to inner so diagonal & vertical segments never cross
@@ -3384,15 +3946,15 @@
                   ${toFaDigits(sem.semester)}
                 </span>
                 <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[var(--fg)]">${escapeHtml(sem.title)}</h3>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[var(--fg)]">${escapeHtml(getSemesterDisplayTitle(sem))}</h3>
                   <p class="text-[11px] text-[var(--muted)] mt-0.5">
-                    کل: <strong class="text-[var(--fg)]">${formatUnit(semTotalUnits)}</strong>
+                    ${escapeHtml(t('chipTotal'))} <strong class="text-[var(--fg)]">${formatUnit(semTotalUnits)}</strong>
                     <span class="mx-1">•</span>
-                    پاس: <strong style="color: var(--ok);">${formatUnit(semPassedUnits)}</strong>
+                    ${escapeHtml(t('chipPassed'))} <strong style="color: var(--ok);">${formatUnit(semPassedUnits)}</strong>
                     <span class="mx-1">•</span>
-                    جاری: <strong style="color: var(--brand-text);">${formatUnit(semInProgressUnits)}</strong>
+                    ${escapeHtml(t('chipActive'))} <strong style="color: var(--brand-text);">${formatUnit(semInProgressUnits)}</strong>
                     <span class="mx-1">•</span>
-                    مانده: <strong class="text-[var(--fg)]">${formatUnit(semRemainingUnits)}</strong>
+                    ${escapeHtml(t('chipLeft'))} <strong class="text-[var(--fg)]">${formatUnit(semRemainingUnits)}</strong>
                   </p>
                 </div>
               </div>
@@ -3403,26 +3965,26 @@
                   onclick="openAddCourseModal(${sem.semester})"
                   class="btn-soft-brand px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer"
                 >
-                  + درس جدید
+                  ${escapeHtml(t('addNewCourseBtn'))}
                 </button>
                 <button
                   type="button"
                   onclick="setSemesterStatus(${sem.semester}, 'passed')"
                   class="btn-soft-ok px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer"
                 >
-                  همه پاس
+                  ${escapeHtml(t('passAllBtn'))}
                 </button>
                 <button
                   type="button"
                   onclick="setSemesterStatus(${sem.semester}, null)"
                   class="btn-outline px-3 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer"
                 >
-                  پاک کردن
+                  ${escapeHtml(t('clearAllBtn'))}
                 </button>
                 <button
                   type="button"
                   onclick="scrollToCentralCpu()"
-                  title="بازگشت به نقشه CPU"
+                  title="${escapeHtml(t('fabTitle'))}"
                   class="btn-outline w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center cursor-pointer"
                 >
                   ↑
@@ -3435,7 +3997,7 @@
             <div class="space-y-2.5">
               ${
                 visibleCourses.length === 0
-                  ? `<p class="text-xs text-[var(--muted)] text-center py-6">درسی در این نیم‌سال ثبت نشده است.</p>`
+                  ? `<p class="text-xs text-[var(--muted)] text-center py-6">${escapeHtml(t('noCourseInSem'))}</p>`
                   : visibleCourses
                       .map((course) => {
                         const units = roundUnit(course.theory + course.practical);
@@ -3454,10 +4016,10 @@
 
                         const unitDetail =
                           course.theory > 0 && course.practical > 0
-                            ? `${formatUnit(course.theory)} نظری + ${formatUnit(course.practical)} عملی`
+                            ? `${formatUnit(course.theory)} ${t('theoryShort')} + ${formatUnit(course.practical)} ${t('practicalShort')}`
                             : course.practical > 0
-                            ? `${formatUnit(course.practical)} عملی`
-                            : `${formatUnit(course.theory)} نظری`;
+                            ? `${formatUnit(course.practical)} ${t('practicalShort')}`
+                            : `${formatUnit(course.theory)} ${t('theoryShort')}`;
 
                         return `
                           <div class="${cardClass} rounded-xl p-3.5 flex flex-col gap-2.5">
@@ -3474,11 +4036,11 @@
                                           onkeydown="if(event.key==='Enter'){saveEditCourseName('${course.id}')}else if(event.key==='Escape'){cancelEditCourseName()}"
                                           class="ui-input flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm"
                                         />
-                                        <button type="button" onclick="saveEditCourseName('${course.id}')" class="btn-soft-ok px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">ذخیره</button>
-                                        <button type="button" onclick="cancelEditCourseName()" class="btn-outline px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">لغو</button>
+                                        <button type="button" onclick="saveEditCourseName('${course.id}')" class="btn-soft-ok px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">${escapeHtml(t('saveBtn'))}</button>
+                                        <button type="button" onclick="cancelEditCourseName()" class="btn-outline px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">${escapeHtml(t('cancelBtn'))}</button>
                                         ${
                                           isRenamed
-                                            ? `<button type="button" onclick="resetCourseName('${course.id}')" class="btn-outline px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">پیش‌فرض</button>`
+                                            ? `<button type="button" onclick="resetCourseName('${course.id}')" class="btn-outline px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">${escapeHtml(t('defaultBtn'))}</button>`
                                             : ''
                                         }
                                       </div>`
@@ -3486,13 +4048,13 @@
                                         <h4 class="text-xs sm:text-sm font-bold text-[var(--fg)] leading-snug">${escapeHtml(displayName)}</h4>
                                         ${
                                           course.isCustom
-                                            ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-text)] font-semibold">سفارشی</span>`
+                                            ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-text)] font-semibold">${escapeHtml(t('customBadge'))}</span>`
                                             : ''
                                         }
                                         <button
                                           type="button"
                                           onclick="startEditCourseName('${course.id}')"
-                                          title="ویرایش نام درس"
+                                          title="${escapeHtml(t('saveBtn'))}"
                                           class="p-1 rounded-md text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--bg-soft)] transition cursor-pointer"
                                         >
                                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -3502,7 +4064,7 @@
                                         <button
                                           type="button"
                                           onclick="openDeleteCourseModal('${course.id}')"
-                                          title="حذف درس"
+                                          title="${escapeHtml(t('deleteCourseBtn'))}"
                                           class="p-1 rounded-md text-[var(--muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition cursor-pointer"
                                         >
                                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -3514,19 +4076,19 @@
 
                                 <div class="flex flex-wrap items-center gap-1.5 mt-2">
                                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--bg-soft)] text-[var(--fg)] border border-[var(--line)]">
-                                    ${formatUnit(units)} واحد
-                                    <span class="text-[10px] font-normal text-[var(--muted)]">(${unitDetail})</span>
+                                    ${formatUnit(units)} ${escapeHtml(t('unitLabel'))}
+                                    <span class="text-[10px] font-normal text-[var(--muted)]">(${escapeHtml(unitDetail)})</span>
                                   </span>
                                   <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full border" style="${getCourseTypeStyle(course.type)}">
-                                    ${escapeHtml(course.type)}
+                                    ${escapeHtml(translateCourseType(course.type))}
                                   </span>
                                 </div>
 
                                 ${
                                   course.prereq || course.coreq
                                     ? `<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                                        ${renderRequirementBadges(course.prereq, 'پیش‌نیاز', passedCtx)}
-                                        ${renderRequirementBadges(course.coreq, 'هم‌نیاز', passedCtx)}
+                                        ${renderRequirementBadges(course.prereq, t('prereqLabel'), passedCtx)}
+                                        ${renderRequirementBadges(course.coreq, t('coreqLabel'), passedCtx)}
                                       </div>`
                                     : ''
                                 }
@@ -3543,7 +4105,7 @@
                                   isPassed ? 'btn-soft-ok' : 'btn-outline'
                                 }"
                               >
-                                <span>${isPassed ? '✓ پاس شده' : 'پاس شده'}</span>
+                                <span>${escapeHtml(isPassed ? t('passedActiveBtn') : t('statusPassed'))}</span>
                               </button>
 
                               <button
@@ -3553,7 +4115,7 @@
                                   isInProgress ? 'btn-brand' : 'btn-outline'
                                 }"
                               >
-                                <span>${isInProgress ? '● در حال گذراندن' : 'در حال گذراندن'}</span>
+                                <span>${escapeHtml(isInProgress ? t('inProgressActiveBtn') : t('statusInProgress'))}</span>
                               </button>
                             </div>
                           </div>
@@ -3569,8 +4131,8 @@
       if (!html) {
         html = `
           <div class="lg:col-span-2 ui-card rounded-2xl p-10 text-center space-y-2">
-            <p class="text-sm font-bold text-[var(--fg)]">هیچ درسی با این جستجو یا فیلتر پیدا نشد.</p>
-            <p class="text-xs text-[var(--muted)]">فیلتر را روی «همه» بگذارید یا عبارت جستجو را پاک کنید.</p>
+            <p class="text-sm font-bold text-[var(--fg)]">${escapeHtml(t('noSearchResultTitle'))}</p>
+            <p class="text-xs text-[var(--muted)]">${escapeHtml(t('noSearchResultSub'))}</p>
           </div>
         `;
       }
@@ -3602,20 +4164,20 @@
                 <span class="w-6 h-6 rounded-full bg-[var(--bg-soft)] text-[var(--fg)] text-xs font-bold flex items-center justify-center border border-[var(--line)]">
                   ${toFaDigits(sem.semester)}
                 </span>
-                <h3 class="text-sm font-bold text-[var(--fg)]">${escapeHtml(sem.title)}</h3>
+                <h3 class="text-sm font-bold text-[var(--fg)]">${escapeHtml(getSemesterDisplayTitle(sem))}</h3>
               </div>
 
               ${
                 isTrulyCompleted
                   ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--ok-soft)] text-[var(--ok)]">
-                      تکمیل شده ✓
+                      ${escapeHtml(t('completedBadge'))}
                     </span>`
                   : remainingUnits > 0
                   ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--brand-soft)] text-[var(--brand-text)]">
-                      ${formatUnit(remainingUnits)} واحد باقی‌مانده
+                      ${escapeHtml(t('remainingUnitsBadge', { units: formatUnit(remainingUnits) }))}
                     </span>`
                   : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--warn-soft)] text-[var(--warn)]">
-                      ${formatUnit(inProgressUnits)} واحد در حال گذراندن
+                      ${escapeHtml(t('inProgressUnitsBadge', { units: formatUnit(inProgressUnits) }))}
                     </span>`
               }
             </div>
@@ -3650,7 +4212,7 @@
                       .join('')}
                   </div>`
                 : `<p class="text-xs" style="color: var(--ok);">
-                    تمام واحدهای این نیم‌سال با موفقیت پاس شده‌اند.
+                    ${escapeHtml(t('allSemPassedMsg'))}
                   </p>`
             }
           </div>
@@ -3742,7 +4304,10 @@
     // --- افزودن چارت سفارشی (JSON) و حذف چارت سفارشی ---
     function openImportChartModal() {
       const promptEl = document.getElementById('aiPromptPreview');
-      if (promptEl) promptEl.textContent = AI_CONVERSION_PROMPT;
+      if (promptEl) {
+        promptEl.textContent = getAiConversionPrompt();
+        promptEl.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      }
       document.getElementById('importChartTitleInput').value = '';
       document.getElementById('importChartSubtitleInput').value = '';
       document.getElementById('importChartTextarea').value = '';
@@ -3792,16 +4357,16 @@
     }
 
     function downloadSampleJson() {
-      const blob = new Blob([JSON.stringify(SAMPLE_CHART_JSON, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(getSampleChartJson(), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'sample-chart.json';
+      a.download = currentLang === 'en' ? 'sample-chart-en.json' : 'sample-chart.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('فایل نمونه JSON دانلود شد.');
+      showToast(t('sampleDownloadedToast'));
     }
 
     function importChartFromJsonText(rawText) {
@@ -3854,7 +4419,9 @@
           const theory = roundUnit(Math.max(0, Math.min(6, Number(c.theory) || 0)));
           const practical = roundUnit(Math.max(0, Math.min(6, Number(c.practical) || 0)));
           const unitsTotal = theory + practical > 0 ? { theory, practical } : { theory: 3, practical: 0 };
-          const type = VALID_COURSE_TYPES.has(c.type) ? c.type : 'اصلی';
+          const rawType = typeof c.type === 'string' ? c.type.trim() : '';
+          const mappedType = EN_TO_FA_COURSE_TYPE[rawType.toLowerCase()] || rawType;
+          const type = VALID_COURSE_TYPES.has(mappedType) ? mappedType : 'اصلی';
           const courseObj = {
             id: `${chartId}_s${semNum}_c${cIdx + 1}`,
             name: name.slice(0, 120),
@@ -4057,7 +4624,10 @@
     // --- Interactive Onboarding Tour Engine ---
     // --- موتور اجرای تور راهنمای تعاملی با ایجنت ---
     function getActiveTourSteps() {
-      return activeTourType === 'import' ? IMPORT_TOUR_STEPS : TOUR_STEPS;
+      if (activeTourType === 'import') {
+        return currentLang === 'en' ? IMPORT_TOUR_STEPS_EN : IMPORT_TOUR_STEPS_FA;
+      }
+      return currentLang === 'en' ? TOUR_STEPS_EN : TOUR_STEPS_FA;
     }
 
     function positionTourElements() {
@@ -4140,14 +4710,27 @@
       if (titleEl) titleEl.textContent = step.title;
       if (descEl) descEl.textContent = step.desc;
       if (counterEl) {
-        counterEl.textContent = `مرحله ${toFaDigits(currentTourStep + 1)} از ${toFaDigits(steps.length)}`;
+        counterEl.textContent = t('tourStepOf', {
+          cur: toFaDigits(currentTourStep + 1),
+          total: toFaDigits(steps.length),
+        });
       }
-      if (prevBtn) prevBtn.disabled = currentTourStep === 0;
+      if (prevBtn) {
+        prevBtn.disabled = currentTourStep === 0;
+        prevBtn.innerHTML =
+          currentLang === 'en'
+            ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>`
+            : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>`;
+      }
       if (nextBtn) {
         const isLast = currentTourStep === steps.length - 1;
+        const nextArrow =
+          currentLang === 'en'
+            ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>`
+            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>`;
         nextBtn.innerHTML = isLast
-          ? `<span>شروع کار</span>`
-          : `<span>بعدی</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>`;
+          ? `<span>${escapeHtml(t('tourStart'))}</span>`
+          : `<span>${escapeHtml(t('tourNext'))}</span>${nextArrow}`;
       }
 
       if (cardWrap) {
@@ -4235,6 +4818,7 @@
     // --- Event Listeners ---
     // --- ثبت رویدادها ---
     document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+    document.getElementById('langToggleBtn').addEventListener('click', toggleLanguage);
     document.getElementById('openTourBtn').addEventListener('click', () => startTour('main', true));
     document.getElementById('openImportTourBtn').addEventListener('click', () => startTour('import', true));
     document.getElementById('tourCloseBtn').addEventListener('click', () => closeTour(true));
@@ -4245,7 +4829,7 @@
     document.getElementById('closeImportChartModalBtn').addEventListener('click', closeImportChartModal);
     document.getElementById('cancelImportChartBtn').addEventListener('click', closeImportChartModal);
     document.getElementById('copyAiPromptBtn').addEventListener('click', () => {
-      copyTextToClipboard(AI_CONVERSION_PROMPT, 'پرامپت هوش مصنوعی کپی شد.');
+      copyTextToClipboard(getAiConversionPrompt(), t('promptCopiedToast'));
     });
     document.getElementById('downloadSampleJsonBtn').addEventListener('click', downloadSampleJson);
     document.getElementById('importChartFileInput').addEventListener('change', (e) => {
@@ -4407,8 +4991,13 @@
     document.addEventListener('keydown', (e) => {
       if (!isTourActive) return;
       if (e.key === 'Escape') closeTour(true);
-      if (e.key === 'ArrowLeft') nextTourStep();
-      if (e.key === 'ArrowRight') prevTourStep();
+      if (currentLang === 'en') {
+        if (e.key === 'ArrowRight') nextTourStep();
+        if (e.key === 'ArrowLeft') prevTourStep();
+      } else {
+        if (e.key === 'ArrowLeft') nextTourStep();
+        if (e.key === 'ArrowRight') prevTourStep();
+      }
     });
 
     // Developer console signature
@@ -4433,7 +5022,7 @@
     }
     loadFromStorage(activeChartId);
     initFabVisuals();
-    renderAll();
+    initLanguage();
     updateNavOffset();
     startBoardAnimation();
 
